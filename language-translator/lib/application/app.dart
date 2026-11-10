@@ -23,7 +23,7 @@ class MyApp extends StatelessWidget {
           buildWhen: (previous, current) => previous.locale != current.locale,
           builder: (context, state) {
             return MaterialApp.router(
-              theme: AppTheme.darkTheme,
+              theme: AppTheme.lightTheme,
               routerConfig: GetIt.instance<GoRouter>(),
               locale: state.locale,
               localizationsDelegates: AppLocalizations.localizationsDelegates,

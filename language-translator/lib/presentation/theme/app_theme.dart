@@ -3,11 +3,11 @@ import 'package:ai_language_translator/presentation/theme/app_colors_palette.dar
 
 /// [ThemeData] for this application
 abstract final class AppTheme {
-  static ThemeData get darkTheme {
+  static ThemeData get lightTheme {
     return ThemeData(
       useMaterial3: true,
-      brightness: Brightness.dark,
-      scaffoldBackgroundColor: AppColorsPalette.black,
+      brightness: Brightness.light,
+      scaffoldBackgroundColor: AppColorsPalette.gray50,
     );
   }
 }

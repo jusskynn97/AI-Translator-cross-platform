@@ -71,7 +71,7 @@ class _ToastWidgetState extends State<ToastWidget> {
   Widget build(BuildContext context) {
     final accentColor = widget.isErrorMessage
         ? AppColorsPalette.red200
-        : AppColorsPalette.yellow400;
+        : AppColorsPalette.green500;
 
     return SafeArea(
       bottom: false,
@@ -91,7 +91,7 @@ class _ToastWidgetState extends State<ToastWidget> {
                   vertical: 12,
                 ),
                 decoration: BoxDecoration(
-                  color: AppColorsPalette.gray900.withValues(alpha: 0.96),
+                  color: AppColorsPalette.gray300.withValues(alpha: 0.96),
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
                     color: accentColor.withValues(alpha: 0.45),
@@ -118,7 +118,7 @@ class _ToastWidgetState extends State<ToastWidget> {
                     Flexible(
                       child: Text(
                         widget.message,
-                        style: AppTextPalette.outfit10Bold.copyWith(
+                        style: AppTypography.medium.copyWith(
                           color: AppColorsPalette.white,
                           height: 20 / 14,
                           decoration: .none,
