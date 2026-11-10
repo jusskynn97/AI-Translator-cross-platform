@@ -43,9 +43,9 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
       title: title != null
           ? Text(
               title!,
-              style: AppTextPalette.outfit10Bold.copyWith(
-                color: AppColorsPalette.yellow400,
-                letterSpacing: 2.8,
+              style: AppTypography.bold.copyWith(
+                letterSpacing: 0,
+                fontSize: 18,
               ),
             )
           : null,

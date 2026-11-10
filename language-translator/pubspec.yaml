@@ -52,3 +52,27 @@ flutter:
     - asset/icon/
     - asset/image/
     - asset/font/
+
+  fonts:
+    - family: Inter
+      fonts:
+      - asset: asset/font/Inter-Regular.ttf
+        weight: 400
+
+      - asset: asset/font/Inter-Medium.ttf
+        weight: 500
+
+      - asset: asset/font/Inter-SemiBold.ttf
+        weight: 600
+
+      - asset: asset/font/Inter-Bold.ttf
+        weight: 700
+
+      - asset: asset/font/Inter-Italic.ttf
+        weight: 400
+        style: italic
+
+      - asset: asset/font/Inter-LightItalic.ttf
+        weight: 300
+        style: italic
+

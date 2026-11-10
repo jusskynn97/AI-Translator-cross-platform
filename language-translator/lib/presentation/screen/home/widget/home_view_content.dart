@@ -14,7 +14,7 @@ class HomeViewContent extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            Text(context.l10n.home_title, style: AppTextPalette.outfit10Bold),
+            Text(context.l10n.home_title, style: AppTypography.regular),
             const SizedBox(height: 40),
             CommonButton.filled(
               text: 'Go To Setting',

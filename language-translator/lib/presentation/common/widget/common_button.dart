@@ -122,22 +122,25 @@ class CommonButton extends StatelessWidget {
         (_isFilled ? AppColorsPalette.white : AppColorsPalette.black);
     final Color resolvedBackground = isEnabled
         ? (backgroundColor ??
-              (_isFilled ? AppColorsPalette.yellow400 : AppColorsPalette.white))
+              (_isFilled ? AppColorsPalette.blue700 : AppColorsPalette.white))
         : resolvedDisabledBackground;
     final Color resolvedTextColor = isEnabled
         ? (_isFilled ? AppColorsPalette.white : AppColorsPalette.black)
         : resolvedDisabledText;
     final Color resolvedBorder = isEnabled
-        ? (borderColor ?? AppColorsPalette.yellow400)
+        ? (borderColor ?? AppColorsPalette.blue700)
         : resolvedDisabledText;
 
     final BorderSide? side = !_isFilled
         ? BorderSide(color: resolvedBorder, width: borderWidth)
         : null;
 
-    final TextStyle resolvedTextStyle =
-        (textStyle ?? AppTextPalette.outfit10Bold).copyWith(
+    final TextStyle resolvedTextStyle = (textStyle ?? AppTypography.semiBold)
+        .copyWith(
           color: textStyle?.color ?? resolvedTextColor,
+          fontSize: 16,
+          height: 20 / 16,
+          letterSpacing: 0,
         );
     final Widget? resolvedLabel = text != null
         ? Text(
