@@ -1,5 +1,18 @@
 {
   "@@locale": "en",
 
-  "home_title": "Home"
+  "home_title": "Home",
+  "onboarding_skip": "Skip",
+  "onboarding_welcome": "Welcome to \n AI Language Translator",
+  "onboarding_introduce": "Experience seamless communication across borders with high-precision AI translation for professionals and travelers.",
+  "onboarding_offline_support": "Offline Mode Support Included",
+  "onboarding_continue": "Continue",
+  "onboarding_question": "How will you use \n AI Language Translator?",
+  "onboarding_personalize": "Personalize your translation experience for better results.",
+  "onboarding_travel": "Travel",
+  "onboarding_business": "Business",
+  "onboarding_education": "Education",
+  "onboarding_daily_life": "Daily Life",
+  "onboarding_start_translating": "Start Translating"
+
 }
