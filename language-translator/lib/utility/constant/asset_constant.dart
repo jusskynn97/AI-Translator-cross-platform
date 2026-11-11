@@ -72,6 +72,10 @@ class _AssetIcon {
   final translate = '$_basePath/translate.webp';
   final travel = '$_basePath/travel.webp';
   final voicePerson = '$_basePath/voice_person.webp';
+  final rightArrow = '$_basePath/right_arrow.webp';
+  final mic = '$_basePath/mic.webp';
+  final conversation = '$_basePath/conversation.webp';
+  final translateCircle = '$_basePath/translate_circle.webp';
 }
 
 class _AssetImage {
@@ -83,6 +87,4 @@ class _AssetImage {
   final conversationImage = '$_basePath/conversation_image.webp';
   final logo = '$_basePath/logo.webp';
   final splashLogo = '$_basePath/splash_logo.webp';
-
-  
 }

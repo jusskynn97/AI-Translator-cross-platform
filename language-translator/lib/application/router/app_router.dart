@@ -1,3 +1,4 @@
+import 'package:ai_language_translator/presentation/screen/onboarding/onboarding_page.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ai_language_translator/application/router/router_endpoint.dart';
@@ -12,7 +13,7 @@ final class AppRouter {
     initialLocation: RouterEndpoint.home.path,
     navigatorKey: RouterKey.rootNavigatorKey,
     // List of available routes in the application.
-    routes: <RouteBase>[_home, _setting],
+    routes: <RouteBase>[_home, _setting, _onboarding],
   );
 
   /// Route for the Home screen.
@@ -28,5 +29,11 @@ final class AppRouter {
     builder: (context, state) =>
         // TODO: Replace with setting page
         const Scaffold(body: Center(child: Text('Setting'))),
+  );
+
+  GoRoute get _onboarding => GoRoute(
+    name: RouterEndpoint.onboarding.name,
+    path: RouterEndpoint.onboarding.path,
+    builder: (context, state) => const OnboardingPage(),
   );
 }
