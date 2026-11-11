@@ -41,7 +41,7 @@ class _PremiumUpgradePlanSectionState extends State<PremiumUpgradePlanSection> {
                 style: AppTypography.semiBold.copyWith(
                   fontSize: context.lp(
                     context.sp(20),
-                    tablet: widget.isLandscape ? context.w(8) : context.sp(12),
+                    tablet: widget.isLandscape ? context.sp(8) : context.sp(12),
                   ),
                   height: 1.4,
                   color: AppColorsPalette.slate900,

@@ -114,7 +114,7 @@ class PremiumUpgradeCardBenefit extends StatelessWidget {
                   style: AppTypography.medium.copyWith(
                     fontSize: context.lp(
                       context.sp(16),
-                      tablet: isLandscape ? context.w(8) : context.sp(10),
+                      tablet: isLandscape ? context.sp(8) : context.sp(10),
                     ),
                     height: 1.5,
                     color: AppColorsPalette.slate900,
@@ -127,7 +127,7 @@ class PremiumUpgradeCardBenefit extends StatelessWidget {
                   style: AppTypography.regular.copyWith(
                     fontSize: context.lp(
                       context.sp(14),
-                      tablet: isLandscape ? context.w(6) : context.sp(8),
+                      tablet: isLandscape ? context.sp(6) : context.sp(8),
                     ),
                     height: 20 / 14,
                     color: AppColorsPalette.gray850,

@@ -225,6 +225,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Subscriptions renew automatically unless canceled. Manage your subscription through the App Store or Google Play.'**
   String get premium_upgrade_desc_subscriptions;
+
+  /// No description provided for @onboarding_skip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onboarding_skip;
+
+  /// No description provided for @onboarding_welcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to \n AI Language Translator'**
+  String get onboarding_welcome;
+
+  /// No description provided for @onboarding_introduce.
+  ///
+  /// In en, this message translates to:
+  /// **'Experience seamless communication across borders with high-precision AI translation for professionals and travelers.'**
+  String get onboarding_introduce;
+
+  /// No description provided for @onboarding_offline_support.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline Mode Support Included'**
+  String get onboarding_offline_support;
+
+  /// No description provided for @onboarding_continue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get onboarding_continue;
+
+  /// No description provided for @onboarding_question.
+  ///
+  /// In en, this message translates to:
+  /// **'How will you use \n AI Language Translator?'**
+  String get onboarding_question;
+
+  /// No description provided for @onboarding_personalize.
+  ///
+  /// In en, this message translates to:
+  /// **'Personalize your translation experience for better results.'**
+  String get onboarding_personalize;
+
+  /// No description provided for @onboarding_travel.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel'**
+  String get onboarding_travel;
+
+  /// No description provided for @onboarding_business.
+  ///
+  /// In en, this message translates to:
+  /// **'Business'**
+  String get onboarding_business;
+
+  /// No description provided for @onboarding_education.
+  ///
+  /// In en, this message translates to:
+  /// **'Education'**
+  String get onboarding_education;
+
+  /// No description provided for @onboarding_daily_life.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Life'**
+  String get onboarding_daily_life;
+
+  /// No description provided for @onboarding_start_translating.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Translating'**
+  String get onboarding_start_translating;
 }
 
 class _AppLocalizationsDelegate

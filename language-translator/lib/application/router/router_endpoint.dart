@@ -2,8 +2,9 @@
 /// Use these constants when referencing route paths in navigation logic.
 enum RouterEndpoint {
   home(host: null, path: '/'),
+  setting(path: '/setting'),
   premiumUpgrade(path: '/premium-upgrade'),
-  setting(path: '/setting');
+  onboarding(path: '/onboarding');
 
   final String path;
   final String? host;

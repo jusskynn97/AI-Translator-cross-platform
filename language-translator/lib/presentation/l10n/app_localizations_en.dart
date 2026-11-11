@@ -80,4 +80,43 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get premium_upgrade_desc_subscriptions =>
       'Subscriptions renew automatically unless canceled. Manage your subscription through the App Store or Google Play.';
+
+  @override
+  String get onboarding_skip => 'Skip';
+
+  @override
+  String get onboarding_welcome => 'Welcome to \n AI Language Translator';
+
+  @override
+  String get onboarding_introduce =>
+      'Experience seamless communication across borders with high-precision AI translation for professionals and travelers.';
+
+  @override
+  String get onboarding_offline_support => 'Offline Mode Support Included';
+
+  @override
+  String get onboarding_continue => 'Continue';
+
+  @override
+  String get onboarding_question =>
+      'How will you use \n AI Language Translator?';
+
+  @override
+  String get onboarding_personalize =>
+      'Personalize your translation experience for better results.';
+
+  @override
+  String get onboarding_travel => 'Travel';
+
+  @override
+  String get onboarding_business => 'Business';
+
+  @override
+  String get onboarding_education => 'Education';
+
+  @override
+  String get onboarding_daily_life => 'Daily Life';
+
+  @override
+  String get onboarding_start_translating => 'Start Translating';
 }

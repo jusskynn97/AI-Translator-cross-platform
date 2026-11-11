@@ -61,7 +61,7 @@ class PremiumUpgradeTitleSection extends StatelessWidget {
               style: AppTypography.bold.copyWith(
                 fontSize: context.lp(
                   context.sp(28),
-                  tablet: isLandscape ? context.w(12) : context.sp(16),
+                  tablet: isLandscape ? context.sp(12) : context.sp(16),
                 ),
                 height: 34 / 28,
               ),
@@ -75,7 +75,7 @@ class PremiumUpgradeTitleSection extends StatelessWidget {
               style: AppTypography.regular.copyWith(
                 fontSize: context.lp(
                   context.sp(16),
-                  tablet: isLandscape ? context.w(8) : context.sp(10),
+                  tablet: isLandscape ? context.sp(8) : context.sp(10),
                 ),
                 height: 1.5,
                 color: AppColorsPalette.gray850,

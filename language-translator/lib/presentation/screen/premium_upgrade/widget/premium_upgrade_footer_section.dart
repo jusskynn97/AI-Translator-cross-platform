@@ -2,7 +2,6 @@ import 'package:ai_language_translator/presentation/theme/app_colors_palette.dar
 import 'package:ai_language_translator/presentation/theme/app_text_palette.dart';
 import 'package:ai_language_translator/utility/extension/build_context.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 class PremiumUpgradeFooterSection extends StatelessWidget {
   const PremiumUpgradeFooterSection({
@@ -19,7 +18,7 @@ class PremiumUpgradeFooterSection extends StatelessWidget {
       widthFactor: isTablet
           ? isLandscape
                 ? 0.5
-                : 0.6
+                : 0.62
           : 1.0,
       child: Column(
         children: [
@@ -59,10 +58,7 @@ class PremiumUpgradeFooterSection extends StatelessWidget {
             child: Text(
               context.l10n.premium_upgrade_desc_subscriptions,
               style: AppTypography.regular.copyWith(
-                fontSize: context.lp(
-                  context.sp(12),
-                  tablet: isLandscape ? 16 : 14,
-                ),
+                fontSize: context.lp(12, tablet: isLandscape ? 16 : 14),
                 height: 19.5 / 12,
                 letterSpacing: 0.24,
                 color: AppColorsPalette.lavender300,
@@ -96,8 +92,9 @@ class PremiumUpgradeFooterSection extends StatelessWidget {
             text,
             style: AppTypography.regular.copyWith(
               fontSize: context.lp(
-                isTablet ? 12 : context.sp(14),
-                tablet: isLandscape ? 18 : 14,
+                14,
+                tablet: isLandscape ? 18 : 15,
+                smallMobile: 10,
               ),
               height: 20 / 14,
               color: AppColorsPalette.gray500,
