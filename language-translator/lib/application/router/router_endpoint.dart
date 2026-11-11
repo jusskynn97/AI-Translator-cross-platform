@@ -3,6 +3,7 @@
 enum RouterEndpoint {
   home(host: null, path: '/'),
   setting(path: '/setting'),
+  premiumUpgrade(path: '/premium-upgrade'),
   onboarding(path: '/onboarding');
 
   final String path;

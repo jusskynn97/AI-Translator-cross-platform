@@ -100,6 +100,132 @@ abstract class AppLocalizations {
   /// **'Home'**
   String get home_title;
 
+  /// No description provided for @premium_upgrade_title_app_bar.
+  ///
+  /// In en, this message translates to:
+  /// **'PREMIUM UPGRADE'**
+  String get premium_upgrade_title_app_bar;
+
+  /// No description provided for @premium_upgrade_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Go Premium'**
+  String get premium_upgrade_title;
+
+  /// No description provided for @premium_upgrade_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock advanced translation features and enjoy an ad-free experience.'**
+  String get premium_upgrade_description;
+
+  /// No description provided for @premium_upgrade_remove_ads.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove ads'**
+  String get premium_upgrade_remove_ads;
+
+  /// No description provided for @premium_upgrade_unlock_document.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock document translation'**
+  String get premium_upgrade_unlock_document;
+
+  /// No description provided for @premium_upgrade_unlock_document_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Translate PDF and DOCX files into copyable text.'**
+  String get premium_upgrade_unlock_document_description;
+
+  /// No description provided for @premium_upgrade_unlock_real_time.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock real-time conversation mode'**
+  String get premium_upgrade_unlock_real_time;
+
+  /// No description provided for @premium_upgrade_unlock_real_time_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Continuously listen and translate conversations between two languages.'**
+  String get premium_upgrade_unlock_real_time_description;
+
+  /// No description provided for @premium_upgrade_choose_your_plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your plan'**
+  String get premium_upgrade_choose_your_plan;
+
+  /// No description provided for @premium_upgrade_button_upgrade_to_premium.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade to Premium'**
+  String get premium_upgrade_button_upgrade_to_premium;
+
+  /// No description provided for @premium_upgrade_annual.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual'**
+  String get premium_upgrade_annual;
+
+  /// No description provided for @premium_upgrade_monthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get premium_upgrade_monthly;
+
+  /// No description provided for @premium_upgrade_year.
+  ///
+  /// In en, this message translates to:
+  /// **' / year'**
+  String get premium_upgrade_year;
+
+  /// No description provided for @premium_upgrade_month.
+  ///
+  /// In en, this message translates to:
+  /// **' / mo'**
+  String get premium_upgrade_month;
+
+  /// No description provided for @premium_upgrade_save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save ~{percent}%'**
+  String premium_upgrade_save(Object percent);
+
+  /// No description provided for @premium_upgrade_best_value.
+  ///
+  /// In en, this message translates to:
+  /// **'BEST VALUE'**
+  String get premium_upgrade_best_value;
+
+  /// No description provided for @premium_upgrade_dot.
+  ///
+  /// In en, this message translates to:
+  /// **'•'**
+  String get premium_upgrade_dot;
+
+  /// No description provided for @premium_upgrade_button_restore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchase'**
+  String get premium_upgrade_button_restore;
+
+  /// No description provided for @premium_upgrade_button_terms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms'**
+  String get premium_upgrade_button_terms;
+
+  /// No description provided for @premium_upgrade_button_privacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get premium_upgrade_button_privacy;
+
+  /// No description provided for @premium_upgrade_desc_subscriptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriptions renew automatically unless canceled. Manage your subscription through the App Store or Google Play.'**
+  String get premium_upgrade_desc_subscriptions;
+
   /// No description provided for @onboarding_skip.
   ///
   /// In en, this message translates to:

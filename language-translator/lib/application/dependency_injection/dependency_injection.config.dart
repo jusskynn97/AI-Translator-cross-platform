@@ -21,6 +21,8 @@ import 'package:ai_language_translator/presentation/screen/home/home_navigator.d
     as _i145;
 import 'package:ai_language_translator/presentation/screen/onboarding/onboarding_navigator.dart'
     as _i67;
+import 'package:ai_language_translator/presentation/screen/premium_upgrade/premium_upgrade_navigator.dart'
+    as _i706;
 import 'package:dio/dio.dart' as _i361;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:go_router/go_router.dart' as _i583;
@@ -60,6 +62,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i67.OnboardingNavigator>(
       () => _i67.OnboardingNavigator(router: gh<_i583.GoRouter>()),
+    );
+    gh.factory<_i706.PremiumUpgradeNavigator>(
+      () => _i706.PremiumUpgradeNavigator(router: gh<_i583.GoRouter>()),
     );
     gh.singleton<_i855.DioConfiguration>(
       () => _i855.DioConfiguration(

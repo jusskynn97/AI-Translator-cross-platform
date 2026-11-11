@@ -72,6 +72,7 @@ class _AssetIcon {
   final translate = '$_basePath/translate.webp';
   final travel = '$_basePath/travel.webp';
   final voicePerson = '$_basePath/voice_person.webp';
+  final tickBlueRound = '$_basePath/tick_blue_round.webp';
   final rightArrow = '$_basePath/right_arrow.webp';
   final mic = '$_basePath/mic.webp';
   final conversation = '$_basePath/conversation.webp';
