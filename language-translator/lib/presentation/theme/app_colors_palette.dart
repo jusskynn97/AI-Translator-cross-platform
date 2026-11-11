@@ -13,6 +13,7 @@ abstract final class AppColorsPalette {
   static const red700 = Color(0xFFBA1A1A);
 
   // Blue
+  static const blue50 = Color(0xFFEFF6FF);
   static const blue400 = Color(0xFF3998FD);
   static const blue500 = Color(0xFF0EA5E9);
   static const blue600 = Color(0xFF3B82F6);

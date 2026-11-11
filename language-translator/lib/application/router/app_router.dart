@@ -1,3 +1,4 @@
+import 'package:ai_language_translator/presentation/screen/premium_upgrade/premium_upgrade_page.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ai_language_translator/application/router/router_endpoint.dart';
@@ -12,7 +13,7 @@ final class AppRouter {
     initialLocation: RouterEndpoint.home.path,
     navigatorKey: RouterKey.rootNavigatorKey,
     // List of available routes in the application.
-    routes: <RouteBase>[_home, _setting],
+    routes: <RouteBase>[_home, _setting, _premiumUpgrade],
   );
 
   /// Route for the Home screen.
@@ -20,6 +21,13 @@ final class AppRouter {
     name: RouterEndpoint.home.name,
     path: RouterEndpoint.home.path,
     builder: (context, state) => const HomePage(),
+  );
+
+  /// Route for the Premium Upgrade screen.
+  GoRoute get _premiumUpgrade => GoRoute(
+    name: RouterEndpoint.premiumUpgrade.name,
+    path: RouterEndpoint.premiumUpgrade.path,
+    builder: (context, state) => const PremiumUpgradePage(),
   );
 
   GoRoute get _setting => GoRoute(

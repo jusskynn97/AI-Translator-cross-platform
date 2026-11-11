@@ -10,4 +10,74 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get home_title => 'Home';
+
+  @override
+  String get premium_upgrade_title_app_bar => 'PREMIUM UPGRADE';
+
+  @override
+  String get premium_upgrade_title => 'Go Premium';
+
+  @override
+  String get premium_upgrade_description =>
+      'Unlock advanced translation features and enjoy an ad-free experience.';
+
+  @override
+  String get premium_upgrade_remove_ads => 'Remove ads';
+
+  @override
+  String get premium_upgrade_unlock_document => 'Unlock document translation';
+
+  @override
+  String get premium_upgrade_unlock_document_description =>
+      'Translate PDF and DOCX files into copyable text.';
+
+  @override
+  String get premium_upgrade_unlock_real_time =>
+      'Unlock real-time conversation mode';
+
+  @override
+  String get premium_upgrade_unlock_real_time_description =>
+      'Continuously listen and translate conversations between two languages.';
+
+  @override
+  String get premium_upgrade_choose_your_plan => 'Choose your plan';
+
+  @override
+  String get premium_upgrade_button_upgrade_to_premium => 'Upgrade to Premium';
+
+  @override
+  String get premium_upgrade_annual => 'Annual';
+
+  @override
+  String get premium_upgrade_monthly => 'Monthly';
+
+  @override
+  String get premium_upgrade_year => ' / year';
+
+  @override
+  String get premium_upgrade_month => ' / mo';
+
+  @override
+  String premium_upgrade_save(Object percent) {
+    return 'Save ~$percent%';
+  }
+
+  @override
+  String get premium_upgrade_best_value => 'BEST VALUE';
+
+  @override
+  String get premium_upgrade_dot => '•';
+
+  @override
+  String get premium_upgrade_button_restore => 'Restore purchase';
+
+  @override
+  String get premium_upgrade_button_terms => 'Terms';
+
+  @override
+  String get premium_upgrade_button_privacy => 'Privacy';
+
+  @override
+  String get premium_upgrade_desc_subscriptions =>
+      'Subscriptions renew automatically unless canceled. Manage your subscription through the App Store or Google Play.';
 }

@@ -1,0 +1,42 @@
+import 'package:ai_language_translator/presentation/common/widget/common_app_bar.dart';
+import 'package:ai_language_translator/presentation/screen/premium_upgrade/widget/premium_upgrade_mobile_layout.dart';
+import 'package:ai_language_translator/presentation/screen/premium_upgrade/widget/premium_upgrade_tablet_layout.dart';
+import 'package:ai_language_translator/utility/constant/asset_constant.dart';
+import 'package:ai_language_translator/utility/extension/build_context.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+
+class PremiumUpgradeViewContent extends StatelessWidget {
+  const PremiumUpgradeViewContent({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: CommonAppBar(
+        title: context.l10n.premium_upgrade_title_app_bar,
+        centerTitle: true,
+        onTrailingPressed: () {},
+        trailingIcon: SizedBox(
+          width: 32,
+          child: Center(
+            child: Image.asset(
+              AssetConstant.icon.cancelGray,
+              width: 16,
+              fit: .contain,
+            ),
+          ),
+        ),
+      ),
+      body: SafeArea(
+        bottom: false,
+        child: SingleChildScrollView(
+          padding: context.edgeInsets(left: 20, top: 24, right: 20, bottom: 0),
+          child: ResponsiveBuilder(
+            xs: (_) => const PremiumUpgradeMobileLayout(),
+            md: (_) => const PremiumUpgradeTabletLayout(),
+          ),
+        ),
+      ),
+    );
+  }
+}

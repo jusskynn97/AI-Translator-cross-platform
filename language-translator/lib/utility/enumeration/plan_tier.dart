@@ -1,0 +1,1 @@
+enum PlanTier { monthly, annual }
