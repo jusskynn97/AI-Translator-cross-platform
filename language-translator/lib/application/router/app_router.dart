@@ -1,5 +1,6 @@
 import 'package:ai_language_translator/presentation/screen/premium_upgrade/premium_upgrade_page.dart';
 import 'package:ai_language_translator/presentation/screen/onboarding/onboarding_page.dart';
+import 'package:ai_language_translator/presentation/screen/main/main_page.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ai_language_translator/application/router/router_endpoint.dart';
@@ -14,13 +15,72 @@ final class AppRouter {
     initialLocation: RouterEndpoint.home.path,
     navigatorKey: RouterKey.rootNavigatorKey,
     // List of available routes in the application.
-    routes: <RouteBase>[_home, _setting, _onboarding, _premiumUpgrade],
+    routes: <RouteBase>[_mainShell, _setting, _onboarding, _premiumUpgrade],
+  );
+
+  StatefulShellRoute get _mainShell => StatefulShellRoute.indexedStack(
+    builder: (context, state, navigationShell) =>
+        MainPage(navigationShell: navigationShell),
+    branches: [
+      StatefulShellBranch(
+        navigatorKey: RouterKey.cameraNavigatorKey,
+        routes: <RouteBase>[_camera],
+      ),
+      StatefulShellBranch(
+        navigatorKey: RouterKey.voiceNavigatorKey,
+        routes: <RouteBase>[_voice],
+      ),
+      StatefulShellBranch(
+        navigatorKey: RouterKey.homeNavigatorKey,
+        routes: <RouteBase>[_home],
+      ),
+      StatefulShellBranch(
+        navigatorKey: RouterKey.documentNavigatorKey,
+        routes: <RouteBase>[_documentation],
+      ),
+      StatefulShellBranch(
+        navigatorKey: RouterKey.conversatioNavigatorKey,
+        routes: <RouteBase>[_conversation],
+      ),
+    ],
   );
 
   /// Route for the Home screen.
   GoRoute get _home => GoRoute(
     name: RouterEndpoint.home.name,
     path: RouterEndpoint.home.path,
+    builder: (context, state) => const HomePage(),
+  );
+
+  /// Route for the camera screen.
+  GoRoute get _camera => GoRoute(
+    name: RouterEndpoint.camera.name,
+    path: RouterEndpoint.camera.path,
+    // TODO: Update page
+    builder: (context, state) => const HomePage(),
+  );
+
+  /// Route for the voice screen.
+  GoRoute get _voice => GoRoute(
+    name: RouterEndpoint.voice.name,
+    path: RouterEndpoint.voice.path,
+    // TODO: Update page
+    builder: (context, state) => const HomePage(),
+  );
+
+  /// Route for the documentation screen.
+  GoRoute get _documentation => GoRoute(
+    name: RouterEndpoint.documentation.name,
+    path: RouterEndpoint.documentation.path,
+    // TODO: Update page
+    builder: (context, state) => const HomePage(),
+  );
+
+  /// Route for the conversation screen.
+  GoRoute get _conversation => GoRoute(
+    name: RouterEndpoint.conversation.name,
+    path: RouterEndpoint.conversation.path,
+    // TODO: Update page
     builder: (context, state) => const HomePage(),
   );
 
