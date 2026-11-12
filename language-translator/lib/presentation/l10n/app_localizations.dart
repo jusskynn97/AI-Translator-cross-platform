@@ -297,6 +297,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Start Translating'**
   String get onboarding_start_translating;
+
+  /// No description provided for @nav_home.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get nav_home;
+
+  /// No description provided for @nav_camera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get nav_camera;
+
+  /// No description provided for @nav_voice.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice'**
+  String get nav_voice;
+
+  /// No description provided for @nav_document.
+  ///
+  /// In en, this message translates to:
+  /// **'Document'**
+  String get nav_document;
+
+  /// No description provided for @nav_conversation.
+  ///
+  /// In en, this message translates to:
+  /// **'Conversation'**
+  String get nav_conversation;
+
+  /// No description provided for @app_title.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Language Translator'**
+  String get app_title;
 }
 
 class _AppLocalizationsDelegate

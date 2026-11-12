@@ -36,6 +36,12 @@
   "onboarding_business": "Business",
   "onboarding_education": "Education",
   "onboarding_daily_life": "Daily Life",
-  "onboarding_start_translating": "Start Translating"
+  "onboarding_start_translating": "Start Translating",
 
+  "nav_home": "Home",
+  "nav_camera": "Camera",
+  "nav_voice": "Voice",
+  "nav_document": "Document",
+  "nav_conversation": "Conversation",
+  "app_title": "AI Language Translator"
 }

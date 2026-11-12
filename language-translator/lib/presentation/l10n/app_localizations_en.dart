@@ -119,4 +119,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboarding_start_translating => 'Start Translating';
+
+  @override
+  String get nav_home => 'Home';
+
+  @override
+  String get nav_camera => 'Camera';
+
+  @override
+  String get nav_voice => 'Voice';
+
+  @override
+  String get nav_document => 'Document';
+
+  @override
+  String get nav_conversation => 'Conversation';
+
+  @override
+  String get app_title => 'AI Language Translator';
 }

@@ -4,6 +4,10 @@ enum RouterEndpoint {
   home(host: null, path: '/'),
   setting(path: '/setting'),
   premiumUpgrade(path: '/premium-upgrade'),
+  camera(path: '/camera'),
+  voice(path: '/voice'),
+  documentation(path: '/documentation'),
+  conversation(path: '/conversation'),
   onboarding(path: '/onboarding');
 
   final String path;
