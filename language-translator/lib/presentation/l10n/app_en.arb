@@ -43,5 +43,15 @@
   "nav_voice": "Voice",
   "nav_document": "Document",
   "nav_conversation": "Conversation",
-  "app_title": "AI Language Translator"
+  "app_title": "AI Language Translator",
+
+  "voice_ready": "READY TO TRANSLATE",
+  "voice_description": "Press the button and start speaking. High-fidelity conversion happens in real-time",
+  "voice_start": "Tap to start",
+  "voice_finish": "Tap to finish",
+  "voice_listening": "Listening...",
+
+  "auto_detect": "Auto-Detect",
+  "select_language": "Select Language",
+  "cancel": "Cancel"
 }

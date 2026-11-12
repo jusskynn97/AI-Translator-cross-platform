@@ -1,5 +1,6 @@
 import 'package:ai_language_translator/presentation/screen/premium_upgrade/premium_upgrade_page.dart';
 import 'package:ai_language_translator/presentation/screen/onboarding/onboarding_page.dart';
+import 'package:ai_language_translator/presentation/screen/voice/voice_page.dart';
 import 'package:ai_language_translator/presentation/screen/main/main_page.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -65,7 +66,7 @@ final class AppRouter {
     name: RouterEndpoint.voice.name,
     path: RouterEndpoint.voice.path,
     // TODO: Update page
-    builder: (context, state) => const HomePage(),
+    builder: (context, state) => const VoicePage(),
   );
 
   /// Route for the documentation screen.

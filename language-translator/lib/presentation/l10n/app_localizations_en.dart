@@ -137,4 +137,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get app_title => 'AI Language Translator';
+
+  @override
+  String get voice_ready => 'READY TO TRANSLATE';
+
+  @override
+  String get voice_description =>
+      'Press the button and start speaking. High-fidelity conversion happens in real-time';
+
+  @override
+  String get voice_start => 'Tap to start';
+
+  @override
+  String get voice_finish => 'Tap to finish';
+
+  @override
+  String get voice_listening => 'Listening...';
+
+  @override
+  String get auto_detect => 'Auto-Detect';
+
+  @override
+  String get select_language => 'Select Language';
+
+  @override
+  String get cancel => 'Cancel';
 }
