@@ -21,6 +21,7 @@ class NavBarItemConstant {
     NavBarItem(
       branchIndex: 2,
       inactiveIcon: AssetConstant.icon.homeNavbarBlue,
+      inactiveIconNavRail: AssetConstant.icon.homeNavbarGray,
       activeIcon: AssetConstant.icon.homeNavbarWhite,
       labelBuilder: (context) => context.l10n.nav_home,
     ),

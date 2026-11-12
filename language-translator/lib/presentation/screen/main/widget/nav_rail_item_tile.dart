@@ -1,6 +1,6 @@
 import 'package:ai_language_translator/domain/model/nav_bar_item.dart';
+import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
 import 'package:ai_language_translator/presentation/theme/app_text_palette.dart';
-import 'package:ai_language_translator/utility/extension/nav_bar_item.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
@@ -34,7 +34,7 @@ class NavRailItemTile extends StatelessWidget {
               child: Center(
                 child: AnimatedCrossFade(
                   firstChild: Image.asset(
-                    item.inactiveIcon,
+                    item.inactiveIconNavRail,
                     width: 24,
                     height: 24,
                   ),
@@ -62,7 +62,9 @@ class NavRailItemTile extends StatelessWidget {
                   title,
                   style: AppTypography.bold.copyWith(
                     fontSize: 16,
-                    color: item.textColor(isActive),
+                    color: isActive
+                        ? AppColorsPalette.white
+                        : AppColorsPalette.gray600,
                   ),
                   maxLines: 1,
                   overflow: .clip,
