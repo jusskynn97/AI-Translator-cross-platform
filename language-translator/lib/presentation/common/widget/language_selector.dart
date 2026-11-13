@@ -1,13 +1,20 @@
 import 'dart:io';
 
+import 'package:ai_language_translator/application/view_model/global_view_model.dart';
+import 'package:ai_language_translator/presentation/common/widget/language_picker_bottom_sheet.dart';
+import 'package:ai_language_translator/presentation/common/widget/language_picker_dropdown.dart';
 import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
 import 'package:ai_language_translator/presentation/theme/app_text_palette.dart';
 import 'package:ai_language_translator/utility/constant/asset_constant.dart';
+import 'package:ai_language_translator/utility/dialog_utility.dart';
 import 'package:ai_language_translator/utility/enumeration/language_type.dart';
+import 'package:ai_language_translator/utility/enumeration/translation_language.dart';
 import 'package:ai_language_translator/utility/extension/build_context.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
-class LanguageSelector extends StatefulWidget {
+class LanguageSelector extends StatelessWidget {
   const LanguageSelector({
     super.key,
     required this.fontSize,
@@ -17,58 +24,94 @@ class LanguageSelector extends StatefulWidget {
 
   final double fontSize;
   final LanguageType selectorType;
-
   final double barWidth;
 
   @override
-  State<LanguageSelector> createState() => _LanguageSelectorState();
-}
-
-class _LanguageSelectorState extends State<LanguageSelector> {
-  final LayerLink _layerLink = LayerLink();
-
-  @override
-  void dispose() {
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    return CompositedTransformTarget(
-      link: _layerLink,
-      child: GestureDetector(
-        onTap: Platform.isAndroid ? showOverlay : showBottomSheet,
-        child: _LanguageButton(fontSize: widget.fontSize, alignment: .center),
-      ),
+    final isSource = selectorType == .source;
+
+    return BlocSelector<
+      GlobalViewModel,
+      GlobalViewModelState,
+      TranslationLanguage?
+    >(
+      selector: (state) =>
+          isSource ? state.sourceLanguage : state.targetLanguage,
+      builder: (context, selectedLanguage) {
+        final label = selectedLanguage?.displayName ?? context.l10n.auto_detect;
+
+        final button = _LanguageButton(label: label, fontSize: fontSize);
+
+        // iOS → bottom sheet
+        if (!Platform.isAndroid) {
+          return GestureDetector(
+            behavior: .opaque,
+            onTap: () => DialogUtility.showBottomSheetModal(
+              context: context,
+              child: LanguagePickerBottomSheet(
+                selectedLanguage: selectedLanguage,
+                listLanguage: _languages,
+                showAutoDetect: isSource,
+                isSourceLanguage: isSource,
+                onLanguageSelected: (language) =>
+                    handleLanguageSelected(context, language),
+              ),
+            ),
+            child: button,
+          );
+        }
+
+        // Android → popup menu
+        return LanguagePickerDropdown(
+          barWidth: barWidth,
+          buttonHeight: context.h(50),
+          selectedLanguage: selectedLanguage,
+          listLanguage: _languages,
+          showAutoDetect: isSource,
+          isSourceLanguage: isSource,
+          onLanguageSelected: (language) =>
+              handleLanguageSelected(context, language),
+          child: button,
+        );
+      },
     );
   }
 
-  void showOverlay() {
-    // TODO: Show overlay for language selection
-  }
+  // TODO: Remove get mock data
+  static List<TranslationLanguage> get _languages => TranslationLanguage.values;
 
-  void showBottomSheet() {
-    // TODO: Show bottom sheet for language selection
+  /// Handle when change source language and target language
+  void handleLanguageSelected(
+    BuildContext context,
+    TranslationLanguage? language,
+  ) {
+    final isSource = selectorType == .source;
+
+    if (isSource) {
+      context.read<GlobalViewModel>().setSourceLanguage(language);
+    } else if (language != null) {
+      context.read<GlobalViewModel>().setTargetLanguage(language);
+    }
   }
 }
 
 class _LanguageButton extends StatelessWidget {
-  const _LanguageButton({required this.fontSize, required this.alignment});
+  const _LanguageButton({required this.fontSize, required this.label});
+
+  final String label;
   final double fontSize;
-  final AlignmentGeometry alignment;
 
   @override
   Widget build(BuildContext context) {
     return Align(
-      alignment: alignment,
+      alignment: .center,
       child: Row(
         mainAxisSize: .min,
         spacing: 8,
         children: [
           Flexible(
             child: Text(
-              // TODO: Replace with selected language
-              'Auto-detect',
+              label,
               maxLines: 1,
               overflow: .ellipsis,
               style: AppTypography.regular.copyWith(

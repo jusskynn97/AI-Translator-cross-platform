@@ -1,8 +1,10 @@
+import 'package:ai_language_translator/application/view_model/global_view_model.dart';
 import 'package:ai_language_translator/presentation/common/widget/language_selector.dart';
 import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
 import 'package:ai_language_translator/utility/constant/asset_constant.dart';
 import 'package:ai_language_translator/utility/extension/build_context.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 class ChangeLanguageBar extends StatelessWidget {
@@ -30,53 +32,48 @@ class ChangeLanguageBar extends StatelessWidget {
         borderRadius: .circular(9999),
         border: .all(width: 1, color: AppColorsPalette.gray250),
       ),
-      child: Padding(
-        padding: const .symmetric(horizontal: 20),
-        child: Row(
-          children: [
-            Expanded(
-              child: Align(
-                alignment: .centerLeft,
-                child: LanguageSelector(
-                  fontSize: fontSize,
-                  selectorType: .source,
-                  barWidth: barWidth,
+      child: Row(
+        children: [
+          Expanded(
+            child: Align(
+              alignment: .center,
+              child: LanguageSelector(
+                fontSize: fontSize,
+                selectorType: .source,
+                barWidth: barWidth,
+              ),
+            ),
+          ),
+          Material(
+            color: AppColorsPalette.blue800,
+            shape: const CircleBorder(),
+            clipBehavior: .antiAlias,
+            child: InkWell(
+              onTap: () => context.read<GlobalViewModel>().swapLanguages(),
+              child: Container(
+                width: context.w(40),
+                height: context.h(40),
+                alignment: .center,
+                child: Image.asset(
+                  AssetConstant.icon.swapWhite,
+                  width: context.w(24),
+                  height: context.h(24),
+                  fit: .contain,
                 ),
               ),
             ),
-            Material(
-              color: AppColorsPalette.blue800,
-              shape: const CircleBorder(),
-              clipBehavior: .antiAlias,
-              child: InkWell(
-                onTap: () => {
-                  // TODO: Swap source and target languages
-                },
-                child: Container(
-                  width: context.w(40),
-                  height: context.h(40),
-                  alignment: .center,
-                  child: Image.asset(
-                    AssetConstant.icon.swapWhite,
-                    width: context.w(24),
-                    height: context.h(24),
-                    fit: .contain,
-                  ),
-                ),
+          ),
+          Expanded(
+            child: Align(
+              alignment: .center,
+              child: LanguageSelector(
+                fontSize: fontSize,
+                selectorType: .target,
+                barWidth: barWidth,
               ),
             ),
-            Expanded(
-              child: Align(
-                alignment: .centerRight,
-                child: LanguageSelector(
-                  fontSize: fontSize,
-                  selectorType: .target,
-                  barWidth: barWidth,
-                ),
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
