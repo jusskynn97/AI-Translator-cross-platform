@@ -53,4 +53,7 @@ abstract final class AppColorsPalette {
 
   // Cyan
   static const cyan700 = Color(0xFF006591);
+
+  // Indigo
+  static const indigo700 = Color(0xFF4338CA);
 }

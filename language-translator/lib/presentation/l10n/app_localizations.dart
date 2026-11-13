@@ -333,6 +333,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'AI Language Translator'**
   String get app_title;
+
+  /// No description provided for @voice_ready.
+  ///
+  /// In en, this message translates to:
+  /// **'READY TO TRANSLATE'**
+  String get voice_ready;
+
+  /// No description provided for @voice_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Press the button and start speaking. High-fidelity conversion happens in real-time'**
+  String get voice_description;
+
+  /// No description provided for @voice_start.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to start'**
+  String get voice_start;
+
+  /// No description provided for @voice_finish.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to finish'**
+  String get voice_finish;
+
+  /// No description provided for @voice_listening.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening...'**
+  String get voice_listening;
+
+  /// No description provided for @auto_detect.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-Detect'**
+  String get auto_detect;
+
+  /// No description provided for @select_language.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Language'**
+  String get select_language;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
 }
 
 class _AppLocalizationsDelegate
