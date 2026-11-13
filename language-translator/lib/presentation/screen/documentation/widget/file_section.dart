@@ -1,0 +1,103 @@
+import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
+import 'package:ai_language_translator/presentation/theme/app_text_palette.dart';
+import 'package:ai_language_translator/utility/constant/asset_constant.dart';
+import 'package:ai_language_translator/utility/extension/build_context.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+
+class FileSection extends StatelessWidget {
+  const FileSection({super.key, this.isSuccess = false});
+  final bool isSuccess;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: .infinity,
+      decoration: BoxDecoration(
+        color: AppColorsPalette.white,
+        borderRadius: .circular(16),
+        border: .all(color: AppColorsPalette.gray250, width: 1),
+      ),
+      child: Padding(
+        padding: const .all(17),
+        child: Row(
+          spacing: 16,
+          mainAxisAlignment: .spaceBetween,
+          children: [
+            Row(
+              spacing: 16,
+              children: [
+                SizedBox.square(
+                  dimension: context.r(42),
+                  child: Container(
+                    decoration: const BoxDecoration(
+                      color: AppColorsPalette.lavender50,
+                      borderRadius: .all(.circular(12)),
+                    ),
+                    child: Center(
+                      child: Image.asset(
+                        AssetConstant.icon.document,
+                        height: context.h(15),
+                        width: context.w(18),
+                        fit: .contain,
+                      ),
+                    ),
+                  ),
+                ),
+                Column(
+                  crossAxisAlignment: .start,
+                  children: [
+                    if (isSuccess)
+                      Text(
+                        'ORIGINAL FILE',
+                        style: AppTypography.bold.copyWith(
+                          fontSize: context.lp(12, tablet: 14, smallMobile: 10),
+                          height: 16 / 12,
+                          color: AppColorsPalette.lavender300,
+                        ),
+                      ),
+                    Text(
+                      'document_fragment.docx',
+                      style: AppTypography.semiBold.copyWith(
+                        fontSize: context.lp(16, tablet: 18, smallMobile: 14),
+                        height: 24 / 16,
+                        color: AppColorsPalette.slate900,
+                      ),
+                    ),
+                    Text(
+                      '24 KB • DOCX',
+                      style: AppTypography.semiBold.copyWith(
+                        fontSize: context.lp(12, tablet: 14, smallMobile: 10),
+                        height: 16 / 12,
+                        color: AppColorsPalette.gray600,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+
+            SizedBox.square(
+              dimension: context.r(42),
+              child: Container(
+                decoration: const BoxDecoration(
+                  color: AppColorsPalette.lavender50,
+                  borderRadius: .all(.circular(12)),
+                ),
+                child: Center(
+                  child: Image.asset(
+                    isSuccess
+                        ? AssetConstant.icon.reload
+                        : AssetConstant.icon.pencil,
+                    height: context.h(15),
+                    fit: .contain,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

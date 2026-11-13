@@ -1,3 +1,4 @@
+import 'package:ai_language_translator/presentation/screen/documentation/documentation_page.dart';
 import 'package:ai_language_translator/presentation/screen/premium_upgrade/premium_upgrade_page.dart';
 import 'package:ai_language_translator/presentation/screen/onboarding/onboarding_page.dart';
 import 'package:ai_language_translator/presentation/screen/voice/voice_page.dart';
@@ -74,7 +75,7 @@ final class AppRouter {
     name: RouterEndpoint.documentation.name,
     path: RouterEndpoint.documentation.path,
     // TODO: Update page
-    builder: (context, state) => const HomePage(),
+    builder: (context, state) => const DocumentationPage(),
   );
 
   /// Route for the conversation screen.

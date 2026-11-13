@@ -364,6 +364,90 @@ abstract class AppLocalizations {
   /// **'Listening...'**
   String get voice_listening;
 
+  /// No description provided for @documentation_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Translate a document'**
+  String get documentation_title;
+
+  /// No description provided for @documentation_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload a PDF or DOCX file to extract text and translate it.'**
+  String get documentation_description;
+
+  /// No description provided for @documentation_choose_file.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose file'**
+  String get documentation_choose_file;
+
+  /// No description provided for @documentation_supported.
+  ///
+  /// In en, this message translates to:
+  /// **'Supported formats: PDF, DOCX'**
+  String get documentation_supported;
+
+  /// No description provided for @documentation_about_title.
+  ///
+  /// In en, this message translates to:
+  /// **'About document translation'**
+  String get documentation_about_title;
+
+  /// No description provided for @documentation_about_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Translate text content from supported document files quickly and clearly.'**
+  String get documentation_about_description;
+
+  /// No description provided for @documentation_supported_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Supported file types'**
+  String get documentation_supported_title;
+
+  /// No description provided for @documentation_supported_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Only PDF and DOCX documents are supported.'**
+  String get documentation_supported_description;
+
+  /// No description provided for @documentation_text_only_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Text-only translation'**
+  String get documentation_text_only_title;
+
+  /// No description provided for @documentation_text_only_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Only textual content inside the document is translated. Text that appears inside images in the document is not translated.'**
+  String get documentation_text_only_description;
+
+  /// No description provided for @documentation_output_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Output format'**
+  String get documentation_output_title;
+
+  /// No description provided for @documentation_output_description.
+  ///
+  /// In en, this message translates to:
+  /// **'The translated result is displayed as copyable text. It does not replace the original text inside the file and does not preserve the original document formatting.'**
+  String get documentation_output_description;
+
+  /// No description provided for @documentation_analyzing.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyzing...'**
+  String get documentation_analyzing;
+
+  /// No description provided for @documentation_analyzing_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Extracting text and identifying context for accurate translation.'**
+  String get documentation_analyzing_description;
+
   /// No description provided for @auto_detect.
   ///
   /// In en, this message translates to:
@@ -381,6 +465,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel'**
   String get cancel;
+
+  /// No description provided for @copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get copy;
 }
 
 class _AppLocalizationsDelegate
