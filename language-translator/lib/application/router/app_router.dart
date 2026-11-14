@@ -1,5 +1,6 @@
 import 'package:ai_language_translator/presentation/screen/premium_upgrade/premium_upgrade_page.dart';
 import 'package:ai_language_translator/presentation/screen/onboarding/onboarding_page.dart';
+import 'package:ai_language_translator/presentation/screen/setting_playback_speed/setting_playback_speed_page.dart';
 import 'package:ai_language_translator/presentation/screen/voice/voice_page.dart';
 import 'package:ai_language_translator/presentation/screen/main/main_page.dart';
 import 'package:flutter/material.dart';
@@ -16,7 +17,13 @@ final class AppRouter {
     initialLocation: RouterEndpoint.home.path,
     navigatorKey: RouterKey.rootNavigatorKey,
     // List of available routes in the application.
-    routes: <RouteBase>[_mainShell, _setting, _onboarding, _premiumUpgrade],
+    routes: <RouteBase>[
+      _mainShell,
+      _setting,
+      _onboarding,
+      _premiumUpgrade,
+      _settingPlaybackSpeed,
+    ],
   );
 
   StatefulShellRoute get _mainShell => StatefulShellRoute.indexedStack(
@@ -98,6 +105,12 @@ final class AppRouter {
     builder: (context, state) =>
         // TODO: Replace with setting page
         const Scaffold(body: Center(child: Text('Setting'))),
+  );
+
+  GoRoute get _settingPlaybackSpeed => GoRoute(
+    name: RouterEndpoint.settingPlaybackSpeed.name,
+    path: RouterEndpoint.settingPlaybackSpeed.path,
+    builder: (context, state) => const SettingPlaybackSpeedPage(),
   );
 
   GoRoute get _onboarding => GoRoute(
