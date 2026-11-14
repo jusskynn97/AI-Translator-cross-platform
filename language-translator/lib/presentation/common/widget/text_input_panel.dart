@@ -1,0 +1,209 @@
+import 'package:ai_language_translator/presentation/common/widget/clickable_text.dart';
+import 'package:ai_language_translator/presentation/common/widget/common_icon_button.dart';
+import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
+import 'package:ai_language_translator/presentation/theme/app_text_palette.dart';
+import 'package:ai_language_translator/utility/constant/asset_constant.dart';
+import 'package:ai_language_translator/utility/enumeration/language_type.dart';
+import 'package:ai_language_translator/utility/extension/build_context.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+
+class TextInputPanel extends StatefulWidget {
+  const TextInputPanel({
+    super.key,
+    required this.languageType,
+    this.text,
+    this.onChanged,
+    this.onTap,
+    this.onClear,
+    this.enabled,
+  });
+
+  final LanguageType languageType;
+  final String? text;
+  final ValueChanged<String>? onChanged;
+  final VoidCallback? onTap;
+  final VoidCallback? onClear;
+  final bool? enabled;
+
+  @override
+  State<TextInputPanel> createState() => _TextInputPanelState();
+}
+
+class _TextInputPanelState extends State<TextInputPanel> {
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: widget.text);
+  }
+
+  @override
+  void didUpdateWidget(covariant TextInputPanel oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.text != oldWidget.text && widget.text != _controller.text) {
+      _controller.text = widget.text ?? '';
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isSource = widget.languageType == .source;
+
+    final double maxFieldHeight = context.lp(
+      context.h(200),
+      tablet: context.h(200),
+      smallMobile: context.h(150),
+    );
+
+    return Container(
+      width: .infinity,
+      decoration: BoxDecoration(
+        color: AppColorsPalette.white,
+        borderRadius: .circular(16),
+        border: .all(color: AppColorsPalette.gray250, width: 1),
+      ),
+      child: Column(
+        mainAxisSize: .min,
+        children: [
+          Padding(
+            padding: const .symmetric(horizontal: 16.0),
+            child: Row(
+              mainAxisAlignment: .spaceBetween,
+              crossAxisAlignment: .baseline,
+              textBaseline: .alphabetic,
+              children: [
+                Padding(
+                  padding: const .only(top: 14, bottom: 6),
+                  child: Text(
+                    // TODO: Remove mock data
+                    isSource ? 'ENGLISH' : 'VIETNAMESE',
+                    style: AppTypography.semiBold.copyWith(
+                      fontSize: 12,
+                      height: 16 / 12,
+                      wordSpacing: 0.6,
+                      color: AppColorsPalette.gray850,
+                    ),
+                  ),
+                ),
+                if (isSource)
+                  ClickableText(
+                    onTap: widget.onClear ?? () {},
+                    text: context.l10n.clear,
+                    style: AppTypography.regular.copyWith(
+                      fontSize: 14,
+                      height: 16 / 14,
+                      color: AppColorsPalette.blue800,
+                    ),
+                    hitPadding: const .only(top: 14, bottom: 6, left: 20),
+                  )
+                else
+                  const SizedBox.shrink(),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const .symmetric(horizontal: 16.0, vertical: 8),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: maxFieldHeight),
+              child: GestureDetector(
+                onTap: () {
+                  widget.onTap?.call();
+                },
+                child: Container(
+                  padding: const .all(16),
+                  decoration: BoxDecoration(
+                    color: isSource
+                        ? AppColorsPalette.gray100
+                        : AppColorsPalette.blue50,
+                    borderRadius: .circular(8),
+                  ),
+                  child: TextField(
+                    controller: _controller,
+                    onChanged: widget.onChanged,
+                    maxLines: null,
+                    textAlignVertical: .top,
+                    scrollPhysics: const ClampingScrollPhysics(),
+                    readOnly: !isSource,
+                    style: AppTypography.regular.copyWith(
+                      fontSize: 16,
+                      height: 24 / 16,
+                      color: isSource
+                          ? AppColorsPalette.slate700
+                          : AppColorsPalette.blue900,
+                    ),
+                    decoration: InputDecoration(
+                      hintText: context.l10n.type_something,
+                      hintStyle: AppTypography.regular.copyWith(
+                        fontSize: 16,
+                        height: 24 / 16,
+                        color: AppColorsPalette.gray500,
+                      ),
+                      border: .none,
+                      isCollapsed: true,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          Padding(
+            padding: const .symmetric(horizontal: 16.0, vertical: 14),
+            child: Row(
+              spacing: 8,
+              mainAxisAlignment: isSource ? .end : .start,
+              children: !isSource
+                  ? [
+                      CommonIconButton(
+                        asset: AssetConstant.icon.copyBlue,
+                        width: 14,
+                        rippleSize: 30,
+                        // TODO: Wire up copy action
+                        onTap: () {},
+                      ),
+                      CommonIconButton(
+                        asset: AssetConstant.icon.soundBlue,
+                        width: 15,
+                        rippleSize: 30,
+                        // TODO: Wire up sound action
+                        onTap: () {},
+                      ),
+                      const Spacer(),
+                      CommonIconButton(
+                        asset: AssetConstant.icon.threeDotBlue,
+                        width: 3,
+                        rippleSize: 30,
+                        // TODO: Wire up three dot action
+                        onTap: () {},
+                      ),
+                    ]
+                  : [
+                      CommonIconButton(
+                        asset: AssetConstant.icon.copyGray,
+                        width: 14,
+                        rippleSize: 30,
+                        // TODO: Wire up copy action
+                        onTap: () {},
+                      ),
+                      CommonIconButton(
+                        asset: AssetConstant.icon.soundGray,
+                        width: 15,
+                        rippleSize: 30,
+                        // TODO: Wire up sound action
+                        onTap: () {},
+                      ),
+                    ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

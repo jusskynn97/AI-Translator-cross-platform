@@ -162,4 +162,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cancel => 'Cancel';
+
+  @override
+  String get clear => 'Clear';
+
+  @override
+  String get view_all_history => 'View All History';
+
+  @override
+  String get recent_activity => 'Recent Activity';
+
+  @override
+  String get type_something => 'Type something...';
+
+  @override
+  String time_hour_ago(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours ago',
+      one: 'an hour ago',
+    );
+    return '$_temp0';
+  }
 }
