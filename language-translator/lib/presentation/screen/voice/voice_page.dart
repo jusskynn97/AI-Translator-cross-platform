@@ -12,9 +12,7 @@ class VoicePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider<VoiceViewModel>(
-          create: (_) => GetIt.I<VoiceViewModel>(),
-        ),
+        BlocProvider<VoiceViewModel>(create: (_) => GetIt.I<VoiceViewModel>()),
         RepositoryProvider<VoiceNavigator>(
           create: (_) => GetIt.I<VoiceNavigator>(),
         ),

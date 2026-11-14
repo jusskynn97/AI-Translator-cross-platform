@@ -381,6 +381,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel'**
   String get cancel;
+
+  /// No description provided for @clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clear;
+
+  /// No description provided for @view_all_history.
+  ///
+  /// In en, this message translates to:
+  /// **'View All History'**
+  String get view_all_history;
+
+  /// No description provided for @recent_activity.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Activity'**
+  String get recent_activity;
+
+  /// No description provided for @type_something.
+  ///
+  /// In en, this message translates to:
+  /// **'Type something...'**
+  String get type_something;
+
+  /// No description provided for @time_hour_ago.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{an hour ago} other{{count} hours ago}}'**
+  String time_hour_ago(int count);
 }
 
 class _AppLocalizationsDelegate

@@ -53,5 +53,17 @@
 
   "auto_detect": "Auto-Detect",
   "select_language": "Select Language",
-  "cancel": "Cancel"
+  "cancel": "Cancel",
+  "clear": "Clear",
+  "view_all_history": "View All History",
+  "recent_activity": "Recent Activity",
+  "type_something": "Type something...",
+  "time_hour_ago": "{count, plural, =1{an hour ago} other{{count} hours ago}}",
+  "@time_hour_ago": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }
