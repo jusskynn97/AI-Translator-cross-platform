@@ -364,6 +364,30 @@ abstract class AppLocalizations {
   /// **'Listening...'**
   String get voice_listening;
 
+  /// No description provided for @setting_preview.
+  ///
+  /// In en, this message translates to:
+  /// **'PREVIEW'**
+  String get setting_preview;
+
+  /// No description provided for @setting_play_preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Play preview'**
+  String get setting_play_preview;
+
+  /// No description provided for @setting_preview_text.
+  ///
+  /// In en, this message translates to:
+  /// **'This is how translated speech will sound.'**
+  String get setting_preview_text;
+
+  /// No description provided for @setting_save_speed.
+  ///
+  /// In en, this message translates to:
+  /// **'Save speed'**
+  String get setting_save_speed;
+
   /// No description provided for @auto_detect.
   ///
   /// In en, this message translates to:
@@ -381,6 +405,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel'**
   String get cancel;
+
+  /// No description provided for @back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
 
   /// No description provided for @clear.
   ///

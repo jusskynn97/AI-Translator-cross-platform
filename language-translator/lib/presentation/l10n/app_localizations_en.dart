@@ -155,6 +155,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get voice_listening => 'Listening...';
 
   @override
+  String get setting_preview => 'PREVIEW';
+
+  @override
+  String get setting_play_preview => 'Play preview';
+
+  @override
+  String get setting_preview_text =>
+      'This is how translated speech will sound.';
+
+  @override
+  String get setting_save_speed => 'Save speed';
+
+  @override
   String get auto_detect => 'Auto-Detect';
 
   @override
@@ -162,6 +175,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cancel => 'Cancel';
+
+  @override
+  String get back => 'Back';
 
   @override
   String get clear => 'Clear';

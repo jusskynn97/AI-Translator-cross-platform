@@ -51,9 +51,15 @@
   "voice_finish": "Tap to finish",
   "voice_listening": "Listening...",
 
+  "setting_preview": "PREVIEW",
+  "setting_play_preview": "Play preview",
+  "setting_preview_text": "This is how translated speech will sound.",
+  "setting_save_speed": "Save speed",
+
   "auto_detect": "Auto-Detect",
   "select_language": "Select Language",
   "cancel": "Cancel",
+  "back": "Back",
   "clear": "Clear",
   "view_all_history": "View All History",
   "recent_activity": "Recent Activity",
