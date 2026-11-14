@@ -1,5 +1,5 @@
 import 'package:ai_language_translator/presentation/common/widget/clickable_text.dart';
-import 'package:ai_language_translator/presentation/common/widget/common_icon_button.dart';
+import 'package:ai_language_translator/presentation/common/widget/common_button.dart';
 import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
 import 'package:ai_language_translator/presentation/theme/app_text_palette.dart';
 import 'package:ai_language_translator/utility/constant/asset_constant.dart';
@@ -161,43 +161,80 @@ class _TextInputPanelState extends State<TextInputPanel> {
               mainAxisAlignment: isSource ? .end : .start,
               children: !isSource
                   ? [
-                      CommonIconButton(
-                        asset: AssetConstant.icon.copyBlue,
-                        width: 14,
-                        rippleSize: 30,
-                        // TODO: Wire up copy action
-                        onTap: () {},
+                      CommonButton.outline(
+                        width: 30,
+                        height: 30,
+                        padding: .zero,
+                        borderColor: AppColorsPalette.transparent,
+                        borderWidth: 0,
+                        leadingIcon: Image.asset(
+                          AssetConstant.icon.copyBlue,
+                          width: 14,
+                        ),
+                        onPressed: () {
+                          // TODO: Handle copy action
+                        },
                       ),
-                      CommonIconButton(
-                        asset: AssetConstant.icon.soundBlue,
-                        width: 15,
-                        rippleSize: 30,
-                        // TODO: Wire up sound action
-                        onTap: () {},
+
+                      CommonButton.outline(
+                        width: 30,
+                        height: 30,
+                        padding: .zero,
+                        borderColor: AppColorsPalette.transparent,
+                        borderWidth: 0,
+                        leadingIcon: Image.asset(
+                          AssetConstant.icon.soundBlue,
+                          width: 15,
+                        ),
+                        onPressed: () {
+                          // TODO: Handle sound action
+                        },
                       ),
                       const Spacer(),
-                      CommonIconButton(
-                        asset: AssetConstant.icon.threeDotBlue,
-                        width: 3,
-                        rippleSize: 30,
-                        // TODO: Wire up three dot action
-                        onTap: () {},
+                      CommonButton.outline(
+                        width: 30,
+                        height: 30,
+                        padding: .zero,
+                        borderColor: AppColorsPalette.transparent,
+                        borderWidth: 0,
+                        leadingIcon: Image.asset(
+                          AssetConstant.icon.threeDotBlue,
+                          width: 3,
+                        ),
+                        onPressed: () {
+                          // TODO: Handle three dot action
+                        },
                       ),
                     ]
                   : [
-                      CommonIconButton(
-                        asset: AssetConstant.icon.copyGray,
-                        width: 14,
-                        rippleSize: 30,
-                        // TODO: Wire up copy action
-                        onTap: () {},
+                      CommonButton.outline(
+                        width: 30,
+                        height: 30,
+                        padding: .zero,
+                        borderColor: AppColorsPalette.transparent,
+                        borderWidth: 0,
+                        leadingIcon: Image.asset(
+                          AssetConstant.icon.copyGray,
+                          width: 14,
+                        ),
+                        onPressed: () {
+                          // TODO: Handle copy action
+                        },
                       ),
-                      CommonIconButton(
-                        asset: AssetConstant.icon.soundGray,
-                        width: 15,
-                        rippleSize: 30,
-                        // TODO: Wire up sound action
-                        onTap: () {},
+
+                      CommonButton.outline(
+                        width: 30,
+                        height: 30,
+                        padding: .zero,
+                        borderColor: AppColorsPalette.transparent,
+                        borderWidth: 0,
+                        leadingIcon: Image.asset(
+                          AssetConstant.icon.soundGray,
+                          width: 15,
+                        ),
+                        onPressed: () {
+                          // TODO: Handle copy action
+                        },
                       ),
                     ],
             ),
