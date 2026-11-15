@@ -91,5 +91,30 @@
         "type": "int"
       }
     }
-  }
+  },
+
+  "report_description": "Tell us what seems wrong with this translation. Your feedback helps improve future results.",
+  "report_original_text_title": "ORIGINAL TEXT",
+  "report_translated_text_title": "TRANSLATED TEXT",
+  "report_source_prefix": "Source: {source}",
+  "@report_source_prefix": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "report_issue_title": "What is the issue?",
+  "report_issue_incorrect": "Incorrect translation",
+  "report_issue_incomplete": "Incomplete translation",
+  "report_issue_wrong_language": "Wrong language detected",
+  "report_issue_grammar": "Grammar or wording issue",
+  "report_issue_audio_mismatch": "Audio and text do not match",
+  "report_issue_offensive": "Offensive or unsafe content",
+  "report_issue_other": "Other",
+  "report_details_title": "Additional details",
+  "report_details_hint": "Describe the issue (optional)",
+  "report_submit": "Submit report",
+  "report_cancel": "Cancel",
+  "report_submitted_success": "Report submitted successfully!"
 }

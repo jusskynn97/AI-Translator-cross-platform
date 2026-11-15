@@ -10,4 +10,8 @@ class HomeNavigator extends BaseNavigator {
   void goToSetting() {
     router.pushNamed(RouterEndpoint.setting.name);
   }
+
+  void goToReportTranslation() {
+    router.pushNamed(RouterEndpoint.reportTranslationResult.name);
+  }
 }
