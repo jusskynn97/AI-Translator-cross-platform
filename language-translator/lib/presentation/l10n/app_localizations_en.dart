@@ -155,6 +155,57 @@ class AppLocalizationsEn extends AppLocalizations {
   String get voice_listening => 'Listening...';
 
   @override
+  String get documentation_title => 'Translate a document';
+
+  @override
+  String get documentation_description =>
+      'Upload a PDF or DOCX file to extract text and translate it.';
+
+  @override
+  String get documentation_choose_file => 'Choose file';
+
+  @override
+  String get documentation_supported => 'Supported formats: PDF, DOCX';
+
+  @override
+  String get documentation_about_title => 'About document translation';
+
+  @override
+  String get documentation_about_description =>
+      'Translate text content from supported document files quickly and clearly.';
+
+  @override
+  String get documentation_supported_title => 'Supported file types';
+
+  @override
+  String get documentation_supported_description =>
+      'Only PDF and DOCX documents are supported.';
+
+  @override
+  String get documentation_text_only_title => 'Text-only translation';
+
+  @override
+  String get documentation_text_only_description =>
+      'Only textual content inside the document is translated. Text that appears inside images in the document is not translated.';
+
+  @override
+  String get documentation_output_title => 'Output format';
+
+  @override
+  String get documentation_output_description =>
+      'The translated result is displayed as copyable text. It does not replace the original text inside the file and does not preserve the original document formatting.';
+
+  @override
+  String get documentation_analyzing => 'Analyzing...';
+
+  @override
+  String get documentation_analyzing_description =>
+      'Extracting text and identifying context for accurate translation.';
+
+  @override
+  String get documentation_original => 'ORIGINAL FILE';
+
+  @override
   String get setting_preview => 'PREVIEW';
 
   @override
@@ -175,6 +226,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cancel => 'Cancel';
+
+  @override
+  String get copy => 'Copy';
 
   @override
   String get back => 'Back';

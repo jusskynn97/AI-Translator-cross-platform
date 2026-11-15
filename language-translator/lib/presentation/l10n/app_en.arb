@@ -51,6 +51,23 @@
   "voice_finish": "Tap to finish",
   "voice_listening": "Listening...",
 
+  "documentation_title": "Translate a document",
+  "documentation_description": "Upload a PDF or DOCX file to extract text and translate it.",
+  "documentation_choose_file": "Choose file",
+  "documentation_supported": "Supported formats: PDF, DOCX",
+  "documentation_about_title": "About document translation",
+  "documentation_about_description": "Translate text content from supported document files quickly and clearly.",
+  "documentation_supported_title": "Supported file types",
+  "documentation_supported_description": "Only PDF and DOCX documents are supported.",
+  "documentation_text_only_title": "Text-only translation",
+  "documentation_text_only_description": "Only textual content inside the document is translated. Text that appears inside images in the document is not translated.",
+  "documentation_output_title": "Output format",
+  "documentation_output_description": "The translated result is displayed as copyable text. It does not replace the original text inside the file and does not preserve the original document formatting.",
+  "documentation_analyzing": "Analyzing...",
+  "documentation_analyzing_description": "Extracting text and identifying context for accurate translation.",
+  "documentation_original": "ORIGINAL FILE",
+
+
   "setting_preview": "PREVIEW",
   "setting_play_preview": "Play preview",
   "setting_preview_text": "This is how translated speech will sound.",
@@ -59,6 +76,9 @@
   "auto_detect": "Auto-Detect",
   "select_language": "Select Language",
   "cancel": "Cancel",
+  "copy": "Copy"
+
+,
   "back": "Back",
   "clear": "Clear",
   "view_all_history": "View All History",
