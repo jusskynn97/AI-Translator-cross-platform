@@ -1,4 +1,4 @@
-import 'package:ai_language_translator/presentation/common/widget/common_icon_button.dart';
+import 'package:ai_language_translator/presentation/common/widget/common_button.dart';
 import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
 import 'package:ai_language_translator/presentation/theme/app_text_palette.dart';
 import 'package:ai_language_translator/utility/constant/asset_constant.dart';
@@ -64,24 +64,36 @@ class ActivityItem extends StatelessWidget {
                   Row(
                     mainAxisSize: .min,
                     children: [
-                      CommonIconButton(
-                        asset: AssetConstant.icon.soundGray,
-                        onTap: () {
+                      CommonButton.outline(
+                        width: 30,
+                        height: 30,
+                        padding: .zero,
+                        borderColor: AppColorsPalette.transparent,
+                        borderWidth: 0,
+                        leadingIcon: Image.asset(
+                          AssetConstant.icon.soundGray,
+                          width: 15,
+                        ),
+                        onPressed: () {
                           // TODO: Handle play sound action
                         },
-                        width: 15,
-                        rippleSize: 30,
                       ),
 
-                      CommonIconButton(
-                        asset: isFavorite
-                            ? AssetConstant.icon.starBlue
-                            : AssetConstant.icon.starGray,
-                        onTap: () {
+                      CommonButton.outline(
+                        width: 30,
+                        height: 30,
+                        padding: .zero,
+                        borderColor: AppColorsPalette.transparent,
+                        borderWidth: 0,
+                        leadingIcon: Image.asset(
+                          isFavorite
+                              ? AssetConstant.icon.starBlue
+                              : AssetConstant.icon.starGray,
+                          width: 15,
+                        ),
+                        onPressed: () {
                           // TODO: Handle favorite action
                         },
-                        width: 15,
-                        rippleSize: 30,
                       ),
                     ],
                   ),
