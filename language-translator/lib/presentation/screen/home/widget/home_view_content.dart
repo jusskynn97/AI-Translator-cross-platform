@@ -20,6 +20,12 @@ class HomeViewContent extends StatelessWidget {
               text: 'Go To Setting',
               onPressed: () => context.read<HomeNavigator>().goToSetting(),
             ),
+            const SizedBox(height: 40),
+            CommonButton.filled(
+              text: 'Go To Report Translation',
+              onPressed: () =>
+                  context.read<HomeNavigator>().goToReportTranslation(),
+            ),
           ],
         ),
       ),

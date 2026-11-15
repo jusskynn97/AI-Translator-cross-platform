@@ -255,4 +255,58 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get report_description =>
+      'Tell us what seems wrong with this translation. Your feedback helps improve future results.';
+
+  @override
+  String get report_original_text_title => 'ORIGINAL TEXT';
+
+  @override
+  String get report_translated_text_title => 'TRANSLATED TEXT';
+
+  @override
+  String report_source_prefix(String source) {
+    return 'Source: $source';
+  }
+
+  @override
+  String get report_issue_title => 'What is the issue?';
+
+  @override
+  String get report_issue_incorrect => 'Incorrect translation';
+
+  @override
+  String get report_issue_incomplete => 'Incomplete translation';
+
+  @override
+  String get report_issue_wrong_language => 'Wrong language detected';
+
+  @override
+  String get report_issue_grammar => 'Grammar or wording issue';
+
+  @override
+  String get report_issue_audio_mismatch => 'Audio and text do not match';
+
+  @override
+  String get report_issue_offensive => 'Offensive or unsafe content';
+
+  @override
+  String get report_issue_other => 'Other';
+
+  @override
+  String get report_details_title => 'Additional details';
+
+  @override
+  String get report_details_hint => 'Describe the issue (optional)';
+
+  @override
+  String get report_submit => 'Submit report';
+
+  @override
+  String get report_cancel => 'Cancel';
+
+  @override
+  String get report_submitted_success => 'Report submitted successfully!';
 }

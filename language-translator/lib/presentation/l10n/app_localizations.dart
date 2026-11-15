@@ -537,6 +537,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{an hour ago} other{{count} hours ago}}'**
   String time_hour_ago(int count);
+
+  /// No description provided for @report_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what seems wrong with this translation. Your feedback helps improve future results.'**
+  String get report_description;
+
+  /// No description provided for @report_original_text_title.
+  ///
+  /// In en, this message translates to:
+  /// **'ORIGINAL TEXT'**
+  String get report_original_text_title;
+
+  /// No description provided for @report_translated_text_title.
+  ///
+  /// In en, this message translates to:
+  /// **'TRANSLATED TEXT'**
+  String get report_translated_text_title;
+
+  /// No description provided for @report_source_prefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Source: {source}'**
+  String report_source_prefix(String source);
+
+  /// No description provided for @report_issue_title.
+  ///
+  /// In en, this message translates to:
+  /// **'What is the issue?'**
+  String get report_issue_title;
+
+  /// No description provided for @report_issue_incorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect translation'**
+  String get report_issue_incorrect;
+
+  /// No description provided for @report_issue_incomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Incomplete translation'**
+  String get report_issue_incomplete;
+
+  /// No description provided for @report_issue_wrong_language.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong language detected'**
+  String get report_issue_wrong_language;
+
+  /// No description provided for @report_issue_grammar.
+  ///
+  /// In en, this message translates to:
+  /// **'Grammar or wording issue'**
+  String get report_issue_grammar;
+
+  /// No description provided for @report_issue_audio_mismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio and text do not match'**
+  String get report_issue_audio_mismatch;
+
+  /// No description provided for @report_issue_offensive.
+  ///
+  /// In en, this message translates to:
+  /// **'Offensive or unsafe content'**
+  String get report_issue_offensive;
+
+  /// No description provided for @report_issue_other.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get report_issue_other;
+
+  /// No description provided for @report_details_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Additional details'**
+  String get report_details_title;
+
+  /// No description provided for @report_details_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe the issue (optional)'**
+  String get report_details_hint;
+
+  /// No description provided for @report_submit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit report'**
+  String get report_submit;
+
+  /// No description provided for @report_cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get report_cancel;
+
+  /// No description provided for @report_submitted_success.
+  ///
+  /// In en, this message translates to:
+  /// **'Report submitted successfully!'**
+  String get report_submitted_success;
 }
 
 class _AppLocalizationsDelegate

@@ -29,6 +29,10 @@ import 'package:ai_language_translator/presentation/screen/onboarding/onboarding
     as _i67;
 import 'package:ai_language_translator/presentation/screen/premium_upgrade/premium_upgrade_navigator.dart'
     as _i706;
+import 'package:ai_language_translator/presentation/screen/report_translation_result/report_translation_result_navigator.dart'
+    as _i491;
+import 'package:ai_language_translator/presentation/screen/report_translation_result/view_model/report_translation_result_view_model.dart'
+    as _i873;
 import 'package:ai_language_translator/presentation/screen/setting_playback_speed/setting_playback_speed_navigator.dart'
     as _i382;
 import 'package:ai_language_translator/presentation/screen/setting_playback_speed/view_model/setting_playback_speed_view_model.dart'
@@ -63,6 +67,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i98.DocumentationViewModel>(
       () => _i98.DocumentationViewModel(),
     );
+    gh.factory<_i873.ReportTranslationResultViewModel>(
+      () => _i873.ReportTranslationResultViewModel(),
+    );
     gh.factory<_i230.SettingPlaybackSpeedViewModel>(
       () => _i230.SettingPlaybackSpeedViewModel(),
     );
@@ -92,6 +99,10 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i706.PremiumUpgradeNavigator>(
       () => _i706.PremiumUpgradeNavigator(router: gh<_i583.GoRouter>()),
+    );
+    gh.factory<_i491.ReportTranslationResultNavigator>(
+      () =>
+          _i491.ReportTranslationResultNavigator(router: gh<_i583.GoRouter>()),
     );
     gh.factory<_i382.SettingPlaybackSpeedNavigator>(
       () => _i382.SettingPlaybackSpeedNavigator(router: gh<_i583.GoRouter>()),
