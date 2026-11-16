@@ -188,5 +188,11 @@
   "report_details_hint": "Describe the issue (optional)",
   "report_submit": "Submit report",
   "report_cancel": "Cancel",
-  "report_submitted_success": "Report submitted successfully!"
+  "report_submitted_success": "Report submitted successfully!",
+  "history_title": "History",
+  "history_search_placeholder": "Search history...",
+  "history_recent": "Recent",
+  "history_section_pinned": "PINNED",
+  "history_section_today": "TODAY",
+  "history_section_more": "MORE"
 }
