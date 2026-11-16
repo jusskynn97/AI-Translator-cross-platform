@@ -14,4 +14,8 @@ class HomeNavigator extends BaseNavigator {
   void goToReportTranslation() {
     router.pushNamed(RouterEndpoint.reportTranslationResult.name);
   }
+
+  void goToSettingTranslationVoice() {
+    router.pushNamed(RouterEndpoint.settingTranslationVoice.name);
+  }
 }

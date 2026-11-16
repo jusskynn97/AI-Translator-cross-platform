@@ -219,6 +219,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setting_save_speed => 'Save speed';
 
   @override
+  String get setting_choose_voice =>
+      'Choose the voice used to read translated text aloud.';
+
+  @override
+  String get setting_voice_female => 'Female';
+
+  @override
+  String get setting_voice_male => 'Male';
+
+  @override
+  String setting_language_voice_title(String language) {
+    return '$language VOICES';
+  }
+
+  @override
+  String get setting_save_voice => 'Save voice';
+
+  @override
   String get auto_detect => 'Auto-Detect';
 
   @override

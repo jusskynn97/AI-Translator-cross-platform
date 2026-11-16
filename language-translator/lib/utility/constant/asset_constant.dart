@@ -61,6 +61,7 @@ class _AssetIcon {
   final starBlue = '$_basePath/star_blue.webp';
   final starGray = '$_basePath/star_gray.webp';
   final startButtonWhite = '$_basePath/start_button_white.webp';
+  final startButtonGray = '$_basePath/start_button_gray.webp';
   final startButtonBlue = '$_basePath/start_button_blue.webp';
   final storage = '$_basePath/storage.webp';
   final swapBlue = '$_basePath/swap_blue.webp';

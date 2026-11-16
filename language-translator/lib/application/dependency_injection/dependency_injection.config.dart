@@ -37,6 +37,10 @@ import 'package:ai_language_translator/presentation/screen/setting_playback_spee
     as _i382;
 import 'package:ai_language_translator/presentation/screen/setting_playback_speed/view_model/setting_playback_speed_view_model.dart'
     as _i230;
+import 'package:ai_language_translator/presentation/screen/setting_translation_voice/setting_translation_voice_navigator.dart'
+    as _i826;
+import 'package:ai_language_translator/presentation/screen/setting_translation_voice/view_model/setting_translation_voice_view_model.dart'
+    as _i880;
 import 'package:ai_language_translator/presentation/screen/voice/view_model/voice_view_model.dart'
     as _i500;
 import 'package:ai_language_translator/presentation/screen/voice/voice_navigator.dart'
@@ -73,6 +77,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i230.SettingPlaybackSpeedViewModel>(
       () => _i230.SettingPlaybackSpeedViewModel(),
     );
+    gh.factory<_i880.SettingTranslationVoiceViewModel>(
+      () => _i880.SettingTranslationVoiceViewModel(),
+    );
     gh.factory<_i500.VoiceViewModel>(() => _i500.VoiceViewModel());
     gh.singleton<_i583.GoRouter>(
       () => globalDependencyInjectionModule.router(),
@@ -106,6 +113,10 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i382.SettingPlaybackSpeedNavigator>(
       () => _i382.SettingPlaybackSpeedNavigator(router: gh<_i583.GoRouter>()),
+    );
+    gh.factory<_i826.SettingTranslationVoiceNavigator>(
+      () =>
+          _i826.SettingTranslationVoiceNavigator(router: gh<_i583.GoRouter>()),
     );
     gh.factory<_i863.VoiceNavigator>(
       () => _i863.VoiceNavigator(router: gh<_i583.GoRouter>()),

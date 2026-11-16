@@ -72,6 +72,19 @@
   "setting_preview_text": "This is how translated speech will sound.",
   "setting_save_speed": "Save speed",
 
+  "setting_choose_voice": "Choose the voice used to read translated text aloud.",
+  "setting_voice_female": "Female",
+  "setting_voice_male": "Male",
+  "setting_language_voice_title": "{language} VOICES",
+  "@setting_language_voice_title": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "setting_save_voice": "Save voice",
+
   "auto_detect": "Auto-Detect",
   "select_language": "Select Language",
   "cancel": "Cancel",
