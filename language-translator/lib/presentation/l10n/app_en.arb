@@ -44,7 +44,6 @@
   "nav_document": "Document",
   "nav_conversation": "Conversation",
   "app_title": "AI Language Translator",
-
   "voice_ready": "READY TO TRANSLATE",
   "voice_description": "Press the button and start speaking. High-fidelity conversion happens in real-time",
   "voice_start": "Tap to start",
@@ -76,16 +75,76 @@
   "auto_detect": "Auto-Detect",
   "select_language": "Select Language",
   "cancel": "Cancel",
-  "copy": "Copy"
-
-,
+  "copy": "Copy",
   "back": "Back",
   "clear": "Clear",
   "view_all_history": "View All History",
   "recent_activity": "Recent Activity",
+  "title_example_card": "Examples of ",
+  "title_definition_card": "Definition of ",
+  "title_translation_card": "Translation of ",
   "type_something": "Type something...",
+
+  "time_minute_ago": "{count, plural, =1{a minute ago} other{{count} minutes ago}}",
+  "@time_minute_ago": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "time_hour_ago": "{count, plural, =1{an hour ago} other{{count} hours ago}}",
   "@time_hour_ago": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "time_day_ago": "{count, plural, =1{a day ago} other{{count} days ago}}",
+  "@time_day_ago": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "time_month_ago": "{count, plural, =1{a month ago} other{{count} months ago}}",
+  "@time_month_ago": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
+  "time_year_ago": "{count, plural, =1{a year ago} other{{count} years ago}}",
+  "@time_year_ago": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "time_day_ago": "{count, plural, =1{a day ago} other{{count} days ago}}",
+  "@time_day_ago": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "time_month_ago": "{count, plural, =1{a month ago} other{{count} months ago}}",
+  "@time_month_ago": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
+  "time_year_ago": "{count, plural, =1{a year ago} other{{count} years ago}}",
+  "@time_year_ago": {
     "placeholders": {
       "count": {
         "type": "int"

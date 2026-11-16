@@ -13,7 +13,7 @@ class VoiceTranscriptPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocSelector<VoiceViewModel, VoiceState, bool>(
-      selector: (state) => state.isListening,
+      selector: (state) => state.actionStatus == .listening,
       builder: (context, isListening) {
         return Container(
           decoration: BoxDecoration(

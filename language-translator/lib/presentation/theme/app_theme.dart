@@ -7,6 +7,11 @@ abstract final class AppTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
+      textSelectionTheme: TextSelectionThemeData(
+        cursorColor: AppColorsPalette.blue700,
+        selectionColor: AppColorsPalette.blue700.withValues(alpha: 0.2),
+        selectionHandleColor: AppColorsPalette.blue700,
+      ),
       scaffoldBackgroundColor: AppColorsPalette.gray50,
     );
   }
