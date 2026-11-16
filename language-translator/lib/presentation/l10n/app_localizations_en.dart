@@ -243,7 +243,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recent_activity => 'Recent Activity';
 
   @override
+  String get title_example_card => 'Examples of ';
+
+  @override
+  String get title_definition_card => 'Definition of ';
+
+  @override
+  String get title_translation_card => 'Translation of ';
+
+  @override
   String get type_something => 'Type something...';
+
+  @override
+  String time_minute_ago(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes ago',
+      one: 'a minute ago',
+    );
+    return '$_temp0';
+  }
 
   @override
   String time_hour_ago(int count) {
@@ -252,6 +272,39 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: '$count hours ago',
       one: 'an hour ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String time_day_ago(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days ago',
+      one: 'a day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String time_month_ago(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count months ago',
+      one: 'a month ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String time_year_ago(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count years ago',
+      one: 'a year ago',
     );
     return '$_temp0';
   }

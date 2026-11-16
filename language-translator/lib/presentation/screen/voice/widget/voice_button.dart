@@ -20,7 +20,6 @@ class VoiceButton extends StatelessWidget {
         onTap: () {
           if (isListening) {
             context.read<VoiceViewModel>().stopListening();
-            // TODO: Navigate to voice result screen
           } else {
             context.read<VoiceViewModel>().startListening();
           }

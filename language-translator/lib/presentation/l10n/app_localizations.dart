@@ -526,17 +526,59 @@ abstract class AppLocalizations {
   /// **'Recent Activity'**
   String get recent_activity;
 
+  /// No description provided for @title_example_card.
+  ///
+  /// In en, this message translates to:
+  /// **'Examples of '**
+  String get title_example_card;
+
+  /// No description provided for @title_definition_card.
+  ///
+  /// In en, this message translates to:
+  /// **'Definition of '**
+  String get title_definition_card;
+
+  /// No description provided for @title_translation_card.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation of '**
+  String get title_translation_card;
+
   /// No description provided for @type_something.
   ///
   /// In en, this message translates to:
   /// **'Type something...'**
   String get type_something;
 
+  /// No description provided for @time_minute_ago.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{a minute ago} other{{count} minutes ago}}'**
+  String time_minute_ago(int count);
+
   /// No description provided for @time_hour_ago.
   ///
   /// In en, this message translates to:
   /// **'{count, plural, =1{an hour ago} other{{count} hours ago}}'**
   String time_hour_ago(int count);
+
+  /// No description provided for @time_day_ago.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{a day ago} other{{count} days ago}}'**
+  String time_day_ago(int count);
+
+  /// No description provided for @time_month_ago.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{a month ago} other{{count} months ago}}'**
+  String time_month_ago(int count);
+
+  /// No description provided for @time_year_ago.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{a year ago} other{{count} years ago}}'**
+  String time_year_ago(int count);
 
   /// No description provided for @report_description.
   ///

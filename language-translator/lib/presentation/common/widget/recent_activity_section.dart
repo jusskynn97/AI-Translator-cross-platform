@@ -49,6 +49,7 @@ class RecentActivitySection extends StatelessWidget {
                 spacing: 8,
                 children: List.generate(2, (index) => index).map((item) {
                   return Expanded(
+                    // TODO: Remove mock data
                     child: ActivityItem(
                       isFavorite: false,
                       sourceText:
@@ -66,6 +67,7 @@ class RecentActivitySection extends StatelessWidget {
               mainAxisSize: .min,
               spacing: 8,
               children: List.generate(2, (index) => index).map((item) {
+                // TODO: Remove mock data
                 return ActivityItem(
                   isFavorite: false,
                   sourceText:
