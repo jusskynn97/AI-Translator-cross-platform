@@ -478,6 +478,36 @@ abstract class AppLocalizations {
   /// **'Save speed'**
   String get setting_save_speed;
 
+  /// No description provided for @setting_choose_voice.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the voice used to read translated text aloud.'**
+  String get setting_choose_voice;
+
+  /// No description provided for @setting_voice_female.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get setting_voice_female;
+
+  /// No description provided for @setting_voice_male.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get setting_voice_male;
+
+  /// No description provided for @setting_language_voice_title.
+  ///
+  /// In en, this message translates to:
+  /// **'{language} VOICES'**
+  String setting_language_voice_title(String language);
+
+  /// No description provided for @setting_save_voice.
+  ///
+  /// In en, this message translates to:
+  /// **'Save voice'**
+  String get setting_save_voice;
+
   /// No description provided for @auto_detect.
   ///
   /// In en, this message translates to:

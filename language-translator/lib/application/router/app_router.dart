@@ -3,6 +3,7 @@ import 'package:ai_language_translator/presentation/screen/premium_upgrade/premi
 import 'package:ai_language_translator/presentation/screen/onboarding/onboarding_page.dart';
 import 'package:ai_language_translator/presentation/screen/setting_playback_speed/setting_playback_speed_page.dart';
 import 'package:ai_language_translator/presentation/screen/report_translation_result/report_translation_result_page.dart';
+import 'package:ai_language_translator/presentation/screen/setting_translation_voice/setting_translation_voice_page.dart';
 import 'package:ai_language_translator/presentation/screen/voice/voice_page.dart';
 import 'package:ai_language_translator/presentation/screen/main/main_page.dart';
 import 'package:flutter/material.dart';
@@ -26,6 +27,7 @@ final class AppRouter {
       _premiumUpgrade,
       _settingPlaybackSpeed,
       _reportTranslationResult,
+      _settingTranslationVoice,
     ],
   );
 
@@ -114,6 +116,12 @@ final class AppRouter {
     name: RouterEndpoint.settingPlaybackSpeed.name,
     path: RouterEndpoint.settingPlaybackSpeed.path,
     builder: (context, state) => const SettingPlaybackSpeedPage(),
+  );
+
+  GoRoute get _settingTranslationVoice => GoRoute(
+    name: RouterEndpoint.settingTranslationVoice.name,
+    path: RouterEndpoint.settingTranslationVoice.path,
+    builder: (context, state) => const SettingTranslationVoicePage(),
   );
 
   GoRoute get _onboarding => GoRoute(
