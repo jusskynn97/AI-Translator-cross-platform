@@ -55,7 +55,7 @@ class ActivityItem extends StatelessWidget {
                       maxLines: 2,
                       overflow: .ellipsis,
                       style: AppTypography.regular.copyWith(
-                        fontSize: context.lp(14, tablet: 16),
+                        fontSize: context.lp(16, tablet: 20),
                         height: 20 / 14,
                         color: AppColorsPalette.slate900,
                       ),
@@ -106,7 +106,7 @@ class ActivityItem extends StatelessWidget {
                 maxLines: 2,
                 overflow: .ellipsis,
                 style: AppTypography.medium.copyWith(
-                  fontSize: context.lp(14, tablet: 16),
+                  fontSize: context.lp(16, tablet: 20),
                   height: 20 / 14,
                   color: AppColorsPalette.blue900,
                 ),
@@ -120,7 +120,7 @@ class ActivityItem extends StatelessWidget {
                     // TODO: Replace with actual language pair
                     languagePair,
                     style: AppTypography.regular.copyWith(
-                      fontSize: context.lp(12, tablet: 14),
+                      fontSize: context.lp(12, tablet: 16),
                       color: AppColorsPalette.lavender300,
                     ),
                   ),
@@ -128,7 +128,7 @@ class ActivityItem extends StatelessWidget {
                     // TODO: Replace with actual time
                     timeAgo,
                     style: AppTypography.regular.copyWith(
-                      fontSize: context.lp(12, tablet: 14),
+                      fontSize: context.lp(12, tablet: 16),
                       color: AppColorsPalette.lavender300,
                     ),
                   ),

@@ -446,4 +446,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setting_feedback => 'Feedback';
+
+  @override
+  String get home_hint_tap_to_type => 'Tap to type...';
+
+  @override
+  String get home_clear_button => 'Clear';
+
+  @override
+  String get home_recent_activity => 'Recent Activity';
+
+  @override
+  String get home_view_all_button => 'View All History';
+
+  @override
+  String get home_title_example_card => 'Examples of ';
+
+  @override
+  String get home_title_definition_card => 'Definition of ';
+
+  @override
+  String get home_title_translation_card => 'Translation of ';
 }

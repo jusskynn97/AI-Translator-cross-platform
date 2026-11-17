@@ -211,5 +211,12 @@
   "setting_terms_of_service": "Terms of Service",
   "setting_privacy_policy": "Privacy Policy",
   "setting_restore_purchase": "Restore Purchase",
-  "setting_feedback": "Feedback"
+  "setting_feedback": "Feedback",
+  "home_hint_tap_to_type": "Tap to type...",
+  "home_clear_button": "Clear",
+  "home_recent_activity": "Recent Activity",
+  "home_view_all_button": "View All History",
+  "home_title_example_card": "Examples of ",
+  "home_title_definition_card": "Definition of ",
+  "home_title_translation_card": "Translation of "
 }

@@ -843,6 +843,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Feedback'**
   String get setting_feedback;
+
+  /// No description provided for @home_hint_tap_to_type.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to type...'**
+  String get home_hint_tap_to_type;
+
+  /// No description provided for @home_clear_button.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get home_clear_button;
+
+  /// No description provided for @home_recent_activity.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Activity'**
+  String get home_recent_activity;
+
+  /// No description provided for @home_view_all_button.
+  ///
+  /// In en, this message translates to:
+  /// **'View All History'**
+  String get home_view_all_button;
+
+  /// No description provided for @home_title_example_card.
+  ///
+  /// In en, this message translates to:
+  /// **'Examples of '**
+  String get home_title_example_card;
+
+  /// No description provided for @home_title_definition_card.
+  ///
+  /// In en, this message translates to:
+  /// **'Definition of '**
+  String get home_title_definition_card;
+
+  /// No description provided for @home_title_translation_card.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation of '**
+  String get home_title_translation_card;
 }
 
 class _AppLocalizationsDelegate
