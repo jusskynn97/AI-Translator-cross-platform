@@ -5,6 +5,7 @@ enum RouterEndpoint {
   setting(path: '/setting'),
   settingPlaybackSpeed(path: '/setting-playback-speed'),
   settingTranslationVoice(path: '/setting-translation-voice'),
+  settingOfflinePackage(path: '/setting-offline-package'),
   premiumUpgrade(path: '/premium-upgrade'),
   camera(path: '/camera'),
   voice(path: '/voice'),

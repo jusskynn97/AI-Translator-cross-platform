@@ -508,6 +508,60 @@ abstract class AppLocalizations {
   /// **'Save voice'**
   String get setting_save_voice;
 
+  /// No description provided for @setting_offline_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline Package'**
+  String get setting_offline_title;
+
+  /// No description provided for @setting_offline_storage.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline storage'**
+  String get setting_offline_storage;
+
+  /// No description provided for @setting_offline_storage_using.
+  ///
+  /// In en, this message translates to:
+  /// **'Using {used} of {total} available'**
+  String setting_offline_storage_using(String used, String total);
+
+  /// No description provided for @setting_offline_ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get setting_offline_ready;
+
+  /// No description provided for @setting_offline_available.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get setting_offline_available;
+
+  /// No description provided for @setting_offline_no_items.
+  ///
+  /// In en, this message translates to:
+  /// **'No items to show'**
+  String get setting_offline_no_items;
+
+  /// No description provided for @setting_offline_text_translation_pack.
+  ///
+  /// In en, this message translates to:
+  /// **'Text translation pack'**
+  String get setting_offline_text_translation_pack;
+
+  /// No description provided for @setting_offline_for_voice_recognition.
+  ///
+  /// In en, this message translates to:
+  /// **'For offline voice recognition'**
+  String get setting_offline_for_voice_recognition;
+
+  /// No description provided for @setting_offline_note.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline mode supports basic text translation and short voice translation only.'**
+  String get setting_offline_note;
+
   /// No description provided for @auto_detect.
   ///
   /// In en, this message translates to:

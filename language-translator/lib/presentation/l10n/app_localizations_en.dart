@@ -237,6 +237,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setting_save_voice => 'Save voice';
 
   @override
+  String get setting_offline_title => 'Offline Package';
+
+  @override
+  String get setting_offline_storage => 'Offline storage';
+
+  @override
+  String setting_offline_storage_using(String used, String total) {
+    return 'Using $used of $total available';
+  }
+
+  @override
+  String get setting_offline_ready => 'Ready';
+
+  @override
+  String get setting_offline_available => 'Available';
+
+  @override
+  String get setting_offline_no_items => 'No items to show';
+
+  @override
+  String get setting_offline_text_translation_pack => 'Text translation pack';
+
+  @override
+  String get setting_offline_for_voice_recognition =>
+      'For offline voice recognition';
+
+  @override
+  String get setting_offline_note =>
+      'Offline mode supports basic text translation and short voice translation only.';
+
+  @override
   String get auto_detect => 'Auto-Detect';
 
   @override

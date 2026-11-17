@@ -2,6 +2,7 @@ import 'package:ai_language_translator/presentation/screen/documentation/documen
 import 'package:ai_language_translator/presentation/screen/setting/setting_page.dart';
 import 'package:ai_language_translator/presentation/screen/premium_upgrade/premium_upgrade_page.dart';
 import 'package:ai_language_translator/presentation/screen/onboarding/onboarding_page.dart';
+import 'package:ai_language_translator/presentation/screen/setting_offline_package/setting_offline_package_page.dart';
 import 'package:ai_language_translator/presentation/screen/setting_playback_speed/setting_playback_speed_page.dart';
 import 'package:ai_language_translator/presentation/screen/report_translation_result/report_translation_result_page.dart';
 import 'package:ai_language_translator/presentation/screen/setting_translation_voice/setting_translation_voice_page.dart';
@@ -28,6 +29,7 @@ final class AppRouter {
       _settingPlaybackSpeed,
       _reportTranslationResult,
       _settingTranslationVoice,
+      _settingOfflinePackage,
     ],
   );
 
@@ -120,6 +122,12 @@ final class AppRouter {
     name: RouterEndpoint.settingTranslationVoice.name,
     path: RouterEndpoint.settingTranslationVoice.path,
     builder: (context, state) => const SettingTranslationVoicePage(),
+  );
+
+  GoRoute get _settingOfflinePackage => GoRoute(
+    name: RouterEndpoint.settingOfflinePackage.name,
+    path: RouterEndpoint.settingOfflinePackage.path,
+    builder: (context, state) => const SettingOfflinePackagePage(),
   );
 
   GoRoute get _onboarding => GoRoute(
