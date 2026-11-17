@@ -42,6 +42,7 @@ class _AssetIcon {
   final homeNavbarGray = '$_basePath/home_navbar_gray.webp';
   final information = '$_basePath/information.webp';
   final micGray = '$_basePath/mic_gray.webp';
+  final micBlue = '$_basePath/mic_blue.webp';
   final micNavbarGray = '$_basePath/mic_navbar_gray.webp';
   final micNavbarWhite = '$_basePath/mic_navbar_white.webp';
   final micWhite = '$_basePath/mic_white.webp';

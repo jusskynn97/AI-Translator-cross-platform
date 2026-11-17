@@ -35,6 +35,10 @@ import 'package:ai_language_translator/presentation/screen/report_translation_re
     as _i873;
 import 'package:ai_language_translator/presentation/screen/setting/setting_navigator.dart'
     as _i69;
+import 'package:ai_language_translator/presentation/screen/setting_offline_package/setting_offline_package_navigator.dart'
+    as _i445;
+import 'package:ai_language_translator/presentation/screen/setting_offline_package/view_model/setting_offline_package_view_model.dart'
+    as _i166;
 import 'package:ai_language_translator/presentation/screen/setting_playback_speed/setting_playback_speed_navigator.dart'
     as _i382;
 import 'package:ai_language_translator/presentation/screen/setting_playback_speed/view_model/setting_playback_speed_view_model.dart'
@@ -76,6 +80,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i873.ReportTranslationResultViewModel>(
       () => _i873.ReportTranslationResultViewModel(),
     );
+    gh.factory<_i166.SettingOfflinePackageViewModel>(
+      () => _i166.SettingOfflinePackageViewModel(),
+    );
     gh.factory<_i230.SettingPlaybackSpeedViewModel>(
       () => _i230.SettingPlaybackSpeedViewModel(),
     );
@@ -115,6 +122,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i69.SettingNavigator>(
       () => _i69.SettingNavigator(router: gh<_i583.GoRouter>()),
+    );
+    gh.factory<_i445.SettingOfflinePackageNavigator>(
+      () => _i445.SettingOfflinePackageNavigator(router: gh<_i583.GoRouter>()),
     );
     gh.factory<_i382.SettingPlaybackSpeedNavigator>(
       () => _i382.SettingPlaybackSpeedNavigator(router: gh<_i583.GoRouter>()),

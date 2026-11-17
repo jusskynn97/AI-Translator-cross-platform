@@ -85,6 +85,26 @@
   },
   "setting_save_voice": "Save voice",
 
+  "setting_offline_title": "Offline Package",
+  "setting_offline_storage": "Offline storage",
+  "setting_offline_storage_using": "Using {used} of {total} available",
+  "@setting_offline_storage_using": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "setting_offline_ready": "Ready",
+  "setting_offline_available": "Available",
+  "setting_offline_no_items": "No items to show",
+  "setting_offline_text_translation_pack": "Text translation pack",
+  "setting_offline_for_voice_recognition": "For offline voice recognition",
+  "setting_offline_note": "Offline mode supports basic text translation and short voice translation only.",
+
   "auto_detect": "Auto-Detect",
   "select_language": "Select Language",
   "cancel": "Cancel",
