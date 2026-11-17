@@ -711,6 +711,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Report submitted successfully!'**
   String get report_submitted_success;
+
+  /// No description provided for @setting_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get setting_title;
+
+  /// No description provided for @setting_section_translation.
+  ///
+  /// In en, this message translates to:
+  /// **'TRANSLATION'**
+  String get setting_section_translation;
+
+  /// No description provided for @setting_default_languages.
+  ///
+  /// In en, this message translates to:
+  /// **'Default languages'**
+  String get setting_default_languages;
+
+  /// No description provided for @setting_auto_detect_source.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-detect source language'**
+  String get setting_auto_detect_source;
+
+  /// No description provided for @setting_ask_when_uncertain.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask when detection is uncertain'**
+  String get setting_ask_when_uncertain;
+
+  /// No description provided for @setting_languages.
+  ///
+  /// In en, this message translates to:
+  /// **'Languages'**
+  String get setting_languages;
+
+  /// No description provided for @setting_section_history_sync.
+  ///
+  /// In en, this message translates to:
+  /// **'HISTORY & SYNC'**
+  String get setting_section_history_sync;
+
+  /// No description provided for @setting_auto_save_history.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-save history'**
+  String get setting_auto_save_history;
+
+  /// No description provided for @setting_view_full_history.
+  ///
+  /// In en, this message translates to:
+  /// **'View full history'**
+  String get setting_view_full_history;
+
+  /// No description provided for @setting_clear_history.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear history'**
+  String get setting_clear_history;
+
+  /// No description provided for @setting_section_speech_audio.
+  ///
+  /// In en, this message translates to:
+  /// **'SPEECH & AUDIO'**
+  String get setting_section_speech_audio;
+
+  /// No description provided for @setting_translation_voice.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation voice'**
+  String get setting_translation_voice;
+
+  /// No description provided for @setting_playback_speed.
+  ///
+  /// In en, this message translates to:
+  /// **'Playback speed'**
+  String get setting_playback_speed;
+
+  /// No description provided for @setting_section_offline.
+  ///
+  /// In en, this message translates to:
+  /// **'OFFLINE TRANSLATION'**
+  String get setting_section_offline;
+
+  /// No description provided for @setting_manage_offline_packs.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage offline packs'**
+  String get setting_manage_offline_packs;
+
+  /// No description provided for @setting_download_wifi_only.
+  ///
+  /// In en, this message translates to:
+  /// **'Download over Wi-Fi only'**
+  String get setting_download_wifi_only;
+
+  /// No description provided for @setting_storage_used.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage used'**
+  String get setting_storage_used;
+
+  /// No description provided for @setting_section_privacy.
+  ///
+  /// In en, this message translates to:
+  /// **'PRIVACY'**
+  String get setting_section_privacy;
+
+  /// No description provided for @setting_terms_of_service.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Service'**
+  String get setting_terms_of_service;
+
+  /// No description provided for @setting_privacy_policy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get setting_privacy_policy;
+
+  /// No description provided for @setting_restore_purchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore Purchase'**
+  String get setting_restore_purchase;
+
+  /// No description provided for @setting_feedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback'**
+  String get setting_feedback;
 }
 
 class _AppLocalizationsDelegate

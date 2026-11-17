@@ -1,4 +1,5 @@
 import 'package:ai_language_translator/presentation/screen/documentation/documentation_page.dart';
+import 'package:ai_language_translator/presentation/screen/setting/setting_page.dart';
 import 'package:ai_language_translator/presentation/screen/premium_upgrade/premium_upgrade_page.dart';
 import 'package:ai_language_translator/presentation/screen/onboarding/onboarding_page.dart';
 import 'package:ai_language_translator/presentation/screen/setting_playback_speed/setting_playback_speed_page.dart';
@@ -6,7 +7,6 @@ import 'package:ai_language_translator/presentation/screen/report_translation_re
 import 'package:ai_language_translator/presentation/screen/setting_translation_voice/setting_translation_voice_page.dart';
 import 'package:ai_language_translator/presentation/screen/voice/voice_page.dart';
 import 'package:ai_language_translator/presentation/screen/main/main_page.dart';
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ai_language_translator/application/router/router_endpoint.dart';
 import 'package:ai_language_translator/application/router/router_key.dart';
@@ -107,9 +107,7 @@ final class AppRouter {
   GoRoute get _setting => GoRoute(
     name: RouterEndpoint.setting.name,
     path: RouterEndpoint.setting.path,
-    builder: (context, state) =>
-        // TODO: Replace with setting page
-        const Scaffold(body: Center(child: Text('Setting'))),
+    builder: (context, state) => const SettingPage(),
   );
 
   GoRoute get _settingPlaybackSpeed => GoRoute(

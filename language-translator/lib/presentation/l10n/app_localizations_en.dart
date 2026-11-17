@@ -380,4 +380,70 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get report_submitted_success => 'Report submitted successfully!';
+
+  @override
+  String get setting_title => 'Settings';
+
+  @override
+  String get setting_section_translation => 'TRANSLATION';
+
+  @override
+  String get setting_default_languages => 'Default languages';
+
+  @override
+  String get setting_auto_detect_source => 'Auto-detect source language';
+
+  @override
+  String get setting_ask_when_uncertain => 'Ask when detection is uncertain';
+
+  @override
+  String get setting_languages => 'Languages';
+
+  @override
+  String get setting_section_history_sync => 'HISTORY & SYNC';
+
+  @override
+  String get setting_auto_save_history => 'Auto-save history';
+
+  @override
+  String get setting_view_full_history => 'View full history';
+
+  @override
+  String get setting_clear_history => 'Clear history';
+
+  @override
+  String get setting_section_speech_audio => 'SPEECH & AUDIO';
+
+  @override
+  String get setting_translation_voice => 'Translation voice';
+
+  @override
+  String get setting_playback_speed => 'Playback speed';
+
+  @override
+  String get setting_section_offline => 'OFFLINE TRANSLATION';
+
+  @override
+  String get setting_manage_offline_packs => 'Manage offline packs';
+
+  @override
+  String get setting_download_wifi_only => 'Download over Wi-Fi only';
+
+  @override
+  String get setting_storage_used => 'Storage used';
+
+  @override
+  String get setting_section_privacy => 'PRIVACY';
+
+  @override
+  String get setting_terms_of_service => 'Terms of Service';
+
+  @override
+  String get setting_privacy_policy => 'Privacy Policy';
+
+  @override
+  String get setting_restore_purchase => 'Restore Purchase';
+
+  @override
+  String get setting_feedback => 'Feedback';
 }
