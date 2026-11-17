@@ -33,6 +33,8 @@ import 'package:ai_language_translator/presentation/screen/report_translation_re
     as _i491;
 import 'package:ai_language_translator/presentation/screen/report_translation_result/view_model/report_translation_result_view_model.dart'
     as _i873;
+import 'package:ai_language_translator/presentation/screen/setting/setting_navigator.dart'
+    as _i69;
 import 'package:ai_language_translator/presentation/screen/setting_playback_speed/setting_playback_speed_navigator.dart'
     as _i382;
 import 'package:ai_language_translator/presentation/screen/setting_playback_speed/view_model/setting_playback_speed_view_model.dart'
@@ -110,6 +112,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i491.ReportTranslationResultNavigator>(
       () =>
           _i491.ReportTranslationResultNavigator(router: gh<_i583.GoRouter>()),
+    );
+    gh.factory<_i69.SettingNavigator>(
+      () => _i69.SettingNavigator(router: gh<_i583.GoRouter>()),
     );
     gh.factory<_i382.SettingPlaybackSpeedNavigator>(
       () => _i382.SettingPlaybackSpeedNavigator(router: gh<_i583.GoRouter>()),

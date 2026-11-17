@@ -4,5 +4,4 @@ import 'package:ai_language_translator/presentation/common/base/base_navigator.d
 @injectable
 class VoiceNavigator extends BaseNavigator {
   const VoiceNavigator({required super.router});
-
 }
