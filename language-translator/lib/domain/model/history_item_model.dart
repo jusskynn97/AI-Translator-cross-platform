@@ -18,4 +18,13 @@ class HistoryItemModel {
   final bool isPinned;
 
   String get languagePair => '$sourceLanguage \u2192 $targetLanguage';
+  // This mock data
+  static const defaultItem = HistoryItemModel(
+    id: 'detail_default',
+    sourceLanguage: 'English',
+    targetLanguage: 'Vietnamese',
+    sourceText: 'I need to go to the airport as soon as possible.',
+    targetText: 'Tôi cần đến sân bay càng sớm càng tốt.',
+    timeAgo: 'Just now',
+  );
 }

@@ -23,6 +23,8 @@ import 'package:ai_language_translator/presentation/screen/documentation/view_mo
     as _i98;
 import 'package:ai_language_translator/presentation/screen/history/history_navigator.dart'
     as _i535;
+import 'package:ai_language_translator/presentation/screen/history_detail/history_detail_navigator.dart'
+    as _i605;
 import 'package:ai_language_translator/presentation/screen/home/home_navigator.dart'
     as _i145;
 import 'package:ai_language_translator/presentation/screen/main/main_navigator.dart'
@@ -108,6 +110,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i535.HistoryNavigator>(
       () => _i535.HistoryNavigator(router: gh<_i583.GoRouter>()),
+    );
+    gh.factory<_i605.HistoryDetailNavigator>(
+      () => _i605.HistoryDetailNavigator(router: gh<_i583.GoRouter>()),
     );
     gh.factory<_i145.HomeNavigator>(
       () => _i145.HomeNavigator(router: gh<_i583.GoRouter>()),

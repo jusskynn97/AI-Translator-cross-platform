@@ -237,5 +237,7 @@
   "history_recent": "Recent",
   "history_section_pinned": "PINNED",
   "history_section_today": "TODAY",
-  "history_section_more": "MORE"
+  "history_section_more": "MORE",
+  "history_detail_title": "History Detail",
+  "delete_from_history": "Delete from history"
 }

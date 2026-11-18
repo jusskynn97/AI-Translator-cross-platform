@@ -933,6 +933,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'MORE'**
   String get history_section_more;
+
+  /// No description provided for @history_detail_title.
+  ///
+  /// In en, this message translates to:
+  /// **'History Detail'**
+  String get history_detail_title;
+
+  /// No description provided for @delete_from_history.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete from history'**
+  String get delete_from_history;
 }
 
 class _AppLocalizationsDelegate
