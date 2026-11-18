@@ -11,9 +11,10 @@ enum RouterEndpoint {
   voice(path: '/voice'),
   documentation(path: '/documentation'),
   conversation(path: '/conversation'),
+  onboarding(path: '/onboarding'),
   reportTranslationResult(path: '/report-translation-result'),
   history(path: '/history'),
-  onboarding(path: '/onboarding');
+  historyDetail(path: '/history-detail');
 
   final String path;
   final String? host;

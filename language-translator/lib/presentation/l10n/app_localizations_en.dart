@@ -495,4 +495,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get history_section_more => 'MORE';
+
+  @override
+  String get history_detail_title => 'History Detail';
+
+  @override
+  String get delete_from_history => 'Delete from history';
 }

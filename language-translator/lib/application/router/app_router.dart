@@ -1,6 +1,8 @@
 import 'package:ai_language_translator/presentation/screen/documentation/documentation_page.dart';
 import 'package:ai_language_translator/presentation/screen/setting/setting_page.dart';
+import 'package:ai_language_translator/domain/model/history_item_model.dart';
 import 'package:ai_language_translator/presentation/screen/history/history_page.dart';
+import 'package:ai_language_translator/presentation/screen/history_detail/history_detail_page.dart';
 import 'package:ai_language_translator/presentation/screen/premium_upgrade/premium_upgrade_page.dart';
 import 'package:ai_language_translator/presentation/screen/onboarding/onboarding_page.dart';
 import 'package:ai_language_translator/presentation/screen/setting_offline_package/setting_offline_package_page.dart';
@@ -32,9 +34,9 @@ final class AppRouter {
       _settingTranslationVoice,
       _settingOfflinePackage,
       _history,
+      _historyDetail,
     ],
   );
-
   StatefulShellRoute get _mainShell => StatefulShellRoute.indexedStack(
     builder: (context, state, navigationShell) =>
         MainPage(navigationShell: navigationShell),
@@ -149,5 +151,13 @@ final class AppRouter {
     name: RouterEndpoint.history.name,
     path: RouterEndpoint.history.path,
     builder: (context, state) => const HistoryPage(),
+  );
+
+  /// Route for the History Detail screen.
+  GoRoute get _historyDetail => GoRoute(
+    name: RouterEndpoint.historyDetail.name,
+    path: RouterEndpoint.historyDetail.path,
+    builder: (context, state) =>
+        HistoryDetailPage(item: state.extra as HistoryItemModel?),
   );
 }
