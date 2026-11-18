@@ -231,5 +231,11 @@
   "setting_terms_of_service": "Terms of Service",
   "setting_privacy_policy": "Privacy Policy",
   "setting_restore_purchase": "Restore Purchase",
-  "setting_feedback": "Feedback"
+  "setting_feedback": "Feedback",
+  "history_title": "History",
+  "history_search_placeholder": "Search history...",
+  "history_recent": "Recent",
+  "history_section_pinned": "PINNED",
+  "history_section_today": "TODAY",
+  "history_section_more": "MORE"
 }

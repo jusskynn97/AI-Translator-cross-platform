@@ -897,6 +897,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Feedback'**
   String get setting_feedback;
+
+  /// No description provided for @history_title.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get history_title;
+
+  /// No description provided for @history_search_placeholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Search history...'**
+  String get history_search_placeholder;
+
+  /// No description provided for @history_recent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get history_recent;
+
+  /// No description provided for @history_section_pinned.
+  ///
+  /// In en, this message translates to:
+  /// **'PINNED'**
+  String get history_section_pinned;
+
+  /// No description provided for @history_section_today.
+  ///
+  /// In en, this message translates to:
+  /// **'TODAY'**
+  String get history_section_today;
+
+  /// No description provided for @history_section_more.
+  ///
+  /// In en, this message translates to:
+  /// **'MORE'**
+  String get history_section_more;
 }
 
 class _AppLocalizationsDelegate

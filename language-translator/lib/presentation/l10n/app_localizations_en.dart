@@ -477,4 +477,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setting_feedback => 'Feedback';
+
+  @override
+  String get history_title => 'History';
+
+  @override
+  String get history_search_placeholder => 'Search history...';
+
+  @override
+  String get history_recent => 'Recent';
+
+  @override
+  String get history_section_pinned => 'PINNED';
+
+  @override
+  String get history_section_today => 'TODAY';
+
+  @override
+  String get history_section_more => 'MORE';
 }
