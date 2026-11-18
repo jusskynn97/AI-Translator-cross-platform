@@ -945,6 +945,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete from history'**
   String get delete_from_history;
+
+  /// No description provided for @default_languages_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Default languages'**
+  String get default_languages_title;
+
+  /// No description provided for @default_languages_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the default language pair used across translation features.'**
+  String get default_languages_description;
+
+  /// No description provided for @default_languages_source_label.
+  ///
+  /// In en, this message translates to:
+  /// **'SOURCE LANGUAGE'**
+  String get default_languages_source_label;
+
+  /// No description provided for @default_languages_target_label.
+  ///
+  /// In en, this message translates to:
+  /// **'TARGET LANGUAGE'**
+  String get default_languages_target_label;
+
+  /// No description provided for @default_languages_note.
+  ///
+  /// In en, this message translates to:
+  /// **'These languages will be used as the default pair on translation screens.'**
+  String get default_languages_note;
+
+  /// No description provided for @default_languages_save_changes.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get default_languages_save_changes;
 }
 
 class _AppLocalizationsDelegate
