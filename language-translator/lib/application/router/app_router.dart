@@ -1,5 +1,6 @@
 import 'package:ai_language_translator/presentation/screen/documentation/documentation_page.dart';
 import 'package:ai_language_translator/presentation/screen/setting/setting_page.dart';
+import 'package:ai_language_translator/presentation/screen/history/history_page.dart';
 import 'package:ai_language_translator/presentation/screen/premium_upgrade/premium_upgrade_page.dart';
 import 'package:ai_language_translator/presentation/screen/onboarding/onboarding_page.dart';
 import 'package:ai_language_translator/presentation/screen/setting_offline_package/setting_offline_package_page.dart';
@@ -30,6 +31,7 @@ final class AppRouter {
       _reportTranslationResult,
       _settingTranslationVoice,
       _settingOfflinePackage,
+      _history,
     ],
   );
 
@@ -140,5 +142,12 @@ final class AppRouter {
     name: RouterEndpoint.reportTranslationResult.name,
     path: RouterEndpoint.reportTranslationResult.path,
     builder: (context, state) => const ReportTranslationResultPage(),
+  );
+
+  /// Route for the History screen.
+  GoRoute get _history => GoRoute(
+    name: RouterEndpoint.history.name,
+    path: RouterEndpoint.history.path,
+    builder: (context, state) => const HistoryPage(),
   );
 }

@@ -18,4 +18,8 @@ class HomeNavigator extends BaseNavigator {
   void goToSettingTranslationVoice() {
     router.pushNamed(RouterEndpoint.settingTranslationVoice.name);
   }
+
+  void goToHistory() {
+    router.pushNamed(RouterEndpoint.history.name);
+  }
 }
