@@ -150,32 +150,6 @@
       }
     }
   },
-
-  "time_year_ago": "{count, plural, =1{a year ago} other{{count} years ago}}",
-  "@time_year_ago": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "time_day_ago": "{count, plural, =1{a day ago} other{{count} days ago}}",
-  "@time_day_ago": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "time_month_ago": "{count, plural, =1{a month ago} other{{count} months ago}}",
-  "@time_month_ago": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-
   "time_year_ago": "{count, plural, =1{a year ago} other{{count} years ago}}",
   "@time_year_ago": {
     "placeholders": {
@@ -239,5 +213,13 @@
   "history_section_today": "TODAY",
   "history_section_more": "MORE",
   "history_detail_title": "History Detail",
-  "delete_from_history": "Delete from history"
+  "delete_from_history": "Delete from history",
+  "report_submitted_success": "Report submitted successfully!",
+  
+  "default_languages_title": "Default languages",
+  "default_languages_description": "Choose the default language pair used across translation features.",
+  "default_languages_source_label": "SOURCE LANGUAGE",
+  "default_languages_target_label": "TARGET LANGUAGE",
+  "default_languages_note": "These languages will be used as the default pair on translation screens.",
+  "default_languages_save_changes": "Save changes"
 }

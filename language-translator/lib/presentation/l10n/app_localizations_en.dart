@@ -501,4 +501,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get delete_from_history => 'Delete from history';
+
+  @override
+  String get default_languages_title => 'Default languages';
+
+  @override
+  String get default_languages_description =>
+      'Choose the default language pair used across translation features.';
+
+  @override
+  String get default_languages_source_label => 'SOURCE LANGUAGE';
+
+  @override
+  String get default_languages_target_label => 'TARGET LANGUAGE';
+
+  @override
+  String get default_languages_note =>
+      'These languages will be used as the default pair on translation screens.';
+
+  @override
+  String get default_languages_save_changes => 'Save changes';
 }
