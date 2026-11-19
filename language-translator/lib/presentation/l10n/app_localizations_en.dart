@@ -566,4 +566,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get default_languages_save_changes => 'Save changes';
+
+  @override
+  String get home_hint_tap_to_type => 'Tap to type...';
 }

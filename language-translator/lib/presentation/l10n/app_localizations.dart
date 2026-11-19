@@ -1059,6 +1059,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save changes'**
   String get default_languages_save_changes;
+
+  /// No description provided for @home_hint_tap_to_type.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to type...'**
+  String get home_hint_tap_to_type;
 }
 
 class _AppLocalizationsDelegate
