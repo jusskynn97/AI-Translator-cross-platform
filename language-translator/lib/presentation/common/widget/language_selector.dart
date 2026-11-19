@@ -20,11 +20,15 @@ class LanguageSelector extends StatelessWidget {
     required this.fontSize,
     required this.selectorType,
     required this.barWidth,
+    this.isConversation = false,
+    this.speaker,
   });
 
   final double fontSize;
   final LanguageType selectorType;
   final double barWidth;
+  final bool isConversation;
+  final String? speaker;
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +44,12 @@ class LanguageSelector extends StatelessWidget {
       builder: (context, selectedLanguage) {
         final label = selectedLanguage?.displayName ?? context.l10n.auto_detect;
 
-        final button = _LanguageButton(label: label, fontSize: fontSize);
+        final button = _LanguageButton(
+          label: label,
+          fontSize: fontSize,
+          isConversation: isConversation,
+          speaker: speaker,
+        );
 
         // iOS → bottom sheet
         if (!Platform.isAndroid) {
@@ -96,38 +105,84 @@ class LanguageSelector extends StatelessWidget {
 }
 
 class _LanguageButton extends StatelessWidget {
-  const _LanguageButton({required this.fontSize, required this.label});
+  const _LanguageButton({
+    required this.fontSize,
+    required this.label,
+    required this.isConversation,
+    this.speaker,
+  });
 
   final String label;
   final double fontSize;
+  final bool isConversation;
+  final String? speaker;
 
   @override
   Widget build(BuildContext context) {
     return Align(
       alignment: .center,
-      child: Row(
-        mainAxisSize: .min,
-        spacing: 8,
-        children: [
-          Flexible(
-            child: Text(
-              label,
-              maxLines: 1,
-              overflow: .ellipsis,
-              style: AppTypography.regular.copyWith(
-                fontSize: fontSize,
-                height: 20 / fontSize,
-                color: AppColorsPalette.slate900,
-              ),
+      child: !isConversation
+          ? Row(
+              mainAxisSize: .min,
+              spacing: 8,
+              children: [
+                Flexible(
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: .ellipsis,
+                    style: AppTypography.regular.copyWith(
+                      fontSize: fontSize,
+                      height: 20 / fontSize,
+                      color: AppColorsPalette.slate900,
+                    ),
+                  ),
+                ),
+                Image.asset(
+                  AssetConstant.icon.downArrow,
+                  width: context.lp(8, tablet: 12),
+                  fit: .contain,
+                ),
+              ],
+            )
+          : Column(
+              mainAxisAlignment: .center,
+              crossAxisAlignment: .center,
+              children: [
+                Text(
+                  speaker ?? '',
+                  style: AppTypography.medium.copyWith(
+                    fontSize: 10,
+                    height: 15 / 10,
+                    letterSpacing: 1,
+                    color: AppColorsPalette.gray600,
+                  ),
+                ),
+                Row(
+                  mainAxisSize: .min,
+                  spacing: 8,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        label,
+                        maxLines: 1,
+                        overflow: .ellipsis,
+                        style: AppTypography.semiBold.copyWith(
+                          fontSize: 20,
+                          height: 28 / 20,
+                          color: AppColorsPalette.slate900,
+                        ),
+                      ),
+                    ),
+                    Image.asset(
+                      AssetConstant.icon.downArrow,
+                      width: context.lp(8, tablet: 12),
+                      fit: .contain,
+                    ),
+                  ],
+                ),
+              ],
             ),
-          ),
-          Image.asset(
-            AssetConstant.icon.downArrow,
-            width: context.lp(8, tablet: 12),
-            fit: .contain,
-          ),
-        ],
-      ),
     );
   }
 }

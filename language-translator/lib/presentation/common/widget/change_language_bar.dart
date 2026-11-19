@@ -8,7 +8,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 class ChangeLanguageBar extends StatelessWidget {
-  const ChangeLanguageBar({super.key});
+  const ChangeLanguageBar({super.key, this.isConversation = false});
+  final bool isConversation;
 
   static const double _maxWidth = 500;
 
@@ -26,10 +27,10 @@ class ChangeLanguageBar extends StatelessWidget {
     return Container(
       width: barWidth,
       constraints: const BoxConstraints(maxWidth: _maxWidth),
-      height: context.h(50),
+      height: context.h(!isConversation ? 50 : 90),
       decoration: BoxDecoration(
         color: AppColorsPalette.white,
-        borderRadius: .circular(9999),
+        borderRadius: .circular(isConversation ? 16 : 9999),
         border: .all(width: 1, color: AppColorsPalette.gray250),
       ),
       child: Row(
@@ -41,6 +42,8 @@ class ChangeLanguageBar extends StatelessWidget {
                 fontSize: fontSize,
                 selectorType: .source,
                 barWidth: barWidth,
+                isConversation: isConversation,
+                speaker: context.l10n.speaker_a,
               ),
             ),
           ),
@@ -70,6 +73,8 @@ class ChangeLanguageBar extends StatelessWidget {
                 fontSize: fontSize,
                 selectorType: .target,
                 barWidth: barWidth,
+                isConversation: isConversation,
+                speaker: context.l10n.speaker_b,
               ),
             ),
           ),

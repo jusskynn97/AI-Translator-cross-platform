@@ -1,3 +1,5 @@
+import 'package:ai_language_translator/presentation/screen/conversation/conversation_page.dart';
+import 'package:ai_language_translator/presentation/screen/conversation_starting/conversation_starting_page.dart';
 import 'package:ai_language_translator/presentation/screen/documentation/documentation_page.dart';
 import 'package:ai_language_translator/presentation/screen/setting/setting_page.dart';
 import 'package:ai_language_translator/domain/model/history_item_model.dart';
@@ -59,7 +61,7 @@ final class AppRouter {
       ),
       StatefulShellBranch(
         navigatorKey: RouterKey.conversatioNavigatorKey,
-        routes: <RouteBase>[_conversation],
+        routes: <RouteBase>[_conversation, _conversationStarting],
       ),
     ],
   );
@@ -100,7 +102,15 @@ final class AppRouter {
     name: RouterEndpoint.conversation.name,
     path: RouterEndpoint.conversation.path,
     // TODO: Update page
-    builder: (context, state) => const HomePage(),
+    builder: (context, state) => const ConversationPage(),
+  );
+
+  /// Route for the conversation screen.
+  GoRoute get _conversationStarting => GoRoute(
+    name: RouterEndpoint.conversationStarting.name,
+    path: RouterEndpoint.conversationStarting.path,
+    // TODO: Update page
+    builder: (context, state) => const ConversationStartingPage(),
   );
 
   /// Route for the Premium Upgrade screen.
