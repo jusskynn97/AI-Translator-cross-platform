@@ -1,0 +1,1 @@
+enum SpeakerType { speakerLeft, speakerRight }

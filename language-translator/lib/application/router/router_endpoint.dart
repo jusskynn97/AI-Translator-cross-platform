@@ -12,6 +12,7 @@ enum RouterEndpoint {
   documentation(path: '/documentation'),
   conversation(path: '/conversation'),
   onboarding(path: '/onboarding'),
+  conversationStarting(path: '/conversation-starting'),
   reportTranslationResult(path: '/report-translation-result'),
   history(path: '/history'),
   historyDetail(path: '/history-detail');

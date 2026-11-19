@@ -66,7 +66,6 @@
   "documentation_analyzing_description": "Extracting text and identifying context for accurate translation.",
   "documentation_original": "ORIGINAL FILE",
 
-
   "setting_preview": "PREVIEW",
   "setting_play_preview": "Play preview",
   "setting_preview_text": "This is how translated speech will sound.",
@@ -105,10 +104,28 @@
   "setting_offline_for_voice_recognition": "For offline voice recognition",
   "setting_offline_note": "Offline mode supports basic text translation and short voice translation only.",
 
+
+  "conversation_how_it_work": "HOW IT WORKS",
+  "conversation_mode": "Conversation mode",
+  "conversation_talk_naturally": "Talk naturally. The app listens continuously and translates aftereach speaker pauses.",
+  "conversation_choose_language": "Choose languages for both speakers",
+  "conversation_start_speak": "Tap Start and speak naturally",
+  "conversation_translation_appear": "Translation appears after each short pause",
+  "conversation_keep_open": "Keep the app open while the session is listening.",
+  "conversation_best_result": "Best results: speak one at a time and pause briefly after each sentence.",
+
+    
+  "speaker_a": "SPEAKER A",
+  "speaker_b": "SPEAKER B",
+  "start_translating": "Start Translating",
+
+
   "auto_detect": "Auto-Detect",
   "select_language": "Select Language",
   "cancel": "Cancel",
   "copy": "Copy",
+  "listen": "Listen",
+  "conversation_speak_naturally_hint": "Speak naturally. Translation will appear after a short pause",
   "back": "Back",
   "clear": "Clear",
   "view_all_history": "View All History",

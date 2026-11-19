@@ -268,6 +268,44 @@ class AppLocalizationsEn extends AppLocalizations {
       'Offline mode supports basic text translation and short voice translation only.';
 
   @override
+  String get conversation_how_it_work => 'HOW IT WORKS';
+
+  @override
+  String get conversation_mode => 'Conversation mode';
+
+  @override
+  String get conversation_talk_naturally =>
+      'Talk naturally. The app listens continuously and translates aftereach speaker pauses.';
+
+  @override
+  String get conversation_choose_language =>
+      'Choose languages for both speakers';
+
+  @override
+  String get conversation_start_speak => 'Tap Start and speak naturally';
+
+  @override
+  String get conversation_translation_appear =>
+      'Translation appears after each short pause';
+
+  @override
+  String get conversation_keep_open =>
+      'Keep the app open while the session is listening.';
+
+  @override
+  String get conversation_best_result =>
+      'Best results: speak one at a time and pause briefly after each sentence.';
+
+  @override
+  String get speaker_a => 'SPEAKER A';
+
+  @override
+  String get speaker_b => 'SPEAKER B';
+
+  @override
+  String get start_translating => 'Start Translating';
+
+  @override
   String get auto_detect => 'Auto-Detect';
 
   @override
@@ -278,6 +316,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get copy => 'Copy';
+
+  @override
+  String get listen => 'Listen';
+
+  @override
+  String get conversation_speak_naturally_hint =>
+      'Speak naturally. Translation will appear after a short pause';
 
   @override
   String get back => 'Back';

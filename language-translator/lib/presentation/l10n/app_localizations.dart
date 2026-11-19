@@ -562,6 +562,72 @@ abstract class AppLocalizations {
   /// **'Offline mode supports basic text translation and short voice translation only.'**
   String get setting_offline_note;
 
+  /// No description provided for @conversation_how_it_work.
+  ///
+  /// In en, this message translates to:
+  /// **'HOW IT WORKS'**
+  String get conversation_how_it_work;
+
+  /// No description provided for @conversation_mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Conversation mode'**
+  String get conversation_mode;
+
+  /// No description provided for @conversation_talk_naturally.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk naturally. The app listens continuously and translates aftereach speaker pauses.'**
+  String get conversation_talk_naturally;
+
+  /// No description provided for @conversation_choose_language.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose languages for both speakers'**
+  String get conversation_choose_language;
+
+  /// No description provided for @conversation_start_speak.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Start and speak naturally'**
+  String get conversation_start_speak;
+
+  /// No description provided for @conversation_translation_appear.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation appears after each short pause'**
+  String get conversation_translation_appear;
+
+  /// No description provided for @conversation_keep_open.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the app open while the session is listening.'**
+  String get conversation_keep_open;
+
+  /// No description provided for @conversation_best_result.
+  ///
+  /// In en, this message translates to:
+  /// **'Best results: speak one at a time and pause briefly after each sentence.'**
+  String get conversation_best_result;
+
+  /// No description provided for @speaker_a.
+  ///
+  /// In en, this message translates to:
+  /// **'SPEAKER A'**
+  String get speaker_a;
+
+  /// No description provided for @speaker_b.
+  ///
+  /// In en, this message translates to:
+  /// **'SPEAKER B'**
+  String get speaker_b;
+
+  /// No description provided for @start_translating.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Translating'**
+  String get start_translating;
+
   /// No description provided for @auto_detect.
   ///
   /// In en, this message translates to:
@@ -585,6 +651,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Copy'**
   String get copy;
+
+  /// No description provided for @listen.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen'**
+  String get listen;
+
+  /// No description provided for @conversation_speak_naturally_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak naturally. Translation will appear after a short pause'**
+  String get conversation_speak_naturally_hint;
 
   /// No description provided for @back.
   ///
