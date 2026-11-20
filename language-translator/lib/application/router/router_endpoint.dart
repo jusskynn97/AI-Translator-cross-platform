@@ -15,7 +15,8 @@ enum RouterEndpoint {
   conversationStarting(path: '/conversation-starting'),
   reportTranslationResult(path: '/report-translation-result'),
   history(path: '/history'),
-  historyDetail(path: '/history-detail');
+  historyDetail(path: '/history-detail'),
+  feedback(path: '/feedback');
 
   final String path;
   final String? host;

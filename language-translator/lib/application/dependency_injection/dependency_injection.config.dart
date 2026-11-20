@@ -25,6 +25,10 @@ import 'package:ai_language_translator/presentation/screen/documentation/documen
     as _i590;
 import 'package:ai_language_translator/presentation/screen/documentation/view_model/documentation_view_model.dart'
     as _i98;
+import 'package:ai_language_translator/presentation/screen/feedback/feedback_navigator.dart'
+    as _i625;
+import 'package:ai_language_translator/presentation/screen/feedback/view_model/feedback_view_model.dart'
+    as _i786;
 import 'package:ai_language_translator/presentation/screen/history/history_navigator.dart'
     as _i535;
 import 'package:ai_language_translator/presentation/screen/history_detail/history_detail_navigator.dart'
@@ -87,6 +91,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i98.DocumentationViewModel>(
       () => _i98.DocumentationViewModel(),
     );
+    gh.factory<_i786.FeedbackViewModel>(() => _i786.FeedbackViewModel());
     gh.factory<_i634.HomeViewModel>(() => _i634.HomeViewModel());
     gh.factory<_i873.ReportTranslationResultViewModel>(
       () => _i873.ReportTranslationResultViewModel(),
@@ -120,6 +125,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i590.DocumentationNavigator>(
       () => _i590.DocumentationNavigator(router: gh<_i583.GoRouter>()),
+    );
+    gh.factory<_i625.FeedbackNavigator>(
+      () => _i625.FeedbackNavigator(router: gh<_i583.GoRouter>()),
     );
     gh.factory<_i535.HistoryNavigator>(
       () => _i535.HistoryNavigator(router: gh<_i583.GoRouter>()),
