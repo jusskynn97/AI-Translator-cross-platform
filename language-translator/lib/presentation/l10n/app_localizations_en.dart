@@ -488,6 +488,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setting_clear_history => 'Clear history';
 
   @override
+  String get setting_clear_history_description =>
+      'This will remove your saved translation history from this device.';
+
+  @override
   String get setting_section_speech_audio => 'SPEECH & AUDIO';
 
   @override

@@ -211,6 +211,7 @@
   "setting_auto_save_history": "Auto-save history",
   "setting_view_full_history": "View full history",
   "setting_clear_history": "Clear history",
+  "setting_clear_history_description": "This will remove your saved translation history from this device.",
   "setting_section_speech_audio": "SPEECH & AUDIO",
   "setting_translation_voice": "Translation voice",
   "setting_playback_speed": "Playback speed",
