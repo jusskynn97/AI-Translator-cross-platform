@@ -1,3 +1,4 @@
+import 'package:ai_language_translator/application/router/router_endpoint.dart';
 import 'package:ai_language_translator/presentation/common/widget/common_button.dart';
 import 'package:ai_language_translator/presentation/screen/home/view_model/home_view_model.dart';
 import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
@@ -7,6 +8,7 @@ import 'package:ai_language_translator/utility/extension/build_context.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
+import 'package:go_router/go_router.dart';
 
 class HomeInputSection extends StatefulWidget {
   const HomeInputSection({
@@ -126,7 +128,7 @@ class _HomeInputSectionState extends State<HomeInputSection> {
                   width: 20,
                   height: 18,
                 ),
-                onPressed: () {},
+                onPressed: () => context.go(RouterEndpoint.camera.path),
               ),
               const Spacer(),
               CommonButton.outline(

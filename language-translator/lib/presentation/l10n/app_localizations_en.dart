@@ -603,4 +603,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get feedback_offline => 'Offline';
+
+  @override
+  String get camera_permission_title => 'Camera Permission Required';
+
+  @override
+  String get camera_permission_description =>
+      'Please allow camera access to scan and translate text instantly.';
+
+  @override
+  String get camera_grant_permission => 'Grant Permission';
+
+  @override
+  String get camera_open_settings => 'Open Settings';
+
+  @override
+  String get camera_scan_hint => 'Point camera at text to translate';
+
+  @override
+  String get camera_gallery => 'Gallery';
+
+  @override
+  String get camera_flash => 'Flash';
+
+  @override
+  String get camera_initializing => 'Starting camera...';
+
+  @override
+  String get camera_permission_dialog_title => 'Allow Camera Access?';
+
+  @override
+  String get camera_permission_dialog_description =>
+      'We need access to your camera to scan and translate text in real-time.';
+
+  @override
+  String get yes => 'Yes';
+
+  @override
+  String get no => 'No';
 }

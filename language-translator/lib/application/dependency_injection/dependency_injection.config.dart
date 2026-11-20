@@ -17,6 +17,10 @@ import 'package:ai_language_translator/application/view_model/global_view_model.
     as _i712;
 import 'package:ai_language_translator/network/configuration/dio_configuration.dart'
     as _i855;
+import 'package:ai_language_translator/presentation/screen/camera/camera_navigator.dart'
+    as _i521;
+import 'package:ai_language_translator/presentation/screen/camera/view_model/camera_view_model.dart'
+    as _i542;
 import 'package:ai_language_translator/presentation/screen/conversation/conversation_navigator.dart'
     as _i907;
 import 'package:ai_language_translator/presentation/screen/conversation_starting/conversation_starting_navigator.dart'
@@ -88,6 +92,7 @@ extension GetItInjectableX on _i174.GetIt {
       () => globalDependencyInjectionModule.packageInfo,
       preResolve: true,
     );
+    gh.factory<_i542.CameraViewModel>(() => _i542.CameraViewModel());
     gh.factory<_i98.DocumentationViewModel>(
       () => _i98.DocumentationViewModel(),
     );
@@ -116,6 +121,9 @@ extension GetItInjectableX on _i174.GetIt {
       () => globalDependencyInjectionModule.deviceID,
       instanceName: 'deviceID',
       preResolve: true,
+    );
+    gh.factory<_i521.CameraNavigator>(
+      () => _i521.CameraNavigator(router: gh<_i583.GoRouter>()),
     );
     gh.factory<_i907.ConversationNavigator>(
       () => _i907.ConversationNavigator(router: gh<_i583.GoRouter>()),

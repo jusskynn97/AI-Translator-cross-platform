@@ -1125,6 +1125,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Offline'**
   String get feedback_offline;
+
+  /// No description provided for @camera_permission_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera Permission Required'**
+  String get camera_permission_title;
+
+  /// No description provided for @camera_permission_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Please allow camera access to scan and translate text instantly.'**
+  String get camera_permission_description;
+
+  /// No description provided for @camera_grant_permission.
+  ///
+  /// In en, this message translates to:
+  /// **'Grant Permission'**
+  String get camera_grant_permission;
+
+  /// No description provided for @camera_open_settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings'**
+  String get camera_open_settings;
+
+  /// No description provided for @camera_scan_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Point camera at text to translate'**
+  String get camera_scan_hint;
+
+  /// No description provided for @camera_gallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery'**
+  String get camera_gallery;
+
+  /// No description provided for @camera_flash.
+  ///
+  /// In en, this message translates to:
+  /// **'Flash'**
+  String get camera_flash;
+
+  /// No description provided for @camera_initializing.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting camera...'**
+  String get camera_initializing;
+
+  /// No description provided for @camera_permission_dialog_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow Camera Access?'**
+  String get camera_permission_dialog_title;
+
+  /// No description provided for @camera_permission_dialog_description.
+  ///
+  /// In en, this message translates to:
+  /// **'We need access to your camera to scan and translate text in real-time.'**
+  String get camera_permission_dialog_description;
+
+  /// No description provided for @yes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get yes;
+
+  /// No description provided for @no.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get no;
 }
 
 class _AppLocalizationsDelegate
