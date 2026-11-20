@@ -826,6 +826,12 @@ abstract class AppLocalizations {
   /// **'Clear history'**
   String get setting_clear_history;
 
+  /// No description provided for @setting_clear_history_description.
+  ///
+  /// In en, this message translates to:
+  /// **'This will remove your saved translation history from this device.'**
+  String get setting_clear_history_description;
+
   /// No description provided for @setting_section_speech_audio.
   ///
   /// In en, this message translates to:
