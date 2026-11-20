@@ -240,5 +240,14 @@
   "default_languages_target_label": "TARGET LANGUAGE",
   "default_languages_note": "These languages will be used as the default pair on translation screens.",
   "default_languages_save_changes": "Save changes",
-  "home_hint_tap_to_type": "Tap to type..."
+  "home_hint_tap_to_type": "Tap to type...",
+  "feedback_title_app_bar": "AI Language Translator",
+  "feedback_subtitle": "Share your thoughts, suggestions, or issues with us.",
+  "feedback_label_your_feedback": "YOUR FEEDBACK",
+  "feedback_hint_your_feedback": "Tell us what you think about the app...",
+  "feedback_label_email_optional": "EMAIL (OPTIONAL)",
+  "feedback_hint_email_optional": "Enter your email if you'd like a reply",
+  "feedback_button_send": "Send feedback",
+  "feedback_button_cancel": "Cancel",
+  "feedback_offline": "Offline"
 }

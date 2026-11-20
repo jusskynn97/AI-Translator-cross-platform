@@ -1071,6 +1071,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap to type...'**
   String get home_hint_tap_to_type;
+
+  /// No description provided for @feedback_title_app_bar.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Language Translator'**
+  String get feedback_title_app_bar;
+
+  /// No description provided for @feedback_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your thoughts, suggestions, or issues with us.'**
+  String get feedback_subtitle;
+
+  /// No description provided for @feedback_label_your_feedback.
+  ///
+  /// In en, this message translates to:
+  /// **'YOUR FEEDBACK'**
+  String get feedback_label_your_feedback;
+
+  /// No description provided for @feedback_hint_your_feedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what you think about the app...'**
+  String get feedback_hint_your_feedback;
+
+  /// No description provided for @feedback_label_email_optional.
+  ///
+  /// In en, this message translates to:
+  /// **'EMAIL (OPTIONAL)'**
+  String get feedback_label_email_optional;
+
+  /// No description provided for @feedback_hint_email_optional.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email if you\'d like a reply'**
+  String get feedback_hint_email_optional;
+
+  /// No description provided for @feedback_button_send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send feedback'**
+  String get feedback_button_send;
+
+  /// No description provided for @feedback_button_cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get feedback_button_cancel;
+
+  /// No description provided for @feedback_offline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get feedback_offline;
 }
 
 class _AppLocalizationsDelegate

@@ -573,4 +573,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get home_hint_tap_to_type => 'Tap to type...';
+
+  @override
+  String get feedback_title_app_bar => 'AI Language Translator';
+
+  @override
+  String get feedback_subtitle =>
+      'Share your thoughts, suggestions, or issues with us.';
+
+  @override
+  String get feedback_label_your_feedback => 'YOUR FEEDBACK';
+
+  @override
+  String get feedback_hint_your_feedback =>
+      'Tell us what you think about the app...';
+
+  @override
+  String get feedback_label_email_optional => 'EMAIL (OPTIONAL)';
+
+  @override
+  String get feedback_hint_email_optional =>
+      'Enter your email if you\'d like a reply';
+
+  @override
+  String get feedback_button_send => 'Send feedback';
+
+  @override
+  String get feedback_button_cancel => 'Cancel';
+
+  @override
+  String get feedback_offline => 'Offline';
 }

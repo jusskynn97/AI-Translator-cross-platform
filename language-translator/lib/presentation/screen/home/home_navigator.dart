@@ -22,4 +22,8 @@ class HomeNavigator extends BaseNavigator {
   void goToHistory() {
     router.pushNamed(RouterEndpoint.history.name);
   }
+
+  void goToFeedBack() {
+    router.pushNamed(RouterEndpoint.feedback.name);
+  }
 }
