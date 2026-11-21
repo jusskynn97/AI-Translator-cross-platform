@@ -9,17 +9,12 @@ class HomeViewContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: GestureDetector(
-        behavior: .translucent,
-        onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
-        child: SafeArea(
-          bottom: false,
-          child: ResponsiveBuilder(
-            xs: (_) => const HomeMobileLayout(),
-            md: (_) => const HomeTabletLayout(),
-          ),
-        ),
+    return GestureDetector(
+      behavior: .translucent,
+      onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+      child: ResponsiveBuilder(
+        xs: (_) => const HomeMobileLayout(),
+        md: (_) => const HomeTabletLayout(),
       ),
     );
   }

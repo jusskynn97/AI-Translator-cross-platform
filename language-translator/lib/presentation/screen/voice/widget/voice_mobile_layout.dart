@@ -8,6 +8,7 @@ import 'package:ai_language_translator/presentation/screen/voice/widget/listenin
 import 'package:ai_language_translator/presentation/screen/voice/widget/sound_wave_section.dart';
 import 'package:ai_language_translator/presentation/screen/voice/widget/voice_footer.dart';
 import 'package:ai_language_translator/presentation/screen/voice/widget/voice_transcript_panel.dart';
+import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
 import 'package:ai_language_translator/utility/enumeration/action_status.dart';
 import 'package:ai_language_translator/utility/extension/build_context.dart';
 import 'package:ai_language_translator/utility/extension/string.dart';
@@ -46,10 +47,11 @@ class VoiceMobileLayout extends StatelessWidget {
                 child: Column(
                   mainAxisSize: .min,
                   children: [
-                    SizedBox(height: context.h(24)),
                     Material(
                       elevation: 4,
-                      shadowColor: Colors.black.withValues(alpha: 0.15),
+                      shadowColor: AppColorsPalette.black.withValues(
+                        alpha: 0.15,
+                      ),
                       borderRadius: .circular(9999),
                       child: const ChangeLanguageBar(),
                     ),
@@ -113,10 +115,7 @@ class VoiceMobileLayout extends StatelessWidget {
             child: SafeArea(
               bottom: true,
               child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 24,
-                ),
+                padding: const .symmetric(horizontal: 20),
                 child: Column(
                   children: [
                     const _BarSpacer(),
@@ -128,7 +127,7 @@ class VoiceMobileLayout extends StatelessWidget {
                       selector: (state) => (
                         sourceText: state.sourceText,
                         targetText: state.targetText,
-                        isEditing: state.actionStatus == ActionStatus.editing,
+                        isEditing: state.actionStatus == .editing,
                       ),
                       builder: (context, data) {
                         return TranslateInputOutputSection(
