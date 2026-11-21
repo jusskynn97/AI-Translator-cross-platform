@@ -334,6 +334,18 @@ abstract class AppLocalizations {
   /// **'AI Language Translator'**
   String get app_title;
 
+  /// No description provided for @offline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get offline;
+
+  /// No description provided for @online.
+  ///
+  /// In en, this message translates to:
+  /// **'Online'**
+  String get online;
+
   /// No description provided for @voice_ready.
   ///
   /// In en, this message translates to:

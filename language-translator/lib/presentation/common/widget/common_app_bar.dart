@@ -1,3 +1,5 @@
+import 'package:ai_language_translator/utility/constant/asset_constant.dart';
+import 'package:ai_language_translator/utility/extension/build_context.dart';
 import 'package:flutter/material.dart';
 import 'package:ai_language_translator/presentation/common/widget/common_button.dart';
 import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
@@ -12,6 +14,9 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.trailingIcon,
     this.onTrailingPressed,
     this.centerTitle = true,
+    this.connectStatus = true,
+    this.logo,
+    this.logoSpacingFromTitle,
   }) : assert(
          trailingIcon == null || onTrailingPressed != null,
          'onTrailingPressed must not be null when trailingIcon is provided',
@@ -19,6 +24,12 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   /// Centered title of the app bar
   final String? title;
+
+  /// Optional logo icon
+  final Widget? logo;
+
+  /// Distance between logo and title when logo should sit near label.
+  final double? logoSpacingFromTitle;
 
   /// Callback when leading button is pressed
   final VoidCallback? onBackPressed;
@@ -31,9 +42,12 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   final bool centerTitle;
 
+  /// Show online/oflfline status badge
+  final bool connectStatus;
+
   /// Set height of AppBar
   @override
-  Size get preferredSize => const Size.fromHeight(60);
+  Size get preferredSize => const .fromHeight(kToolbarHeight);
 
   @override
   Widget build(BuildContext context) {
@@ -41,17 +55,24 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
       titleSpacing: centerTitle ? null : (onBackPressed != null ? 0 : 20),
       automaticallyImplyLeading: onBackPressed != null,
       title: title != null
-          ? Text(
-              title!,
-              style: AppTypography.bold.copyWith(
-                letterSpacing: 0,
-                fontSize: 18,
-              ),
+          ? Row(
+              mainAxisSize: .min,
+              children: [
+                ?logo,
+                SizedBox(width: logoSpacingFromTitle),
+                Text(
+                  title!,
+                  style: AppTypography.bold.copyWith(
+                    letterSpacing: 0,
+                    fontSize: 18,
+                  ),
+                ),
+              ],
             )
           : null,
-      backgroundColor: Colors.transparent,
+      backgroundColor: AppColorsPalette.white,
       shape: const Border(
-        bottom: BorderSide(color: AppColorsPalette.gray800, width: 2),
+        bottom: BorderSide(color: AppColorsPalette.gray250, width: 1),
       ),
       leadingWidth: 70,
       leading: onBackPressed != null
@@ -60,31 +81,60 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
               // - Left padding is 20
               // - Size is 40x40
               // - App bar's height is 60
-              padding: const EdgeInsets.fromLTRB(20, 8, 8, 6),
+              padding: const .fromLTRB(20, 8, 8, 6),
               child: CommonButton.filled(
                 padding: const .all(0),
                 onPressed: onBackPressed,
-                backgroundColor: Colors.transparent,
+                backgroundColor: AppColorsPalette.transparent,
                 leadingIcon: const Icon(Icons.arrow_back_ios_new_rounded),
               ),
             )
           : null,
       centerTitle: centerTitle,
-      actions: trailingIcon != null
-          ? [
-              Padding(
-                padding: const EdgeInsets.only(right: 20),
-                child: CommonButton.filled(
-                  height: 40,
-                  width: 40,
-                  padding: const .all(0),
-                  onPressed: onTrailingPressed,
-                  backgroundColor: Colors.transparent,
-                  trailingIcon: trailingIcon,
+      actions: [
+        if (connectStatus)
+          Container(
+            padding: const .symmetric(vertical: 4, horizontal: 8),
+            decoration: const BoxDecoration(
+              color: AppColorsPalette.blue50,
+              borderRadius: .all(.circular(9999)),
+            ),
+            child: Row(
+              mainAxisSize: .min,
+              children: [
+                Image.asset(AssetConstant.icon.offline, width: 13),
+                context.lp(
+                  Row(
+                    children: [
+                      const SizedBox(width: 4),
+                      Text(
+                        context.l10n.offline,
+                        style: AppTypography.regular.copyWith(
+                          fontSize: 8,
+                          color: AppColorsPalette.gray600,
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  smallMobile: const SizedBox.shrink(),
                 ),
-              ),
-            ]
-          : null,
+              ],
+            ),
+          ),
+        if (trailingIcon != null)
+          Padding(
+            padding: const .only(right: 20),
+            child: CommonButton.filled(
+              height: 40,
+              width: 40,
+              padding: const .all(0),
+              onPressed: onTrailingPressed,
+              backgroundColor: AppColorsPalette.transparent,
+              trailingIcon: trailingIcon,
+            ),
+          ),
+      ],
     );
   }
 }

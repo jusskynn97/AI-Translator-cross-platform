@@ -139,6 +139,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get app_title => 'AI Language Translator';
 
   @override
+  String get offline => 'Offline';
+
+  @override
+  String get online => 'Online';
+
+  @override
   String get voice_ready => 'READY TO TRANSLATE';
 
   @override
