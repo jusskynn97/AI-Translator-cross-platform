@@ -44,6 +44,8 @@
   "nav_document": "Document",
   "nav_conversation": "Conversation",
   "app_title": "AI Language Translator",
+  "offline": "Offline",
+  "online": "Online",
   "voice_ready": "READY TO TRANSLATE",
   "voice_description": "Press the button and start speaking. High-fidelity conversion happens in real-time",
   "voice_start": "Tap to start",

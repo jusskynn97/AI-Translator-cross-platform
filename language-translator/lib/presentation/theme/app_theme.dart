@@ -12,6 +12,7 @@ abstract final class AppTheme {
         selectionColor: AppColorsPalette.blue700.withValues(alpha: 0.2),
         selectionHandleColor: AppColorsPalette.blue700,
       ),
+      appBarTheme: const AppBarTheme(scrolledUnderElevation: 0),
       scaffoldBackgroundColor: AppColorsPalette.gray50,
     );
   }
