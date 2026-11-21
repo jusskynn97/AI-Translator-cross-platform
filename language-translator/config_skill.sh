@@ -1,8 +1,9 @@
 #!/bin/bash
 
+SKILL_REPO="https://github.com/anhtransoarigvietnam/flutter_skill"
 SKILLS_DIR="skill"
 CONFIG_FILE="./antigravity.json"
-PLUGIN_DIR=".gemini/config/plugins/flutter-project-skills"
+AGENTS_SKILLS_DIR=".agents/skills"
 CLAUDE_RULES_DIR=".claude/rules"
 
 RED='\033[0;31m'
@@ -22,60 +23,42 @@ fi
 echo "Configuring Flutter Skills..."
 echo "Target: $TARGET"
 
-if [ ! -d "$SKILLS_DIR" ]; then
-    echo -e "${RED}Error: Skills directory ($SKILLS_DIR) not found. Please clone the submodule first.${NC}"
+# ==========================================
+# AUTO INIT / UPDATE SUBMODULE
+# ==========================================
+if [ ! -d "$SKILLS_DIR" ] || [ -z "$(ls -A "$SKILLS_DIR" 2>/dev/null)" ]; then
+    echo "Initializing git submodule..."
+    git submodule update --init --recursive
+else
+    echo "Updating skills repository..."
+    git submodule update --remote "$SKILLS_DIR" 2>/dev/null || git -C "$SKILLS_DIR" pull origin main
+fi
+
+# Check if skills directory is empty
+if [ ! -d "$SKILLS_DIR" ] || [ -z "$(ls -A "$SKILLS_DIR" 2>/dev/null)" ]; then
+    echo -e "${RED}Error: Skills directory ($SKILLS_DIR) is empty. Please run 'git submodule add $SKILL_REPO $SKILLS_DIR' first.${NC}"
     exit 1
 fi
 
+
 # ==========================================
-# 1. ANTIGRAVITY
+# 1. ANTIGRAVITY WORKSPACE SKILLS (.agents/skills/)
 # ==========================================
 setup_antigravity() {
     echo ""
-    echo "Generating $CONFIG_FILE..."
+    echo "Setting up Antigravity Workspace Skills at $AGENTS_SKILLS_DIR..."
+    
+    # Antigravity đọc trực tiếp từ .agents/skills/{skill_name}/SKILL.md
+    rm -rf "$AGENTS_SKILLS_DIR"
+    mkdir -p "$AGENTS_SKILLS_DIR"
+
+    # Tạo file antigravity.json dự phòng
     echo '{
   "settings": {
     "agent_mode": "advanced",
     "progressive_context": true
-  },
-  "skills": [' > "$CONFIG_FILE"
-
-    FIRST=true
-    for file in "$SKILLS_DIR"/skill_*.md; do
-        if [ -f "$file" ]; then
-            rel_path="skills/$(basename "$file")"
-            skill_name=$(basename "$file" .md | sed 's/skill_[0-9]*_//' | tr '_' ' ')
-
-            if [ "$FIRST" = true ]; then
-                FIRST=false
-            else
-                echo "," >> "$CONFIG_FILE"
-            fi
-
-            echo "    { \"name\": \"$skill_name\", \"path\": \"$rel_path\", \"enabled\": true }" >> "$CONFIG_FILE"
-        fi
-    done
-
-    echo "
-  ]
-}" >> "$CONFIG_FILE"
-
-    echo "Generating local workspace plugin at $PLUGIN_DIR..."
-    rm -rf "$PLUGIN_DIR"
-    mkdir -p "$PLUGIN_DIR/skills"
-
-    cat > "$PLUGIN_DIR/plugin.json" << 'PLUGINJSON'
-{
-  "name": "flutter-project-skills",
-  "version": "1.0.0",
-  "description": "Local Flutter skills and conventions for this project.",
-  "author": {
-    "name": "Developer"
-  },
-  "license": "MIT",
-  "keywords": ["flutter", "project-skills"]
-}
-PLUGINJSON
+  }
+}' > "$CONFIG_FILE"
 
     for file in "$SKILLS_DIR"/skill_*.md; do
         if [ -f "$file" ]; then
@@ -88,7 +71,8 @@ PLUGINJSON
                 summary="Instructions and rules for $human_name"
             fi
 
-            mkdir -p "$PLUGIN_DIR/skills/$skill_dir_name"
+            target_dir="$AGENTS_SKILLS_DIR/$skill_dir_name"
+            mkdir -p "$target_dir"
 
             {
                 echo "---"
@@ -96,27 +80,26 @@ PLUGINJSON
                 echo "description: \"$summary\""
                 echo "---"
                 cat "$file"
-            } > "$PLUGIN_DIR/skills/$skill_dir_name/SKILL.md"
+            } > "$target_dir/SKILL.md"
 
-            echo "Configured skill: $human_name"
+            echo "Configured Antigravity skill: $human_name"
         fi
     done
 
     if [ $? -eq 0 ]; then
-        echo -e "${GREEN}[Antigravity] Config generated at: $CONFIG_FILE${NC}"
-        echo -e "${GREEN}[Antigravity] Plugin generated at: $PLUGIN_DIR${NC}"
+        echo -e "${GREEN}[Antigravity] Workspace skills generated at: $AGENTS_SKILLS_DIR${NC}"
     else
-        echo -e "${RED}[Antigravity] Failed to generate config.${NC}"
+        echo -e "${RED}[Antigravity] Failed to generate workspace skills.${NC}"
         exit 1
     fi
 }
 
 # ==========================================
-# 2. CLAUDE CODE
+# 2. CLAUDE CODE (.claude/rules/)
 # ==========================================
 setup_claude() {
     echo ""
-    echo "Setting up .claude/rules/ ..."
+    echo "Setting up Claude Code rules at $CLAUDE_RULES_DIR..."
     mkdir -p "$CLAUDE_RULES_DIR"
 
     cat > "./CLAUDE.md" << 'CLAUDEMD'
@@ -153,14 +136,13 @@ CLAUDEMD
                 cat "$file"
             } > "$out_file"
 
-            echo "Configured skill: $human_name"
+            echo "Configured Claude skill: $human_name"
         fi
     done
 
     if [ $? -eq 0 ]; then
         echo -e "${GREEN}[Claude] Rules generated at: $CLAUDE_RULES_DIR${NC}"
         echo -e "${GREEN}[Claude] CLAUDE.md created at project root${NC}"
-        echo "Run /memory in Claude Code to verify skills are loaded"
     else
         echo -e "${RED}[Claude] Failed to generate rules.${NC}"
         exit 1
@@ -184,4 +166,4 @@ case "$TARGET" in
 esac
 
 echo ""
-echo -e "${GREEN}Done!${NC}"
+echo -e "${GREEN}Done! Run 'agy' and type '/skills' to verify skills in Antigravity CLI.${NC}"
