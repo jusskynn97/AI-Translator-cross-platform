@@ -8,7 +8,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 class ListeningTitle extends StatelessWidget {
-  const ListeningTitle({super.key});
+  const ListeningTitle({super.key, this.isLandscape = false});
+
+  final bool isLandscape;
 
   @override
   Widget build(BuildContext context) {
@@ -23,15 +25,20 @@ class ListeningTitle extends StatelessWidget {
             duration: const Duration(milliseconds: 300),
             curve: Curves.easeInOut,
             child: Padding(
-              padding: context.edgeInsets(top: 20),
+              padding: .only(top: context.h(24)),
               child: SizedBox(
                 height: isListening ? null : 0,
-                child: Text(
-                  context.l10n.voice_listening,
-                  style: AppTypography.bold.copyWith(
-                    fontSize: context.lp(24, tablet: 28),
-                    color: AppColorsPalette.slate900,
-                  ),
+                child: Column(
+                  children: [
+                    Text(
+                      context.l10n.voice_listening,
+                      style: AppTypography.bold.copyWith(
+                        fontSize: context.lp(24, tablet: 28),
+                        color: AppColorsPalette.slate900,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                  ],
                 ),
               ),
             ),

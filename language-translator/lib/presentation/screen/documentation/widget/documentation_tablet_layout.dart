@@ -14,6 +14,7 @@ import 'package:ai_language_translator/utility/enumeration/action_status.dart';
 import 'package:ai_language_translator/utility/extension/build_context.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 class DocumentationTabletLayout extends StatelessWidget {
   const DocumentationTabletLayout({super.key});
@@ -28,8 +29,13 @@ class DocumentationTabletLayout extends StatelessWidget {
         children: [
           SingleChildScrollView(
             child: SafeArea(
-              bottom: true,
-              minimum: const .only(left: 20, right: 20, top: 24, bottom: 24),
+              top: false,
+              minimum: .only(
+                left: 20,
+                right: 20,
+                top: context.h(24),
+                bottom: 24,
+              ),
               child: Column(
                 spacing: 32,
                 children: [
