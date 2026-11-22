@@ -86,11 +86,16 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
 
     // Listen for resume events
     _lifecycleSubscription?.cancel();
-    _lifecycleSubscription = _lifecycleObserver.onAppResume.listen((_) {
-      // Only show Ad if still a normal user (double check)
-      if (!state.isPro) {
-        // TODO: Uncomment when Admob Service is ready
-        // _admobService.showAppOpenAd();
+    _lifecycleSubscription = _lifecycleObserver.onLifecycleChange.listen((
+      lifecycleState,
+    ) {
+      if (lifecycleState == .resumed &&
+          _lifecycleObserver.canTriggerAdOnResume) {
+        // Only show Ad if still a normal user (double check)
+        if (!state.isPro) {
+          // TODO: Uncomment when Admob Service is ready
+          // _admobService.showAppOpenAd();
+        }
       }
     });
     // TODO: Uncomment when Admob Service is ready

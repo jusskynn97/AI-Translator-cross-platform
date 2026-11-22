@@ -251,5 +251,16 @@
   "feedback_hint_email_optional": "Enter your email if you'd like a reply",
   "feedback_button_send": "Send feedback",
   "feedback_button_cancel": "Cancel",
-  "feedback_offline": "Offline"
+  "feedback_offline": "Offline",
+
+  "camera_permission_title": "Camera Permission Required",
+  "camera_permission_description": "Please allow camera access to scan and translate text instantly.",
+  "camera_grant_permission": "Grant Permission",
+  "camera_open_settings": "Open Settings",
+  "camera_scan_hint": "Point camera at text to translate",
+  "camera_initializing": "Starting camera...",
+  "camera_permission_dialog_title": "Allow Camera Access?",
+  "camera_permission_dialog_description": "We need access to your camera to scan and translate text in real-time.",
+  "yes": "Yes",
+  "no": "No"
 }

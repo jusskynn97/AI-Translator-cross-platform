@@ -1,3 +1,4 @@
+import 'package:ai_language_translator/presentation/screen/camera/camera_page.dart';
 import 'package:ai_language_translator/presentation/screen/conversation/conversation_page.dart';
 import 'package:ai_language_translator/presentation/screen/conversation_starting/conversation_starting_page.dart';
 import 'package:ai_language_translator/presentation/screen/documentation/documentation_page.dart';
@@ -79,8 +80,7 @@ final class AppRouter {
   GoRoute get _camera => GoRoute(
     name: RouterEndpoint.camera.name,
     path: RouterEndpoint.camera.path,
-    // TODO: Update page
-    builder: (context, state) => const HomePage(),
+    builder: (context, state) => const CameraPage(),
   );
 
   /// Route for the voice screen.

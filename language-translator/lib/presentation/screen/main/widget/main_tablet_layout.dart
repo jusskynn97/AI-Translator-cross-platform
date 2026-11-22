@@ -16,6 +16,11 @@ class MainTabletLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isLandscape = MediaQuery.orientationOf(context) == .landscape;
+    final isCameraTab = navigationShell.currentIndex == 0;
+
+    if (isCameraTab) {
+      return Scaffold(body: navigationShell, extendBody: true);
+    }
 
     if (!isLandscape) {
       return Scaffold(

@@ -17,6 +17,10 @@ import 'package:ai_language_translator/application/view_model/global_view_model.
     as _i712;
 import 'package:ai_language_translator/network/configuration/dio_configuration.dart'
     as _i855;
+import 'package:ai_language_translator/presentation/screen/camera/camera_navigator.dart'
+    as _i521;
+import 'package:ai_language_translator/presentation/screen/camera/view_model/camera_view_model.dart'
+    as _i542;
 import 'package:ai_language_translator/presentation/screen/conversation/conversation_navigator.dart'
     as _i907;
 import 'package:ai_language_translator/presentation/screen/conversation_starting/conversation_starting_navigator.dart'
@@ -65,6 +69,8 @@ import 'package:ai_language_translator/presentation/screen/voice/view_model/voic
     as _i500;
 import 'package:ai_language_translator/presentation/screen/voice/voice_navigator.dart'
     as _i863;
+import 'package:ai_language_translator/service/camera_service/camera_service.dart'
+    as _i295;
 import 'package:dio/dio.dart' as _i361;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:go_router/go_router.dart' as _i583;
@@ -117,6 +123,9 @@ extension GetItInjectableX on _i174.GetIt {
       instanceName: 'deviceID',
       preResolve: true,
     );
+    gh.factory<_i521.CameraNavigator>(
+      () => _i521.CameraNavigator(router: gh<_i583.GoRouter>()),
+    );
     gh.factory<_i907.ConversationNavigator>(
       () => _i907.ConversationNavigator(router: gh<_i583.GoRouter>()),
     );
@@ -167,6 +176,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i863.VoiceNavigator>(
       () => _i863.VoiceNavigator(router: gh<_i583.GoRouter>()),
     );
+    gh.lazySingleton<_i295.CameraService>(
+      () => _i295.CameraService(
+        gh<_i461.AppLifecycleObserver>(),
+        gh<_i583.GoRouter>(),
+      ),
+    );
     gh.singleton<_i855.DioConfiguration>(
       () => _i855.DioConfiguration(
         gh<_i460.SharedPreferences>(),
@@ -176,6 +191,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i712.GlobalViewModel>(
       () => _i712.GlobalViewModel(gh<_i461.AppLifecycleObserver>()),
+    );
+    gh.factory<_i542.CameraViewModel>(
+      () => _i542.CameraViewModel(gh<_i295.CameraService>()),
     );
     gh.singleton<_i361.Dio>(
       () =>

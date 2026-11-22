@@ -4,25 +4,38 @@ import 'package:flutter/widgets.dart';
 import 'package:injectable/injectable.dart';
 import 'package:ai_language_translator/application/router/router_key.dart';
 
-/// Monitors app lifecycle events and shows an App Open Ad whenever the app
-/// resumes from background (Warm Start).
+/// Monitors app lifecycle events and broadcasts [AppLifecycleState].
 ///
-/// Register via [GlobalViewModel.initialize] and dispose via
+/// Register via [GlobalViewModel.initialize] or services, and dispose via
 /// [GlobalViewModel.close] to avoid memory leaks.
 @lazySingleton
 class AppLifecycleObserver with WidgetsBindingObserver {
-  /// Controller to broadcast app resume events.
-  final _resumeController = StreamController<void>.broadcast();
-  Stream<void> get onAppResume => _resumeController.stream;
+  /// Controller to broadcast app lifecycle state changes.
+  final _lifecycleController = StreamController<AppLifecycleState>.broadcast();
+  Stream<AppLifecycleState> get onLifecycleChange =>
+      _lifecycleController.stream;
 
   bool _isObserving = false;
   bool _isDisposed = false;
 
-  /// Flag use for unload admob in specific cases like(payment, ...etc)
+  /// Flag use for unload admob in specific cases like (payment, ...etc)
   bool _isFlowLocked = false;
 
   void lockAdTrigger() => _isFlowLocked = true;
   void unlockAdTrigger() => _isFlowLocked = false;
+
+  /// Checks if App Open Ad should be shown on resume (not locked and not in dialog).
+  bool get canTriggerAdOnResume {
+    if (_isFlowLocked) return false;
+    bool isDialogOpen = false;
+    RouterKey.rootNavigatorKey.currentState?.popUntil((route) {
+      if (route is ModalRoute) {
+        isDialogOpen = true;
+      }
+      return true;
+    });
+    return !isDialogOpen;
+  }
 
   /// Start listening to lifecycle changes. Safe to call multiple times.
   void startObserving() {
@@ -31,8 +44,7 @@ class AppLifecycleObserver with WidgetsBindingObserver {
     _isObserving = true;
   }
 
-  /// Stop listening to lifecycle changes. Called automatically when
-  /// [GlobalViewModel] is disposed.
+  /// Stop listening to lifecycle changes.
   void stopObserving() {
     if (!_isObserving) return;
     WidgetsBinding.instance.removeObserver(this);
@@ -41,27 +53,15 @@ class AppLifecycleObserver with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) {
-      bool isDialogOpen = false;
-      // Check if previous state is dialog
-      RouterKey.rootNavigatorKey.currentState?.popUntil((route) {
-        if (route is ModalRoute) {
-          isDialogOpen = true;
-        }
-        return true;
-      });
-      if (!_isFlowLocked && !isDialogOpen) {
-        _resumeController.add(null);
-      }
-    }
+    _lifecycleController.add(state);
   }
 
-  /// Releases the lifecycle observer and closes the event stream.
+  /// Releases the lifecycle observer and closes all event streams.
   /// Safe to call multiple times.
   void dispose() {
     if (_isDisposed) return;
     _isDisposed = true;
     stopObserving();
-    _resumeController.close();
+    _lifecycleController.close();
   }
 }
