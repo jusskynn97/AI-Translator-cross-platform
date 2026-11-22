@@ -8,11 +8,9 @@ class DocumentationViewContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: ResponsiveBuilder(
-        xs: (_) => const DocumentationMobileLayout(),
-        md: (_) => const DocumentationTabletLayout(),
-      ),
+    return ResponsiveBuilder(
+      xs: (_) => const DocumentationMobileLayout(),
+      md: (_) => const DocumentationTabletLayout(),
     );
   }
 }

@@ -28,21 +28,18 @@ class DocumentationTabletLayout extends StatelessWidget {
       child: Stack(
         children: [
           SingleChildScrollView(
-            child: SafeArea(
-              top: false,
-              minimum: .only(
-                left: 20,
-                right: 20,
-                top: context.h(24),
-                bottom: 24,
-              ),
-              child: Column(
-                spacing: 32,
-                children: [
-                  const ChangeLanguageBar(),
-                  _buildContent(isLandscape, context),
-                ],
-              ),
+            padding: .only(
+              left: 20,
+              right: 20,
+              top: context.h(24),
+              bottom: MediaQuery.paddingOf(context).bottom + 24,
+            ),
+            child: Column(
+              spacing: 32,
+              children: [
+                const ChangeLanguageBar(),
+                _buildContent(isLandscape, context),
+              ],
             ),
           ),
           BlocSelector<DocumentationViewModel, DocumentationState, bool>(

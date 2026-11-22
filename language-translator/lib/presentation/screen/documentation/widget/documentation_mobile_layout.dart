@@ -26,18 +26,15 @@ class DocumentationMobileLayout extends StatelessWidget {
       child: Stack(
         children: [
           SingleChildScrollView(
-            child: SafeArea(
-              bottom: true,
-              minimum: .only(
-                left: 20,
-                right: 20,
-                top: context.h(24),
-                bottom: 24,
-              ),
-              child: Column(
-                spacing: 32,
-                children: [const ChangeLanguageBar(), _buildContent(context)],
-              ),
+            padding: .only(
+              left: 20,
+              right: 20,
+              top: context.h(24),
+              bottom: MediaQuery.paddingOf(context).bottom + 24,
+            ),
+            child: Column(
+              spacing: 32,
+              children: [const ChangeLanguageBar(), _buildContent(context)],
             ),
           ),
           BlocSelector<DocumentationViewModel, DocumentationState, bool>(

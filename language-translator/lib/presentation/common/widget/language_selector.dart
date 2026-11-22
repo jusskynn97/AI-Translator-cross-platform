@@ -168,7 +168,7 @@ class _LanguageButton extends StatelessWidget {
                         maxLines: 1,
                         overflow: .ellipsis,
                         style: AppTypography.semiBold.copyWith(
-                          fontSize: 20,
+                          fontSize: fontSize,
                           height: 28 / 20,
                           color: AppColorsPalette.slate900,
                         ),
