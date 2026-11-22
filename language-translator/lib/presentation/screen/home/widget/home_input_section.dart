@@ -115,19 +115,6 @@ class _HomeInputSectionState extends State<HomeInputSection> {
                 ),
                 onPressed: () {},
               ),
-              CommonButton.outline(
-                width: 30,
-                height: 30,
-                padding: .zero,
-                borderColor: AppColorsPalette.transparent,
-                borderWidth: 0,
-                leadingIcon: Image.asset(
-                  AssetConstant.icon.camera,
-                  width: 20,
-                  height: 18,
-                ),
-                onPressed: () {},
-              ),
               const Spacer(),
               CommonButton.outline(
                 width: 30,
