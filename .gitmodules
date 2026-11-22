@@ -1,0 +1,3 @@
+[submodule "language-translator/skill"]
+	path = language-translator/skill
+	url = https://github.com/anhtransoarigvietnam/flutter_skill
