@@ -18,82 +18,80 @@ class ConversationViewContent extends StatelessWidget {
     final isLandscape = MediaQuery.orientationOf(context) == .landscape;
 
     return SingleChildScrollView(
-      child: SafeArea(
-        minimum: .only(
-          left: 20,
-          right: 20,
-          top: 24,
-          bottom: MediaQuery.paddingOf(context).bottom + 24,
-        ),
-        child: Column(
-          spacing: 32,
-          children: [
-            const IntroductionPanel(),
-            const ChangeLanguageBar(isConversation: true),
-            HowItWorkPanel(isLandscape: isLandscape),
-            Column(
-              spacing: 16,
-              children: [
-                CommonButton.filled(
-                  text: context.l10n.start_translating,
-                  leadingIcon: Image.asset(
-                    AssetConstant.icon.startButtonWhite,
-                    width: 16,
-                  ),
-                  iconSpacingFromText: 8,
-                  cornerRadius: 16,
-                  onPressed: () {
-                    context
-                        .read<ConversationNavigator>()
-                        .goToConversationStarting();
-                  },
-                  width: .infinity,
+      padding: .only(
+        left: 20,
+        right: 20,
+        top: 24,
+        bottom: MediaQuery.paddingOf(context).bottom + 24,
+      ),
+      child: Column(
+        spacing: 32,
+        children: [
+          const IntroductionPanel(),
+          const ChangeLanguageBar(isConversation: true),
+          HowItWorkPanel(isLandscape: isLandscape),
+          Column(
+            spacing: 16,
+            children: [
+              CommonButton.filled(
+                text: context.l10n.start_translating,
+                leadingIcon: Image.asset(
+                  AssetConstant.icon.startButtonWhite,
+                  width: 16,
                 ),
-                Text(
-                  context.l10n.conversation_keep_open,
-                  style: AppTypography.regular.copyWith(
-                    fontSize: 14,
-                    height: 22.8 / 14,
-                    color: AppColorsPalette.gray850,
-                  ),
+                iconSpacingFromText: 8,
+                cornerRadius: 16,
+                onPressed: () {
+                  context
+                      .read<ConversationNavigator>()
+                      .goToConversationStarting();
+                },
+                width: .infinity,
+              ),
+              Text(
+                context.l10n.conversation_keep_open,
+                style: AppTypography.regular.copyWith(
+                  fontSize: 14,
+                  height: 22.8 / 14,
+                  color: AppColorsPalette.gray850,
                 ),
-                Container(
-                  width: .infinity,
-                  padding: const .symmetric(horizontal: 20, vertical: 15),
-                  decoration: BoxDecoration(
-                    color: AppColorsPalette.white,
-                    border: .all(width: 1, color: AppColorsPalette.gray250),
-                    borderRadius: .circular(24),
-                  ),
-                  child: Row(
-                    crossAxisAlignment: .start,
-                    spacing: 16,
-                    children: [
-                      Padding(
-                        padding: const .only(top: 2.0),
-                        child: Image.asset(
-                          AssetConstant.icon.information,
-                          width: 19,
-                          fit: .contain,
+              ),
+              Container(
+                width: .infinity,
+                padding: const .symmetric(horizontal: 20, vertical: 15),
+                decoration: BoxDecoration(
+                  color: AppColorsPalette.white,
+                  border: .all(width: 1, color: AppColorsPalette.gray250),
+                  borderRadius: .circular(24),
+                ),
+                child: Row(
+                  crossAxisAlignment: .start,
+                  spacing: 16,
+                  children: [
+                    Padding(
+                      padding: const .only(top: 2.0),
+                      child: Image.asset(
+                        AssetConstant.icon.information,
+                        width: 19,
+                        fit: .contain,
+                      ),
+                    ),
+                    Expanded(
+                      child: Text(
+                        context.l10n.conversation_best_result,
+                        style: AppTypography.regular.copyWith(
+                          fontSize: 14,
+                          height: 22.8 / 14,
+                          color: AppColorsPalette.gray850,
                         ),
                       ),
-                      Expanded(
-                        child: Text(
-                          context.l10n.conversation_best_result,
-                          style: AppTypography.regular.copyWith(
-                            fontSize: 14,
-                            height: 22.8 / 14,
-                            color: AppColorsPalette.gray850,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-              ],
-            ),
-          ],
-        ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
