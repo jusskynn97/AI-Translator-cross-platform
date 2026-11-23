@@ -10,4 +10,8 @@ class MainNavigator extends BaseNavigator {
   void goToSetting() {
     router.pushNamed(RouterEndpoint.setting.name);
   }
+
+  void goToCamera() {
+    router.pushNamed(RouterEndpoint.camera.name);
+  }
 }

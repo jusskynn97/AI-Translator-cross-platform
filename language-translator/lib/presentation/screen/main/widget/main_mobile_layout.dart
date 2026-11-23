@@ -14,8 +14,6 @@ class MainMobileLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isCameraTab = navigationShell.currentIndex == 0;
-
     return Scaffold(
       body: navigationShell,
       appBar: CommonAppBar(
@@ -30,14 +28,16 @@ class MainMobileLayout extends StatelessWidget {
         },
       ),
       extendBody: true,
-      bottomNavigationBar: isCameraTab
-          ? null
-          : BottomNavBar(
-              currentIndex: navigationShell.currentIndex,
-              onTap: (index) {
-                navigationShell.goBranch(index);
-              },
-            ),
+      bottomNavigationBar: BottomNavBar(
+        currentIndex: navigationShell.currentIndex + 1,
+        onTap: (index) {
+          if (index == 0) {
+            context.read<MainNavigator>().goToCamera();
+          } else {
+            navigationShell.goBranch(index - 1);
+          }
+        },
+      ),
     );
   }
 }

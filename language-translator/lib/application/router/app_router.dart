@@ -30,6 +30,7 @@ final class AppRouter {
     // List of available routes in the application.
     routes: <RouteBase>[
       _mainShell,
+      _camera,
       _setting,
       _onboarding,
       _premiumUpgrade,
@@ -46,10 +47,6 @@ final class AppRouter {
     builder: (context, state, navigationShell) =>
         MainPage(navigationShell: navigationShell),
     branches: [
-      StatefulShellBranch(
-        navigatorKey: RouterKey.cameraNavigatorKey,
-        routes: <RouteBase>[_camera],
-      ),
       StatefulShellBranch(
         navigatorKey: RouterKey.voiceNavigatorKey,
         routes: <RouteBase>[_voice],

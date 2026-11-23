@@ -15,6 +15,6 @@ class CameraNavigator extends BaseNavigator {
   }
 
   void goToSetting() {
-    router.goNamed(RouterEndpoint.setting.name);
+    router.pushNamed(RouterEndpoint.setting.name);
   }
 }
