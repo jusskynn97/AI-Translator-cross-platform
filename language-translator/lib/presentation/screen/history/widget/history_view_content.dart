@@ -8,15 +8,13 @@ class HistoryViewContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: SingleChildScrollView(
-          padding: context.edgeInsets(left: 20, top: 16, right: 20, bottom: 20),
-          child: ResponsiveBuilder(
-            xs: (_) => const HistoryMobileLayout(),
-            md: (_) => const HistoryTabletLayout(),
-          ),
+    return SafeArea(
+      bottom: false,
+      child: SingleChildScrollView(
+        padding: context.edgeInsets(left: 20, top: 16, right: 20, bottom: 20),
+        child: ResponsiveBuilder(
+          xs: (_) => const HistoryMobileLayout(),
+          md: (_) => const HistoryTabletLayout(),
         ),
       ),
     );

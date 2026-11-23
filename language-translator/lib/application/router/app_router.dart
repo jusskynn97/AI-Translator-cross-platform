@@ -2,7 +2,9 @@ import 'package:ai_language_translator/presentation/screen/camera/camera_page.da
 import 'package:ai_language_translator/presentation/screen/conversation/conversation_page.dart';
 import 'package:ai_language_translator/presentation/screen/conversation_starting/conversation_starting_page.dart';
 import 'package:ai_language_translator/presentation/screen/documentation/documentation_page.dart';
+import 'package:ai_language_translator/presentation/common/widget/setting_shell_content.dart';
 import 'package:ai_language_translator/presentation/screen/setting/setting_page.dart';
+
 import 'package:ai_language_translator/domain/model/history_item_model.dart';
 import 'package:ai_language_translator/presentation/screen/history/history_page.dart';
 import 'package:ai_language_translator/presentation/screen/history_detail/history_detail_page.dart';
@@ -31,16 +33,10 @@ final class AppRouter {
     routes: <RouteBase>[
       _mainShell,
       _camera,
-      _setting,
+      _settingShell,
       _onboarding,
       _premiumUpgrade,
-      _settingPlaybackSpeed,
       _reportTranslationResult,
-      _settingTranslationVoice,
-      _settingOfflinePackage,
-      _history,
-      _historyDetail,
-      _feedback,
     ],
   );
   StatefulShellRoute get _mainShell => StatefulShellRoute.indexedStack(
@@ -63,6 +59,20 @@ final class AppRouter {
         navigatorKey: RouterKey.conversatioNavigatorKey,
         routes: <RouteBase>[_conversation, _conversationStarting],
       ),
+    ],
+  );
+
+  ShellRoute get _settingShell => ShellRoute(
+    navigatorKey: RouterKey.settingNavigatorKey,
+    builder: (context, state, child) => SettingShellContent(child: child),
+    routes: <RouteBase>[
+      _setting,
+      _settingPlaybackSpeed,
+      _settingTranslationVoice,
+      _settingOfflinePackage,
+      _history,
+      _historyDetail,
+      _feedback,
     ],
   );
 

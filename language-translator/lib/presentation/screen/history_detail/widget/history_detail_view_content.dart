@@ -11,15 +11,13 @@ class HistoryDetailViewContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: SingleChildScrollView(
-          padding: context.edgeInsets(left: 20, top: 16, right: 20, bottom: 24),
-          child: ResponsiveBuilder(
-            xs: (_) => HistoryDetailMobileLayout(item: item),
-            md: (_) => HistoryDetailTabletLayout(item: item),
-          ),
+    return SafeArea(
+      bottom: false,
+      child: SingleChildScrollView(
+        padding: context.edgeInsets(left: 20, top: 16, right: 20, bottom: 24),
+        child: ResponsiveBuilder(
+          xs: (_) => HistoryDetailMobileLayout(item: item),
+          md: (_) => HistoryDetailTabletLayout(item: item),
         ),
       ),
     );

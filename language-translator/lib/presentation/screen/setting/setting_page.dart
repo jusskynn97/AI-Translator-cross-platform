@@ -9,12 +9,8 @@ class SettingPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MultiBlocProvider(
-      providers: [
-        RepositoryProvider<SettingNavigator>(
-          create: (_) => GetIt.instance<SettingNavigator>(),
-        ),
-      ],
+    return RepositoryProvider<SettingNavigator>(
+      create: (_) => GetIt.I<SettingNavigator>(),
       child: const SettingViewContent(),
     );
   }

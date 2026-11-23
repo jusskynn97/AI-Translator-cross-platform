@@ -1,4 +1,3 @@
-import 'package:ai_language_translator/presentation/common/widget/common_app_bar.dart';
 import 'package:ai_language_translator/presentation/common/widget/common_button.dart';
 import 'package:ai_language_translator/presentation/screen/setting_playback_speed/setting_playback_speed_navigator.dart';
 import 'package:ai_language_translator/presentation/screen/setting_playback_speed/widget/playback_preview_panel.dart';
@@ -17,31 +16,24 @@ class SettingPlaybackSpeedViewContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final isLandscape = MediaQuery.orientationOf(context) == .landscape;
 
-    return Scaffold(
-      appBar: CommonAppBar(
-        title: context.l10n.app_title,
-        onBackPressed: () =>
-            context.read<SettingPlaybackSpeedNavigator>().goBack(),
-      ),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          padding: context.edgeInsets(
-            horizontal: context.lp(20, tablet: isLandscape ? 100 : 40),
-            vertical: 24,
-          ),
-          child: Center(
-            child: Column(
-              spacing: 32,
-              children: [
-                const PlaybackSpeedSelector(),
-                PlaybackPreviewPanel(
-                  previewText: context.l10n.setting_preview_text,
-                ),
-                SizedBox(height: context.h(8)),
-                const _BottomButtons(),
-              ],
-            ),
+    return SafeArea(
+      child: SingleChildScrollView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: context.edgeInsets(
+          horizontal: context.lp(20, tablet: isLandscape ? 100 : 40),
+          vertical: 24,
+        ),
+        child: Center(
+          child: Column(
+            spacing: 32,
+            children: [
+              const PlaybackSpeedSelector(),
+              PlaybackPreviewPanel(
+                previewText: context.l10n.setting_preview_text,
+              ),
+              SizedBox(height: context.h(8)),
+              const _BottomButtons(),
+            ],
           ),
         ),
       ),
@@ -70,7 +62,7 @@ class _BottomButtons extends StatelessWidget {
           CommonButton.outline(
             text: context.l10n.back,
             onPressed: () {
-              // TODO: Handle back
+              context.read<SettingPlaybackSpeedNavigator>().goBack();
             },
             cornerRadius: 16,
             width: .infinity,
