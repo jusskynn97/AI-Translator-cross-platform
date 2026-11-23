@@ -11,27 +11,25 @@ class SettingViewContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const .symmetric(horizontal: 20, vertical: 20),
-          child: Column(
-            crossAxisAlignment: .start,
-            children: [
-              Text(
-                context.l10n.setting_title,
-                style: AppTypography.bold.copyWith(
-                  fontSize: 28,
-                  color: AppColorsPalette.slate900,
-                ),
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: const .symmetric(horizontal: 20, vertical: 20),
+        child: Column(
+          crossAxisAlignment: .start,
+          children: [
+            Text(
+              context.l10n.setting_title,
+              style: AppTypography.bold.copyWith(
+                fontSize: 28,
+                color: AppColorsPalette.slate900,
               ),
-              const SizedBox(height: 24),
-              ResponsiveBuilder(
-                xs: (_) => const SettingMobileLayout(),
-                md: (_) => const SettingTabletLayout(),
-              ),
-            ],
-          ),
+            ),
+            const SizedBox(height: 24),
+            ResponsiveBuilder(
+              xs: (_) => const SettingMobileLayout(),
+              md: (_) => const SettingTabletLayout(),
+            ),
+          ],
         ),
       ),
     );

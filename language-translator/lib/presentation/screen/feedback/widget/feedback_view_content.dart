@@ -1,11 +1,11 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:ai_language_translator/presentation/screen/feedback/feedback_navigator.dart';
 import 'package:ai_language_translator/presentation/screen/feedback/view_model/feedback_state.dart';
 import 'package:ai_language_translator/presentation/screen/feedback/view_model/feedback_view_model.dart';
 import 'package:ai_language_translator/presentation/screen/feedback/widget/feedback_mobile_layout.dart';
 import 'package:ai_language_translator/presentation/screen/feedback/widget/feedback_tablet_layout.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 class FeedbackViewContent extends StatelessWidget {
   const FeedbackViewContent({super.key});
@@ -19,15 +19,13 @@ class FeedbackViewContent extends StatelessWidget {
           context.read<FeedbackNavigator>().goToBack();
         }
       },
-      child: Scaffold(
-        body: SafeArea(
-          bottom: false,
-          child: SingleChildScrollView(
-            padding: const .only(left: 20, top: 24, right: 20, bottom: 0),
-            child: ResponsiveBuilder(
-              xs: (_) => const FeedbackMobileLayout(),
-              md: (_) => const FeedbackTabletLayout(),
-            ),
+      child: SafeArea(
+        bottom: false,
+        child: SingleChildScrollView(
+          padding: const .only(left: 20, top: 24, right: 20, bottom: 0),
+          child: ResponsiveBuilder(
+            xs: (_) => const FeedbackMobileLayout(),
+            md: (_) => const FeedbackTabletLayout(),
           ),
         ),
       ),

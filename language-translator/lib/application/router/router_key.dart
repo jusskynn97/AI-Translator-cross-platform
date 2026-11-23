@@ -14,4 +14,6 @@ final class RouterKey {
   static final voiceNavigatorKey = GlobalKey<NavigatorState>();
   static final documentNavigatorKey = GlobalKey<NavigatorState>();
   static final conversatioNavigatorKey = GlobalKey<NavigatorState>();
+
+  static final settingNavigatorKey = GlobalKey<NavigatorState>();
 }

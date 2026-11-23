@@ -6,6 +6,13 @@ import 'package:injectable/injectable.dart';
 @injectable
 class HistoryNavigator extends BaseNavigator {
   const HistoryNavigator({required super.router});
+  void goBack() {
+    if (router.canPop()) {
+      router.pop();
+    } else {
+      router.goNamed(RouterEndpoint.setting.name);
+    }
+  }
 
   void goToHistoryDetail({HistoryItemModel? item}) {
     router.pushNamed(RouterEndpoint.historyDetail.name, extra: item);

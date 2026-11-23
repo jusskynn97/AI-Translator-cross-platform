@@ -15,6 +15,7 @@ class PremiumUpgradeViewContent extends StatelessWidget {
       appBar: CommonAppBar(
         title: context.l10n.premium_upgrade_title_app_bar,
         centerTitle: true,
+        connectStatus: false,
         onTrailingPressed: () {},
         trailingIcon: SizedBox(
           width: 32,

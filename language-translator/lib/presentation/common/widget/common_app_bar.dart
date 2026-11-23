@@ -60,11 +60,16 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
               children: [
                 ?logo,
                 SizedBox(width: logoSpacingFromTitle),
-                Text(
-                  title!,
-                  style: AppTypography.bold.copyWith(
-                    letterSpacing: 0,
-                    fontSize: 18,
+                Flexible(
+                  child: FittedBox(
+                    fit: .scaleDown,
+                    child: Text(
+                      title!,
+                      style: AppTypography.bold.copyWith(
+                        letterSpacing: 0,
+                        fontSize: 18,
+                      ),
+                    ),
                   ),
                 ),
               ],
@@ -74,65 +79,61 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
       shape: const Border(
         bottom: BorderSide(color: AppColorsPalette.gray250, width: 1),
       ),
-      leadingWidth: 70,
+      leadingWidth: 50,
       leading: onBackPressed != null
-          ? Padding(
-              // These padding metrics are not exactly from design, but these are chosen to ensure:
-              // - Left padding is 20
-              // - Size is 40x40
-              // - App bar's height is 60
-              padding: const .fromLTRB(20, 8, 8, 6),
-              child: CommonButton.filled(
-                padding: const .all(0),
-                onPressed: onBackPressed,
-                backgroundColor: AppColorsPalette.transparent,
-                leadingIcon: const Icon(Icons.arrow_back_ios_new_rounded),
+          ? CommonButton.filled(
+              padding: const .all(0),
+              onPressed: onBackPressed,
+              backgroundColor: AppColorsPalette.transparent,
+              leadingIcon: Icon(
+                Icons.arrow_back_ios_new_rounded,
+                size: context.isMobile ? 18 : 24,
               ),
             )
           : null,
       centerTitle: centerTitle,
       actions: [
         if (connectStatus)
-          Container(
-            padding: const .symmetric(vertical: 4, horizontal: 8),
-            decoration: const BoxDecoration(
-              color: AppColorsPalette.blue50,
-              borderRadius: .all(.circular(9999)),
-            ),
-            child: Row(
-              mainAxisSize: .min,
-              children: [
-                Image.asset(AssetConstant.icon.offline, width: 13),
-                context.lp(
-                  Row(
-                    children: [
-                      const SizedBox(width: 4),
-                      Text(
-                        context.l10n.offline,
-                        style: AppTypography.regular.copyWith(
-                          fontSize: 8,
-                          color: AppColorsPalette.gray600,
+          Padding(
+            padding: .only(right: trailingIcon != null ? 0 : 10),
+            child: Container(
+              padding: const .symmetric(vertical: 4, horizontal: 8),
+              decoration: const BoxDecoration(
+                color: AppColorsPalette.blue50,
+                borderRadius: .all(.circular(9999)),
+              ),
+              child: Row(
+                mainAxisSize: .min,
+                children: [
+                  Image.asset(AssetConstant.icon.offline, width: 13),
+                  context.lp(
+                    Row(
+                      children: [
+                        const SizedBox(width: 4),
+                        Text(
+                          context.l10n.offline,
+                          style: AppTypography.regular.copyWith(
+                            fontSize: 8,
+                            color: AppColorsPalette.gray600,
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
+                      ],
+                    ),
 
-                  smallMobile: const SizedBox.shrink(),
-                ),
-              ],
+                    smallMobile: const SizedBox.shrink(),
+                  ),
+                ],
+              ),
             ),
           ),
         if (trailingIcon != null)
-          Padding(
-            padding: const .only(right: 20),
-            child: CommonButton.filled(
-              height: 40,
-              width: 40,
-              padding: const .all(0),
-              onPressed: onTrailingPressed,
-              backgroundColor: AppColorsPalette.transparent,
-              trailingIcon: trailingIcon,
-            ),
+          CommonButton.filled(
+            height: 40,
+            width: 40,
+            padding: const .all(0),
+            onPressed: onTrailingPressed,
+            backgroundColor: AppColorsPalette.transparent,
+            trailingIcon: trailingIcon,
           ),
       ],
     );

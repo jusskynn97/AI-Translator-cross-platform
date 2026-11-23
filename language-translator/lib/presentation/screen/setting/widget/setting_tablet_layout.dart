@@ -1,5 +1,9 @@
+import 'package:ai_language_translator/presentation/common/widget/default_language_bottom_sheet.dart';
+import 'package:ai_language_translator/presentation/screen/setting/setting_navigator.dart';
 import 'package:ai_language_translator/presentation/screen/setting/widget/setting_sections.dart';
+import 'package:ai_language_translator/utility/dialog_utility.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class SettingTabletLayout extends StatefulWidget {
   const SettingTabletLayout({super.key});
@@ -17,29 +21,44 @@ class _SettingTabletLayoutState extends State<SettingTabletLayout> {
   @override
   Widget build(BuildContext context) {
     final isLandscape = MediaQuery.orientationOf(context) == .landscape;
+    final navigator = context.read<SettingNavigator>();
 
     final translationSection = SettingTranslationSection(
       autoDetect: _autoDetect,
       askUncertain: _askUncertain,
       onAutoDetectChanged: (val) => setState(() => _autoDetect = val),
       onAskUncertainChanged: (val) => setState(() => _askUncertain = val),
+      onDefaultLanguagesTap: () {
+        DialogUtility.showBottomSheetModal(
+          context: context,
+          child: const DefaultLanguageBottomSheet(),
+        );
+      },
     );
 
     final historySyncSection = SettingHistorySyncSection(
       autoSaveHistory: _autoSaveHistory,
       onAutoSaveHistoryChanged: (val) => setState(() => _autoSaveHistory = val),
       isLandscape: isLandscape,
+      onViewFullHistoryTap: () => navigator.goToHistory(),
     );
 
-    const speechAudioSection = SettingSpeechAudioSection();
+    final speechAudioSection = SettingSpeechAudioSection(
+      onTranslationVoiceTap: () => navigator.goToSettingTranslationVoice(),
+      onPlaybackSpeedTap: () => navigator.goToSettingPlaybackSpeed(),
+    );
 
     final offlineSection = SettingOfflineSection(
       downloadWifiOnly: _downloadWifiOnly,
       onDownloadWifiOnlyChanged: (val) =>
           setState(() => _downloadWifiOnly = val),
+      onManageOfflinePacksTap: () => navigator.goToSettingOfflinePackage(),
     );
 
-    const privacySection = SettingPrivacySection();
+    final privacySection = SettingPrivacySection(
+      onFeedbackTap: () => navigator.goToFeedback(),
+      onRestorePurchaseTap: () => navigator.goToPremiumUpgrade(),
+    );
 
     if (isLandscape) {
       return Column(
@@ -50,7 +69,7 @@ class _SettingTabletLayoutState extends State<SettingTabletLayout> {
             children: [
               Expanded(child: translationSection),
               const SizedBox(width: 24),
-              const Expanded(child: privacySection),
+              Expanded(child: privacySection),
             ],
           ),
           const SizedBox(height: 24),
@@ -63,12 +82,12 @@ class _SettingTabletLayoutState extends State<SettingTabletLayout> {
             ],
           ),
           const SizedBox(height: 24),
-          const Row(
+          Row(
             crossAxisAlignment: .start,
             children: [
               Expanded(child: speechAudioSection),
-              SizedBox(width: 24),
-              Expanded(child: SizedBox()),
+              const SizedBox(width: 24),
+              const Expanded(child: SizedBox()),
             ],
           ),
         ],

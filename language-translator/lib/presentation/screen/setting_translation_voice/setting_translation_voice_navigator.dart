@@ -1,3 +1,4 @@
+import 'package:ai_language_translator/application/router/router_endpoint.dart';
 import 'package:injectable/injectable.dart';
 import 'package:ai_language_translator/presentation/common/base/base_navigator.dart';
 
@@ -5,8 +6,11 @@ import 'package:ai_language_translator/presentation/common/base/base_navigator.d
 class SettingTranslationVoiceNavigator extends BaseNavigator {
   const SettingTranslationVoiceNavigator({required super.router});
 
-  // TODO: Update function
   void goBack() {
-    router.pop();
+    if (router.canPop()) {
+      router.pop();
+    } else {
+      router.goNamed(RouterEndpoint.setting.name);
+    }
   }
 }

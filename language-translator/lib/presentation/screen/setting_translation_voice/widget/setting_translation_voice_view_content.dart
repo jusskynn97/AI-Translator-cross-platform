@@ -1,4 +1,3 @@
-import 'package:ai_language_translator/presentation/common/widget/common_app_bar.dart';
 import 'package:ai_language_translator/presentation/common/widget/common_button.dart';
 import 'package:ai_language_translator/presentation/screen/setting_translation_voice/setting_translation_voice_navigator.dart';
 import 'package:ai_language_translator/presentation/screen/setting_translation_voice/widget/voice_selection_section.dart';
@@ -13,36 +12,29 @@ class SettingTranslationVoiceViewContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: CommonAppBar(
-        title: context.l10n.app_title,
-        onBackPressed: () =>
-            context.read<SettingTranslationVoiceNavigator>().goBack(),
-      ),
-      body: SingleChildScrollView(
-        child: SafeArea(
-          minimum: .symmetric(
-            horizontal: context.lp(20, tablet: 80),
-            vertical: 24,
-          ),
-          child: Column(
-            crossAxisAlignment: .start,
-            children: [
-              Text(
-                context.l10n.setting_choose_voice,
-                style: AppTypography.regular.copyWith(
-                  fontSize: 16,
-                  height: 24 / 16,
-                  color: AppColorsPalette.gray850,
-                ),
+    return SingleChildScrollView(
+      child: SafeArea(
+        minimum: .symmetric(
+          horizontal: context.lp(20, tablet: 80),
+          vertical: 24,
+        ),
+        child: Column(
+          crossAxisAlignment: .start,
+          children: [
+            Text(
+              context.l10n.setting_choose_voice,
+              style: AppTypography.regular.copyWith(
+                fontSize: 16,
+                height: 24 / 16,
+                color: AppColorsPalette.gray850,
               ),
-              const SizedBox(height: 32),
+            ),
+            const SizedBox(height: 32),
 
-              const VoiceSelectionSection(),
+            const VoiceSelectionSection(),
 
-              Center(child: _buildBottomButtons(context)),
-            ],
-          ),
+            Center(child: _buildBottomButtons(context)),
+          ],
         ),
       ),
     );
@@ -63,7 +55,7 @@ class SettingTranslationVoiceViewContent extends StatelessWidget {
           CommonButton.outline(
             text: context.l10n.back,
             onPressed: () {
-              // TODO: Handle back
+              context.read<SettingTranslationVoiceNavigator>().goBack();
             },
             cornerRadius: 16,
             width: .infinity,
