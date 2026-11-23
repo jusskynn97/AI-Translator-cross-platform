@@ -16,11 +16,6 @@ class MainTabletLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isLandscape = MediaQuery.orientationOf(context) == .landscape;
-    final isCameraTab = navigationShell.currentIndex == 0;
-
-    if (isCameraTab) {
-      return Scaffold(body: navigationShell, extendBody: true);
-    }
 
     if (!isLandscape) {
       return Scaffold(
@@ -38,9 +33,13 @@ class MainTabletLayout extends StatelessWidget {
         ),
         extendBody: true,
         bottomNavigationBar: BottomNavBar(
-          currentIndex: navigationShell.currentIndex,
+          currentIndex: navigationShell.currentIndex + 1,
           onTap: (index) {
-            navigationShell.goBranch(index);
+            if (index == 0) {
+              context.read<MainNavigator>().goToCamera();
+            } else {
+              navigationShell.goBranch(index - 1);
+            }
           },
         ),
       );
@@ -50,9 +49,13 @@ class MainTabletLayout extends StatelessWidget {
       body: Row(
         children: [
           NavRail(
-            currentIndex: navigationShell.currentIndex,
+            currentIndex: navigationShell.currentIndex + 1,
             onTap: (index) {
-              navigationShell.goBranch(index);
+              if (index == 0) {
+                context.read<MainNavigator>().goToCamera();
+              } else {
+                navigationShell.goBranch(index - 1);
+              }
             },
           ),
           Expanded(child: navigationShell),
