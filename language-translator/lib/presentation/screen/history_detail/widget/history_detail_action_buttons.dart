@@ -37,7 +37,7 @@ class HistoryDetailActionButtons extends StatelessWidget {
             CommonButton.outline(
               cornerRadius: 16,
               text: context.l10n.back,
-              backgroundColor: AppColorsPalette.white,
+              backgroundColor: AppColorsPalette.transparent,
               borderColor: AppColorsPalette.gray250,
               textStyle: AppTypography.semiBold.copyWith(
                 color: AppColorsPalette.gray800,

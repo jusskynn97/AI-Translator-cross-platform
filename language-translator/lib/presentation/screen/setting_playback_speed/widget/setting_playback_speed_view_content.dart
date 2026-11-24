@@ -17,23 +17,27 @@ class SettingPlaybackSpeedViewContent extends StatelessWidget {
     final isLandscape = MediaQuery.orientationOf(context) == .landscape;
 
     return SafeArea(
-      child: SingleChildScrollView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        padding: context.edgeInsets(
-          horizontal: context.lp(20, tablet: isLandscape ? 100 : 40),
-          vertical: 24,
-        ),
-        child: Center(
-          child: Column(
-            spacing: 32,
-            children: [
-              const PlaybackSpeedSelector(),
-              PlaybackPreviewPanel(
-                previewText: context.l10n.setting_preview_text,
-              ),
-              SizedBox(height: context.h(8)),
-              const _BottomButtons(),
-            ],
+      bottom: false,
+      child: Container(
+        color: AppColorsPalette.gray50,
+        child: SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: context.edgeInsets(
+            horizontal: context.lp(20, tablet: isLandscape ? 100 : 40),
+            vertical: 24,
+          ),
+          child: Center(
+            child: Column(
+              spacing: 32,
+              children: [
+                const PlaybackSpeedSelector(),
+                PlaybackPreviewPanel(
+                  previewText: context.l10n.setting_preview_text,
+                ),
+                SizedBox(height: context.h(8)),
+                const _BottomButtons(),
+              ],
+            ),
           ),
         ),
       ),

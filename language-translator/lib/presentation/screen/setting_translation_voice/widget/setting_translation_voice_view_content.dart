@@ -12,29 +12,32 @@ class SettingTranslationVoiceViewContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: SafeArea(
-        minimum: .symmetric(
-          horizontal: context.lp(20, tablet: 80),
-          vertical: 24,
-        ),
-        child: Column(
-          crossAxisAlignment: .start,
-          children: [
-            Text(
-              context.l10n.setting_choose_voice,
-              style: AppTypography.regular.copyWith(
-                fontSize: 16,
-                height: 24 / 16,
-                color: AppColorsPalette.gray850,
+    return Container(
+      color: AppColorsPalette.gray50,
+      child: SingleChildScrollView(
+        child: SafeArea(
+          minimum: .symmetric(
+            horizontal: context.lp(20, tablet: 80),
+            vertical: 24,
+          ),
+          child: Column(
+            crossAxisAlignment: .start,
+            children: [
+              Text(
+                context.l10n.setting_choose_voice,
+                style: AppTypography.regular.copyWith(
+                  fontSize: 16,
+                  height: 24 / 16,
+                  color: AppColorsPalette.gray850,
+                ),
               ),
-            ),
-            const SizedBox(height: 32),
+              const SizedBox(height: 32),
 
-            const VoiceSelectionSection(),
+              const VoiceSelectionSection(),
 
-            Center(child: _buildBottomButtons(context)),
-          ],
+              Center(child: _buildBottomButtons(context)),
+            ],
+          ),
         ),
       ),
     );
