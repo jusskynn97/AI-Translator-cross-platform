@@ -24,59 +24,85 @@ class FileSection extends StatelessWidget {
           spacing: 16,
           mainAxisAlignment: .spaceBetween,
           children: [
-            Row(
-              spacing: 16,
-              children: [
-                SizedBox.square(
-                  dimension: context.r(42),
-                  child: Container(
-                    decoration: const BoxDecoration(
-                      color: AppColorsPalette.lavender50,
-                      borderRadius: .all(.circular(12)),
-                    ),
-                    child: Center(
-                      child: Image.asset(
-                        AssetConstant.icon.document,
-                        height: context.h(15),
-                        width: context.w(18),
-                        fit: .contain,
+            Expanded(
+              child: Row(
+                spacing: 16,
+                children: [
+                  SizedBox.square(
+                    dimension: context.r(42),
+                    child: Container(
+                      decoration: const BoxDecoration(
+                        color: AppColorsPalette.lavender50,
+                        borderRadius: .all(.circular(12)),
+                      ),
+                      child: Center(
+                        child: Image.asset(
+                          AssetConstant.icon.document,
+                          height: context.h(15),
+                          width: context.w(18),
+                          fit: .contain,
+                        ),
                       ),
                     ),
                   ),
-                ),
-                Column(
-                  crossAxisAlignment: .start,
-                  children: [
-                    if (isSuccess)
-                      Text(
-                        context.l10n.documentation_original,
-                        style: AppTypography.bold.copyWith(
-                          fontSize: context.lp(12, tablet: 14, smallMobile: 10),
-                          height: 16 / 12,
-                          color: AppColorsPalette.lavender300,
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: .start,
+                      children: [
+                        if (isSuccess)
+                          FittedBox(
+                            fit: .scaleDown,
+                            child: Text(
+                              context.l10n.documentation_original,
+                              style: AppTypography.bold.copyWith(
+                                fontSize: context.lp(
+                                  12,
+                                  tablet: 14,
+                                  smallMobile: 10,
+                                ),
+                                height: 16 / 12,
+                                color: AppColorsPalette.lavender300,
+                              ),
+                            ),
+                          ),
+                        FittedBox(
+                          fit: .scaleDown,
+                          alignment: .centerLeft,
+                          child: Text(
+                            // TODO: Replace with real filename
+                            'document_fragment.docx',
+                            style: AppTypography.semiBold.copyWith(
+                              fontSize: context.lp(
+                                16,
+                                tablet: 18,
+                                smallMobile: 14,
+                              ),
+                              height: 24 / 16,
+                              color: AppColorsPalette.slate900,
+                            ),
+                          ),
                         ),
-                      ),
-                    Text(
-                      // TODO: Replace with real filename
-                      'document_fragment.docx',
-                      style: AppTypography.semiBold.copyWith(
-                        fontSize: context.lp(16, tablet: 18, smallMobile: 14),
-                        height: 24 / 16,
-                        color: AppColorsPalette.slate900,
-                      ),
+                        FittedBox(
+                          fit: .scaleDown,
+                          child: Text(
+                            // TODO: Replace with real file size and file type
+                            '24 KB • DOCX',
+                            style: AppTypography.semiBold.copyWith(
+                              fontSize: context.lp(
+                                12,
+                                tablet: 14,
+                                smallMobile: 10,
+                              ),
+                              height: 16 / 12,
+                              color: AppColorsPalette.gray600,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                    Text(
-                      // TODO: Replace with real file size and file type
-                      '24 KB • DOCX',
-                      style: AppTypography.semiBold.copyWith(
-                        fontSize: context.lp(12, tablet: 14, smallMobile: 10),
-                        height: 16 / 12,
-                        color: AppColorsPalette.gray600,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
+                  ),
+                ],
+              ),
             ),
 
             SizedBox.square(
