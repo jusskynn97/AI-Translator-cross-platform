@@ -37,7 +37,12 @@ class DocumentationTabletLayout extends StatelessWidget {
             child: Column(
               spacing: 32,
               children: [
-                const ChangeLanguageBar(),
+                Material(
+                  elevation: 4,
+                  shadowColor: AppColorsPalette.black.withValues(alpha: 0.15),
+                  borderRadius: .circular(9999),
+                  child: const ChangeLanguageBar(),
+                ),
                 _buildContent(isLandscape, context),
               ],
             ),

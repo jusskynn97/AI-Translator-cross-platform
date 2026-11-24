@@ -29,7 +29,7 @@ class HomeTabletLayout extends StatelessWidget {
                 child: Padding(
                   padding: .only(
                     left: 20,
-                    top: context.h(24) + context.h(50) + 8,
+                    top: context.h(24) + context.h(50) + 32,
                     right: 20,
                     bottom: MediaQuery.paddingOf(context).bottom + 24,
                   ),

@@ -34,7 +34,15 @@ class DocumentationMobileLayout extends StatelessWidget {
             ),
             child: Column(
               spacing: 32,
-              children: [const ChangeLanguageBar(), _buildContent(context)],
+              children: [
+                Material(
+                  elevation: 4,
+                  shadowColor: AppColorsPalette.black.withValues(alpha: 0.15),
+                  borderRadius: .circular(9999),
+                  child: const ChangeLanguageBar(),
+                ),
+                _buildContent(context),
+              ],
             ),
           ),
           BlocSelector<DocumentationViewModel, DocumentationState, bool>(

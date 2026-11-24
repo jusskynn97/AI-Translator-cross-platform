@@ -12,6 +12,7 @@ class SettingViewContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
+      bottom: false,
       child: SingleChildScrollView(
         padding: const .symmetric(horizontal: 20, vertical: 20),
         child: Column(
