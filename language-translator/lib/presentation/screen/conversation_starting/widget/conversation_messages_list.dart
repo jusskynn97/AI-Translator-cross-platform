@@ -55,7 +55,7 @@ class ConversationMessagesList extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 20),
         physics: const AlwaysScrollableScrollPhysics(),
 
-        /// +1 for the last slot is [_ListeningIndicator]
+        // +1 for the last slot is [_ListeningIndicator]
         itemCount: messages.length + 1,
         itemBuilder: (context, index) {
           if (index == 0) {
@@ -69,6 +69,7 @@ class ConversationMessagesList extends StatelessWidget {
   }
 }
 
+/// A widget that displays a listening indicator with animated dots and a "Listening..." text.
 class _ListeningIndicator extends StatelessWidget {
   const _ListeningIndicator();
 
@@ -95,6 +96,7 @@ class _ListeningIndicator extends StatelessWidget {
   }
 }
 
+/// A widget that displays three animated dots to indicate that the application is listening for voice input.
 class _AnimatedDots extends StatefulWidget {
   const _AnimatedDots();
 

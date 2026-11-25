@@ -10,9 +10,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 class PackageListItem extends StatelessWidget {
-  final OfflinePackage package;
-
   const PackageListItem({super.key, required this.package});
+
+  final OfflinePackage package;
 
   @override
   Widget build(BuildContext context) {
@@ -56,6 +56,7 @@ class PackageListItem extends StatelessWidget {
               mainAxisSize: .min,
               children: [
                 if (package.isBiLanguage)
+                  // Display language pair for bi-language packages
                   Text.rich(
                     TextSpan(
                       style: AppTypography.semiBold.copyWith(
@@ -83,6 +84,7 @@ class PackageListItem extends StatelessWidget {
                     overflow: .ellipsis,
                   )
                 else
+                  // Display single language for single-language packages
                   Text(
                     package.name,
                     style: AppTypography.semiBold.copyWith(
@@ -108,6 +110,8 @@ class PackageListItem extends StatelessWidget {
             ),
           ),
           SizedBox(width: context.w(12)),
+
+          // Download or Delete button
           package.isReady
               ? CommonButton.outline(
                   key: ValueKey(package.id),

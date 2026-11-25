@@ -52,6 +52,8 @@ class VoiceTabletLayout extends StatelessWidget {
                   );
                 },
               ),
+
+              // Floating change language bar at the top
               Align(
                 alignment: .topCenter,
                 child: Column(
@@ -159,6 +161,8 @@ class VoiceTabletLayout extends StatelessWidget {
                         );
                       },
                     ),
+
+                    // If the source text is a single word, display detail cards
                     if (sourceText.isSingleWord) ...[
                       const SizedBox(height: 32),
                       _TabletWordDetailCards(

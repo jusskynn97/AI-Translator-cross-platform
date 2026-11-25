@@ -25,6 +25,7 @@ class _NavRailState extends State<NavRail> {
 
   @override
   Widget build(BuildContext context) {
+    // Use a ValueListenableBuilder to rebuild the widget when the expansion state changes
     return ValueListenableBuilder<bool>(
       valueListenable: _isExpanded,
       builder: (context, expanded, child) {
@@ -46,14 +47,16 @@ class _NavRailState extends State<NavRail> {
           children: [
             const SizedBox(height: 16),
 
+            // Header section of the navigation rail
             NavRailHeader(isExpanded: _isExpanded),
 
+            // Navigation items in the rail
             NavRailItems(
               currentIndex: widget.currentIndex,
               isExpanded: _isExpanded,
               onTap: widget.onTap,
             ),
-
+            // Footer section of the navigation rail
             NavRailFooter(
               isExpanded: _isExpanded,
               onToggleExpanded: _toggleExpanded,

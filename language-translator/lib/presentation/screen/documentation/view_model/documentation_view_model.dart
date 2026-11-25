@@ -11,6 +11,7 @@ class DocumentationViewModel extends BaseCubit<DocumentationState> {
     emit(state.copyWith(actionStatus: actionStatus));
   }
 
+  /// Simulate the document analyzing process with a delay
   Future<void> analyzingDocument() async {
     setActionStatus(.loading);
     await Future.delayed(const Duration(seconds: 1));

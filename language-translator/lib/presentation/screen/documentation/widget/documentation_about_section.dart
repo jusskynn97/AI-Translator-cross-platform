@@ -16,6 +16,7 @@ class DocumentationAboutSection extends StatelessWidget {
       mainAxisSize: .min,
       spacing: 16,
       children: [
+        // About section with title and description
         Column(
           crossAxisAlignment: .start,
           spacing: 6,
@@ -40,6 +41,7 @@ class DocumentationAboutSection extends StatelessWidget {
         ),
 
         if (!isLandscape)
+          // Portrait layout with feature items in a column
           Column(
             spacing: 16,
             children: [
@@ -62,6 +64,7 @@ class DocumentationAboutSection extends StatelessWidget {
             ],
           )
         else
+          // Landscape layout with feature items in a row
           Row(
             crossAxisAlignment: .start,
             spacing: 12,
@@ -101,8 +104,13 @@ class _FeatureItem extends StatelessWidget {
     required this.descKey,
   });
 
+  /// The asset path for the feature icon
   final String imageAsset;
+
+  /// The title of the feature
   final String titleKey;
+
+  /// The description of the feature
   final String descKey;
 
   @override
@@ -111,6 +119,7 @@ class _FeatureItem extends StatelessWidget {
       crossAxisAlignment: .start,
       spacing: 14,
       children: [
+        // Feature icon displayed in a circular container
         SizedBox.square(
           dimension: context.r(32),
           child: Container(

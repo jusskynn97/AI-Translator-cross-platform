@@ -52,6 +52,7 @@ class VoiceTranscriptPanel extends StatelessWidget {
   }
 }
 
+/// Static content displayed when the voice input is idle (not listening)
 class _IdleContent extends StatelessWidget {
   const _IdleContent({super.key});
 
@@ -102,6 +103,7 @@ class _IdleContent extends StatelessWidget {
   }
 }
 
+/// Content displayed when the voice input is actively listening for user speech
 class _ListeningContent extends StatelessWidget {
   const _ListeningContent({super.key});
 

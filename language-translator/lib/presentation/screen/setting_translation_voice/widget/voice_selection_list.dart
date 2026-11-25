@@ -11,7 +11,10 @@ class VoiceSelectionList extends StatelessWidget {
     required this.voices,
   });
 
+  /// Title of the voice selection list, e.g., "ENGLISH VOICES" or "VIETNAMESE VOICES"
   final String title;
+
+  /// List of voices to display in the selection list
   final List<VoiceSelectionItem> voices;
 
   @override

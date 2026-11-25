@@ -17,8 +17,13 @@ class VoiceItemTile extends StatelessWidget {
     required this.isLast,
   });
 
+  /// The voice selection item represented by this tile
   final VoiceSelectionItem voice;
+
+  /// Indicates whether this tile is the first item in the list, used for styling purposes
   final bool isFirst;
+
+  /// Indicates whether this tile is the last item in the list, used for styling purposes
   final bool isLast;
 
   @override
@@ -61,6 +66,7 @@ class VoiceItemTile extends StatelessWidget {
                   height: 18,
                 ),
                 const SizedBox(width: 16),
+                // Voice name and gender
                 Expanded(
                   child: Column(
                     crossAxisAlignment: .start,
@@ -93,6 +99,7 @@ class VoiceItemTile extends StatelessWidget {
                 ),
                 const SizedBox(width: 12),
 
+                // Play preview button
                 CommonButton.outline(
                   width: 30,
                   height: 30,
@@ -115,6 +122,8 @@ class VoiceItemTile extends StatelessWidget {
                   },
                 ),
                 const SizedBox(width: 0),
+
+                // Show a tick icon if this voice is selected, otherwise show nothing
                 AnimatedOpacity(
                   duration: const Duration(milliseconds: 200),
                   opacity: isSelected ? 1 : 0,

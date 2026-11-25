@@ -9,6 +9,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 class PlaybackSpeedSelector extends StatelessWidget {
   const PlaybackSpeedSelector({super.key});
 
+  /// List of available playback speeds for selection
   static const List<double> _speeds = [0.75, 1.0, 1.25, 1.5];
 
   @override
@@ -30,6 +31,7 @@ class PlaybackSpeedSelector extends StatelessWidget {
             >(
               selector: (state) => state.selectedSpeed,
               builder: (context, selectedSpeed) {
+                // Build a column of speed options, each represented as a selectable tile
                 return Column(
                   mainAxisSize: .min,
                   children: List.generate(_speeds.length, (index) {
@@ -61,6 +63,7 @@ class PlaybackSpeedSelector extends StatelessWidget {
                             children: [
                               Expanded(
                                 child: Text(
+                                  // Display the speed value with one or two decimal places
                                   '${speed.toStringAsFixed(speed.truncateToDouble() == speed ? 1 : 2)}x',
                                   style: !isSelected
                                       ? AppTypography.regular.copyWith(

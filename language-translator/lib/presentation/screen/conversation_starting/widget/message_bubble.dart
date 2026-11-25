@@ -15,10 +15,16 @@ class MessageBubble extends StatelessWidget {
     required this.translatedText,
   });
 
+  /// The type of speaker (left or right) for the message bubble
   final SpeakerType speaker;
+
+  /// The original text message to be displayed in the bubble
   final String originalText;
+
+  /// The translated text message to be displayed in the bubble
   final String translatedText;
 
+  /// Returns true if the speaker is of type SpeakerType.speakerLeft, indicating that the message bubble is for speaker A.
   bool get _isSpeakerA => speaker == .speakerLeft;
 
   @override
@@ -40,10 +46,12 @@ class MessageBubble extends StatelessWidget {
             mainAxisAlignment: _isSpeakerA ? .start : .end,
             crossAxisAlignment: .center,
             children: [
+              // Display the avatar for speaker A on the left and speaker B on the right
               if (_isSpeakerA) ...[
                 _buildAvatar(avatarBgColor, avatarTextColor, speakerInitial),
                 const SizedBox(width: 12),
               ],
+              // Display the speaker label (Speaker A or Speaker B) based on the speaker type
               Text(
                 _isSpeakerA ? context.l10n.speaker_a : context.l10n.speaker_b,
                 style: AppTypography.semiBold.copyWith(
@@ -53,6 +61,7 @@ class MessageBubble extends StatelessWidget {
                   color: AppColorsPalette.slate900,
                 ),
               ),
+              // Display the avatar for speaker B on the right and speaker A on the left
               if (!_isSpeakerA) ...[
                 const SizedBox(width: 12),
                 _buildAvatar(avatarBgColor, avatarTextColor, speakerInitial),
@@ -63,6 +72,7 @@ class MessageBubble extends StatelessWidget {
           Container(
             constraints: BoxConstraints(maxWidth: context.w(320)),
             padding: context.edgeInsets(all: 20),
+            // The message bubble's background color and border styling based on the speaker type
             decoration: BoxDecoration(
               color: _isSpeakerA
                   ? AppColorsPalette.white
@@ -113,7 +123,7 @@ class MessageBubble extends StatelessWidget {
 
                 const Divider(height: 1, color: AppColorsPalette.gray250),
                 const SizedBox(height: 8),
-
+                // Action buttons (Listen and Copy) displayed at the bottom of the message bubble
                 Row(
                   spacing: 16,
                   mainAxisAlignment: _isSpeakerA ? .start : .end,

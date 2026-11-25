@@ -142,6 +142,8 @@ class VoiceMobileLayout extends StatelessWidget {
                         );
                       },
                     ),
+
+                    // If the source text is a single word, display detail cards
                     if (sourceText.isSingleWord) ...[
                       const SizedBox(height: 32),
                       _WordDetailCards(

@@ -129,6 +129,7 @@ class _NavBarLayoutState extends State<_NavBarLayout> {
   }
 }
 
+/// The background of the bottom navigation bar, including the notch for the Home button
 class _Background extends StatelessWidget {
   const _Background({
     required this.height,
@@ -139,11 +140,22 @@ class _Background extends StatelessWidget {
     required this.cornerRadius,
   });
 
+  /// The height of the bottom navigation bar
   final double height;
+
+  /// The center of the notch for the Home button
   final double notchCenterX;
+
+  /// The radius of the notch for the Home button
   final double notchRadius;
+
+  /// The depth to which the Home button sinks into the nav bar — the remainder (notchRadius - notchSink)
   final double notchSink;
+
+  /// The radius of the shoulder curves on either side of the notch
   final double notchShoulderRadius;
+
+  /// The radius of the corners of the bottom navigation bar
   final double cornerRadius;
 
   @override

@@ -42,6 +42,7 @@ class ConversationControlFooter extends StatelessWidget {
     );
   }
 
+  /// Builds the hint text displayed above the control bar.
   Widget _buildHintText(BuildContext context) {
     return Text(
       context.l10n.conversation_speak_naturally_hint,
@@ -54,6 +55,7 @@ class ConversationControlFooter extends StatelessWidget {
     );
   }
 
+  /// Builds the control bar containing speaker labels, pause button, mic button, and cancel button.
   Widget _buildControlBar(BuildContext context) {
     return Padding(
       padding: const .only(bottom: 24.0),
@@ -84,6 +86,7 @@ class ConversationControlFooter extends StatelessWidget {
     );
   }
 
+  /// Builds the speaker label widget displaying the speaker's name and language.
   Widget _buildSpeakerLabel(BuildContext context, {required bool isSpeakerA}) {
     // TODO: Remove mock data
     const language = ['English', 'Vietnamese'];
@@ -116,6 +119,7 @@ class ConversationControlFooter extends StatelessWidget {
     );
   }
 
+  /// Builds an icon button with the specified icon asset and tap callback.
   Widget _buildIconButton(
     BuildContext context, {
     required String iconAsset,
@@ -134,6 +138,7 @@ class ConversationControlFooter extends StatelessWidget {
     );
   }
 
+  /// Builds the microphone button used for voice input.
   Widget _buildMicButton(BuildContext context) {
     return Material(
       color: AppColorsPalette.transparent,

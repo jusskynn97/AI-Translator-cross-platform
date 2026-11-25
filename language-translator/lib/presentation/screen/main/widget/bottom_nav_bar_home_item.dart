@@ -14,11 +14,22 @@ class BottomNavBarHomeItem extends StatelessWidget {
     required this.onTap,
   });
 
+  /// The center of the notch for the Home button
   final double centerX;
+
+  /// The radius of the notch for the Home button
   final double radius;
+
+  /// The depth to which the Home button sinks into the nav bar — the remainder (notchRadius - notchSink)
   final double sink;
+
+  /// Whether the Home button is currently active
   final bool isActive;
+
+  /// The navigation item represented by this button
   final NavBarItem item;
+
+  /// Callback function to be invoked when the button is tapped
   final VoidCallback onTap;
 
   @override

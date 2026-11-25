@@ -27,6 +27,7 @@ class DocumentationTabletLayout extends StatelessWidget {
       height: MediaQuery.of(context).size.height,
       child: Stack(
         children: [
+          // Main content scrollable area
           SingleChildScrollView(
             padding: .only(
               left: 20,
@@ -47,6 +48,7 @@ class DocumentationTabletLayout extends StatelessWidget {
               ],
             ),
           ),
+          // Floating action button to reset the state after success
           BlocSelector<DocumentationViewModel, DocumentationState, bool>(
             selector: (state) => state.actionStatus == .success,
             builder: (context, isSuccess) {
@@ -69,6 +71,7 @@ class DocumentationTabletLayout extends StatelessWidget {
   }
 
   Widget _buildContent(bool isLandscape, BuildContext context) {
+    // The content of the documentation screen changes based on the current action status (initial, loading, success)
     return BlocSelector<
       DocumentationViewModel,
       DocumentationState,
@@ -90,12 +93,14 @@ class DocumentationTabletLayout extends StatelessWidget {
     BuildContext context,
   ) {
     switch (status) {
+      // The content displayed when the action status is loading
       case .loading:
         return Column(
           key: const ValueKey('loading'),
           spacing: 32,
           children: [
             const FileSection(),
+            // The analyzing loading animation displayed while the document is being processed
             Column(
               children: [
                 AnalyzingLoadingAnimation(
@@ -129,6 +134,7 @@ class DocumentationTabletLayout extends StatelessWidget {
             ),
           ],
         );
+      // The content displayed when the action status is success
       case .success:
         return const Column(
           key: ValueKey('success'),
@@ -143,6 +149,7 @@ class DocumentationTabletLayout extends StatelessWidget {
             ),
           ],
         );
+      // The content displayed when the action status is initial or any other unhandled status
       case .initial:
       default:
         return Column(
