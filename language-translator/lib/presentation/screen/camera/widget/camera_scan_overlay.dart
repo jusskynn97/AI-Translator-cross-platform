@@ -124,11 +124,14 @@ class CameraScanOverlay extends StatelessWidget {
   }
 }
 
+/// L-shaped corner marker for the camera scan framing box.
 class _CornerMarker extends StatelessWidget {
   const _CornerMarker({required this.corner});
 
+  /// The position of this corner marker.
   final CornerPosition corner;
 
+  /// Builds the corner marker container with border accents.
   @override
   Widget build(BuildContext context) {
     const double size = 28;

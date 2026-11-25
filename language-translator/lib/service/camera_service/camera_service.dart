@@ -15,8 +15,10 @@ import 'package:permission_handler/permission_handler.dart';
 /// UI state remains in [CameraViewModel].
 @lazySingleton
 class CameraService {
+  /// Creates a [CameraService] instance.
   CameraService();
 
+  /// Image picker instance for accessing device photo album.
   final ImagePicker _imagePicker = ImagePicker();
 
   // ─── Permission ─────────────────────────────────────────────────────────────
@@ -38,6 +40,7 @@ class CameraService {
   /// Opens the device's app-settings screen so the user can grant permission.
   Future<void> openSettings() => openAppSettings();
 
+  /// Maps [PermissionStatus] from permission_handler to [CameraPermissionResult].
   CameraPermissionResult _mapStatus(PermissionStatus status) {
     if (status.isGranted || status.isLimited) {
       return .granted;
@@ -69,5 +72,6 @@ class CameraService {
     }
   }
 
+  /// Disposes camera service resources.
   void dispose() {}
 }

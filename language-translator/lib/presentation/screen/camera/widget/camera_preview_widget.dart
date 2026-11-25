@@ -4,8 +4,10 @@ import 'package:flutter/material.dart';
 class CameraPreviewWidget extends StatelessWidget {
   const CameraPreviewWidget({super.key, required this.onCameraStateReady});
 
+  /// Callback invoked when the camera sensor state is initialized and ready.
   final ValueChanged<awesome.CameraState> onCameraStateReady;
 
+  /// Builds the custom Camerawesome preview widget.
   @override
   Widget build(BuildContext context) {
     return awesome.CameraAwesomeBuilder.custom(
@@ -21,6 +23,7 @@ class CameraPreviewWidget extends StatelessWidget {
         debugPrint(
           '[CameraPreviewWidget] Camerawesome builder state ready: $cameraState',
         );
+        // Notify parent about the newly initialized Camerawesome controller
         onCameraStateReady(cameraState);
         return const SizedBox.shrink();
       },
