@@ -21,6 +21,7 @@ class NavRailFooter extends StatelessWidget {
       height: 150,
       child: Stack(
         children: [
+          // Offline Icon
           ValueListenableBuilder<bool>(
             valueListenable: isExpanded,
             builder: (context, expanded, child) {
@@ -38,6 +39,7 @@ class NavRailFooter extends StatelessWidget {
             ),
           ),
 
+          // Setting Icon
           ValueListenableBuilder<bool>(
             valueListenable: isExpanded,
             builder: (context, expanded, child) {

@@ -12,8 +12,13 @@ class NavRailItems extends StatelessWidget {
     required this.onTap,
   });
 
+  /// The index of the currently selected navigation item
   final int currentIndex;
+
+  /// A ValueListenable that indicates whether the navigation rail is expanded or collapsed
   final ValueListenable<bool> isExpanded;
+
+  /// Callback function to handle tap events on navigation items
   final ValueChanged<int> onTap;
 
   @override
@@ -50,6 +55,7 @@ class NavRailItems extends StatelessWidget {
                 ),
               ),
 
+              // Navigation items
               Column(
                 mainAxisSize: .min,
                 children: [

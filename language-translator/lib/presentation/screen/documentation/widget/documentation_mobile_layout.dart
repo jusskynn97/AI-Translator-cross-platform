@@ -25,6 +25,7 @@ class DocumentationMobileLayout extends StatelessWidget {
       height: MediaQuery.of(context).size.height,
       child: Stack(
         children: [
+          // Main content scrollable area
           SingleChildScrollView(
             padding: .only(
               left: 20,
@@ -45,6 +46,7 @@ class DocumentationMobileLayout extends StatelessWidget {
               ],
             ),
           ),
+          // Floating action button to reset the state after success
           BlocSelector<DocumentationViewModel, DocumentationState, bool>(
             selector: (state) => state.actionStatus == .success,
             builder: (context, isSuccess) {

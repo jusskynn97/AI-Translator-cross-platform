@@ -14,10 +14,19 @@ class NavRailItemTile extends StatelessWidget {
     required this.onTap,
   });
 
+  /// The navigation item represented by this tile
   final NavBarItem item;
+
+  /// The title of the navigation item
   final String title;
+
+  /// Whether this navigation item is currently active
   final bool isActive;
+
+  /// A [ValueListenable] that indicates whether the navigation rail is expanded
   final ValueListenable<bool> isExpanded;
+
+  /// Callback function to be invoked when the tile is tapped
   final VoidCallback onTap;
 
   @override
@@ -29,6 +38,7 @@ class NavRailItemTile extends StatelessWidget {
         height: 72,
         child: Row(
           children: [
+            // Icon section of the navigation item
             SizedBox(
               width: 79,
               child: Center(
@@ -48,6 +58,7 @@ class NavRailItemTile extends StatelessWidget {
                 ),
               ),
             ),
+            // Title section of the navigation item
             Expanded(
               child: ValueListenableBuilder<bool>(
                 valueListenable: isExpanded,

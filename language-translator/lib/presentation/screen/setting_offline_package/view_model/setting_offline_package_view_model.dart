@@ -19,6 +19,7 @@ class SettingOfflinePackageViewModel
       );
 
   void deletePackage(OfflinePackage package) {
+    // Remove the package from readyPackages and add it back to availablePackages
     final newReady = List<OfflinePackage>.from(state.readyPackages)
       ..removeWhere((p) => p.id == package.id);
     final newAvailable = [
@@ -37,6 +38,7 @@ class SettingOfflinePackageViewModel
   }
 
   void downloadPackage(OfflinePackage package) {
+    // Remove the package from availablePackages and add it to readyPackages
     final newAvailable = List<OfflinePackage>.from(state.availablePackages)
       ..removeWhere((p) => p.id == package.id);
     final newReady = [

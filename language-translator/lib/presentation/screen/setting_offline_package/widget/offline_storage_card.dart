@@ -6,14 +6,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 class OfflineStorageCard extends StatelessWidget {
-  final double storageUsed;
-  final double storageTotal;
-
   const OfflineStorageCard({
     super.key,
     required this.storageUsed,
     required this.storageTotal,
   });
+
+  // TODO: Replace with real sotrage usage data when available
+  final double storageUsed;
+  final double storageTotal;
 
   @override
   Widget build(BuildContext context) {
@@ -28,6 +29,7 @@ class OfflineStorageCard extends StatelessWidget {
         mainAxisSize: .min,
         crossAxisAlignment: .start,
         children: [
+          // Storage Usage Header
           Row(
             children: [
               Expanded(
@@ -49,6 +51,8 @@ class OfflineStorageCard extends StatelessWidget {
             ],
           ),
           SizedBox(height: context.h(16)),
+
+          // Storage Usage Progress Bar
           ClipRRect(
             borderRadius: .circular(9999),
             child: LinearProgressIndicator(
@@ -61,6 +65,8 @@ class OfflineStorageCard extends StatelessWidget {
             ),
           ),
           SizedBox(height: context.h(12)),
+
+          // Storage Usage Text
           Text(
             context.l10n.setting_offline_storage_using(
               '$storageUsed GB',

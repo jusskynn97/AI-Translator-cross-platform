@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 class NavRailHeader extends StatelessWidget {
   const NavRailHeader({super.key, required this.isExpanded});
 
+  /// A [ValueListenable] that indicates whether the navigation rail is expanded
   final ValueListenable<bool> isExpanded;
 
   @override

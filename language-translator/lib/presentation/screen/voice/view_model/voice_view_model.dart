@@ -9,6 +9,7 @@ import 'package:ai_language_translator/presentation/screen/voice/view_model/voic
 class VoiceViewModel extends BaseCubit<VoiceState> {
   VoiceViewModel() : super(const VoiceState());
 
+  /// Config Debouncer to delay the translation request until the user stops typing for 500ms
   final Debouncer _debouncer = Debouncer(
     duration: const Duration(milliseconds: 500),
   );
@@ -26,6 +27,7 @@ class VoiceViewModel extends BaseCubit<VoiceState> {
         emit(
           state.copyWith(
             actionStatus: .success,
+            // TODO: Replace with actual translation result
             sourceText: 'This is a mocked translated source text.',
             targetText: 'Đây là văn bản nguồn dịch giả lập.',
           ),
