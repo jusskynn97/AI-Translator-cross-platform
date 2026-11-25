@@ -17,6 +17,9 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.connectStatus = true,
     this.logo,
     this.logoSpacingFromTitle,
+    this.foregroundColor,
+    this.backgroundColor = AppColorsPalette.white,
+    this.hasBottomBorder = true,
   }) : assert(
          trailingIcon == null || onTrailingPressed != null,
          'onTrailingPressed must not be null when trailingIcon is provided',
@@ -45,6 +48,12 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
   /// Show online/oflfline status badge
   final bool connectStatus;
 
+  final Color? foregroundColor;
+
+  final Color? backgroundColor;
+
+  final bool hasBottomBorder;
+
   /// Set height of AppBar
   @override
   Size get preferredSize => const .fromHeight(kToolbarHeight);
@@ -68,6 +77,7 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
                       style: AppTypography.bold.copyWith(
                         letterSpacing: 0,
                         fontSize: 18,
+                        color: foregroundColor ?? AppColorsPalette.slate900,
                       ),
                     ),
                   ),
@@ -75,10 +85,12 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
               ],
             )
           : null,
-      backgroundColor: AppColorsPalette.white,
-      shape: const Border(
-        bottom: BorderSide(color: AppColorsPalette.gray250, width: 1),
-      ),
+      backgroundColor: backgroundColor ?? AppColorsPalette.white,
+      shape: hasBottomBorder
+          ? const Border(
+              bottom: BorderSide(color: AppColorsPalette.gray250, width: 1),
+            )
+          : null,
       leadingWidth: 50,
       leading: onBackPressed != null
           ? CommonButton.filled(
@@ -88,6 +100,11 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
               leadingIcon: Icon(
                 Icons.arrow_back_ios_new_rounded,
                 size: context.isMobile ? 18 : 24,
+                color:
+                    foregroundColor ??
+                    (hasBottomBorder
+                        ? AppColorsPalette.black
+                        : AppColorsPalette.white),
               ),
             )
           : null,

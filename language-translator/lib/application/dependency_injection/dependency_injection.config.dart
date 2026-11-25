@@ -118,6 +118,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i461.AppLifecycleObserver>(
       () => _i461.AppLifecycleObserver(),
     );
+    gh.lazySingleton<_i295.CameraService>(() => _i295.CameraService());
     await gh.factoryAsync<String>(
       () => globalDependencyInjectionModule.deviceID,
       instanceName: 'deviceID',
@@ -175,12 +176,6 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i863.VoiceNavigator>(
       () => _i863.VoiceNavigator(router: gh<_i583.GoRouter>()),
-    );
-    gh.lazySingleton<_i295.CameraService>(
-      () => _i295.CameraService(
-        gh<_i461.AppLifecycleObserver>(),
-        gh<_i583.GoRouter>(),
-      ),
     );
     gh.singleton<_i855.DioConfiguration>(
       () => _i855.DioConfiguration(

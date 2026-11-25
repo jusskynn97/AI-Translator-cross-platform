@@ -1,11 +1,14 @@
+import 'package:ai_language_translator/presentation/common/widget/change_language_bar.dart';
+import 'package:ai_language_translator/presentation/common/widget/common_app_bar.dart';
+import 'package:ai_language_translator/presentation/screen/camera/camera_navigator.dart';
 import 'package:ai_language_translator/presentation/screen/camera/view_model/camera_state.dart';
 import 'package:ai_language_translator/presentation/screen/camera/view_model/camera_view_model.dart';
 import 'package:ai_language_translator/presentation/screen/camera/widget/camera_bottom_bar.dart';
 import 'package:ai_language_translator/presentation/screen/camera/widget/camera_preview_widget.dart';
 import 'package:ai_language_translator/presentation/screen/camera/widget/camera_scan_overlay.dart';
-import 'package:ai_language_translator/presentation/screen/camera/widget/camera_top_bar.dart';
 import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
 import 'package:ai_language_translator/presentation/theme/app_text_palette.dart';
+import 'package:ai_language_translator/utility/constant/asset_constant.dart';
 import 'package:ai_language_translator/utility/extension/build_context.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -19,22 +22,45 @@ class CameraTabletLayout extends StatelessWidget {
 
     return BlocBuilder<CameraViewModel, CameraState>(
       builder: (context, state) {
-        final cameraController = context
-            .read<CameraViewModel>()
-            .cameraController;
-
         return Scaffold(
+          extendBodyBehindAppBar: true,
+          appBar: CommonAppBar(
+            title: context.l10n.app_title,
+            backgroundColor: AppColorsPalette.transparent,
+            hasBottomBorder: false,
+            foregroundColor: AppColorsPalette.white,
+            connectStatus: false,
+            onBackPressed: () {
+              context.read<CameraViewModel>().disposeCamera();
+              context.read<CameraNavigator>().goBack();
+            },
+            trailingIcon: Image.asset(
+              AssetConstant.icon.settingWhite,
+              width: 20,
+            ),
+            onTrailingPressed: () async {
+              await context.read<CameraViewModel>().pauseCamera();
+              if (!context.mounted) return;
+              await context.read<CameraNavigator>().goToSetting();
+              if (context.mounted) {
+                await context.read<CameraViewModel>().resumeCamera();
+              }
+            },
+          ),
           backgroundColor: AppColorsPalette.black,
           body: Stack(
             fit: .expand,
             children: [
               // 1. Camera Preview or Loading Indicator
-              if (state.isInitialized &&
-                  cameraController != null &&
-                  cameraController.value.isInitialized)
+              if (state.isPermissionGranted &&
+                  state.isInitialized &&
+                  !state.isPaused)
                 CameraPreviewWidget(
-                  key: ValueKey(cameraController),
-                  controller: cameraController,
+                  onCameraStateReady: (cameraState) {
+                    context.read<CameraViewModel>().setAwesomeCameraState(
+                      cameraState,
+                    );
+                  },
                 )
               else if (state.isRequestingPermission)
                 _buildLoading(context),
@@ -47,7 +73,12 @@ class CameraTabletLayout extends StatelessWidget {
                 top: 0,
                 left: 0,
                 right: 0,
-                child: CameraTopBar(),
+                child: SafeArea(
+                  child: Padding(
+                    padding: .symmetric(horizontal: 16, vertical: 12),
+                    child: Center(child: ChangeLanguageBar()),
+                  ),
+                ),
               ),
 
               // 4. Controls: Right column when landscape, Bottom row when portrait

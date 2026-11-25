@@ -4,26 +4,21 @@ import 'package:ai_language_translator/presentation/screen/camera/view_model/cam
 import 'package:ai_language_translator/service/camera_service/camera_service.dart';
 import 'package:ai_language_translator/utility/dialog_utility.dart';
 import 'package:ai_language_translator/utility/helper/nullable.dart';
-import 'package:camera/camera.dart';
+import 'package:camerawesome/camerawesome_plugin.dart' as awesome;
 import 'package:flutter/material.dart';
 import 'package:injectable/injectable.dart';
 
 @injectable
 class CameraViewModel extends BaseCubit<CameraState> {
-  CameraViewModel(this._cameraService) : super(const CameraState()) {
-    _cameraService.isCameraTabActive.addListener(_onTabActiveChanged);
-  }
+  CameraViewModel(this._cameraService) : super(const CameraState());
 
   final CameraService _cameraService;
+  awesome.CameraState? _awesomeCameraState;
 
-  CameraController? get cameraController => _cameraService.controller;
+  awesome.CameraState? get awesomeCameraState => _awesomeCameraState;
 
-  void _onTabActiveChanged() {
-    if (_cameraService.isCameraTabActive.value) {
-      checkPermissionAndInit();
-    } else {
-      disposeCamera();
-    }
+  void setAwesomeCameraState(awesome.CameraState? cameraState) {
+    _awesomeCameraState = cameraState;
   }
 
   // ─── Permission dialogs ──────────────────────────────────────────────────────
@@ -60,11 +55,11 @@ class CameraViewModel extends BaseCubit<CameraState> {
           state.copyWith(
             isPermissionGranted: true,
             isPermissionPermanentlyDenied: false,
-            isRequestingPermission: true,
-            status: .loading,
+            isRequestingPermission: false,
+            isInitialized: true,
+            status: .success,
           ),
         );
-        await _initController();
 
       case .permanentlyDenied:
         emit(
@@ -73,6 +68,7 @@ class CameraViewModel extends BaseCubit<CameraState> {
             isPermissionGranted: false,
             isPermissionPermanentlyDenied: true,
             isRequestingPermission: false,
+            isInitialized: false,
           ),
         );
         if (context.mounted) {
@@ -89,9 +85,11 @@ class CameraViewModel extends BaseCubit<CameraState> {
               state.copyWith(
                 isPermissionGranted: true,
                 isPermissionPermanentlyDenied: false,
+                isRequestingPermission: false,
+                isInitialized: true,
+                status: .success,
               ),
             );
-            await _initController();
           } else {
             emit(
               state.copyWith(
@@ -99,6 +97,7 @@ class CameraViewModel extends BaseCubit<CameraState> {
                 isPermissionGranted: false,
                 isPermissionPermanentlyDenied: requested == .permanentlyDenied,
                 isRequestingPermission: false,
+                isInitialized: false,
               ),
             );
             if (context.mounted) {
@@ -111,6 +110,7 @@ class CameraViewModel extends BaseCubit<CameraState> {
             state.copyWith(
               status: .failure,
               isRequestingPermission: false,
+              isInitialized: false,
               errorMessage: Nullable(e.toString()),
             ),
           );
@@ -118,7 +118,7 @@ class CameraViewModel extends BaseCubit<CameraState> {
     }
   }
 
-  /// Called when the camera tab becomes visible again (tab switch / app resume).
+  /// Called when returning to the camera screen or app resume.
   /// Only proceeds if permission is already granted – does NOT show any dialog.
   Future<void> checkPermissionAndInit() async {
     if (isClosed) {
@@ -130,15 +130,71 @@ class CameraViewModel extends BaseCubit<CameraState> {
         state.copyWith(
           isPermissionGranted: true,
           isPermissionPermanentlyDenied: false,
-          isRequestingPermission: true,
-          status: .loading,
+          isRequestingPermission: false,
+          isInitialized: true,
+          isPaused: false,
+          status: .success,
         ),
       );
-      await _initController();
     }
   }
 
+  /// Pauses the camera preview (e.g. when opening Setting or when app enters background).
+  Future<void> pauseCamera() async {
+    debugPrint(
+      '[CameraViewModel] pauseCamera() called | isClosed: $isClosed | '
+      'isPermissionGranted: ${state.isPermissionGranted} | isPaused: ${state.isPaused} | isFlashOn: ${state.isFlashOn}',
+    );
+    if (isClosed) return;
+    final cs = _awesomeCameraState;
+    if (cs != null && state.isFlashOn) {
+      try {
+        await cs.sensorConfig.setFlashMode(awesome.FlashMode.none);
+        debugPrint('[CameraViewModel] Flash turned off during pause');
+      } catch (e) {
+        debugPrint(
+          '[CameraViewModel] Error turning off flash during pause: $e',
+        );
+      }
+    }
+    emit(state.copyWith(isPaused: true, isFlashOn: false));
+    debugPrint('[CameraViewModel] Camera paused ✓ (state.isPaused: true)');
+  }
+
+  /// Resumes the camera preview (e.g. when returning from Setting or app foreground).
+  Future<void> resumeCamera() async {
+    debugPrint(
+      '[CameraViewModel] resumeCamera() called | isClosed: $isClosed | '
+      'isPermissionGranted: ${state.isPermissionGranted} | isPaused: ${state.isPaused}',
+    );
+    if (isClosed) return;
+    if (state.isPermissionGranted) {
+      emit(state.copyWith(isPaused: false));
+      debugPrint('[CameraViewModel] Camera resumed ✓ (state.isPaused: false)');
+    } else {
+      debugPrint(
+        '[CameraViewModel] Permission not yet granted, checking permission...',
+      );
+      await checkPermissionAndInit();
+    }
+  }
+
+  /// Handle app lifecycle when app goes to background / inactive.
+  Future<void> onAppPaused() async {
+    debugPrint('[CameraViewModel] onAppPaused() called → pausing camera');
+    await pauseCamera();
+  }
+
+  /// Handle app lifecycle when app returns to foreground / resumed.
+  Future<void> onAppResumed() async {
+    debugPrint(
+      '[CameraViewModel] onAppResumed() called → checking permission & resuming',
+    );
+    await checkPermissionAndInit();
+  }
+
   void onPermissionDeclined() {
+    debugPrint('[CameraViewModel] onPermissionDeclined() called');
     emit(
       state.copyWith(
         status: .failure,
@@ -146,75 +202,83 @@ class CameraViewModel extends BaseCubit<CameraState> {
         isPermissionPermanentlyDenied: false,
         isRequestingPermission: false,
         isInitialized: false,
+        isPaused: false,
       ),
     );
   }
 
-  // ─── Controller ──────────────────────────────────────────────────────────────
-
-  Future<void> _initController() async {
-    try {
-      await _cameraService.setupController();
-      if (!isClosed) {
-        emit(
-          state.copyWith(
-            status: .success,
-            isInitialized: true,
-            isPermissionGranted: true,
-            isRequestingPermission: false,
-            isFlashOn: false,
-          ),
-        );
-      }
-    } catch (e) {
-      debugPrint('[CameraViewModel] Error initialising controller: $e');
-      if (!isClosed) {
-        emit(
-          state.copyWith(
-            status: .failure,
-            isInitialized: false,
-            isRequestingPermission: false,
-            errorMessage: Nullable(e.toString()),
-          ),
+  Future<void> disposeCamera() async {
+    debugPrint(
+      '[CameraViewModel] disposeCamera() called | isClosed: $isClosed | '
+      'awesomeCameraState: $_awesomeCameraState',
+    );
+    final cs = _awesomeCameraState;
+    if (cs != null && state.isFlashOn) {
+      try {
+        await cs.sensorConfig.setFlashMode(awesome.FlashMode.none);
+        debugPrint('[CameraViewModel] Flash turned off during dispose');
+      } catch (e) {
+        debugPrint(
+          '[CameraViewModel] Error turning off flash during dispose: $e',
         );
       }
     }
-  }
-
-  Future<void> disposeCamera() async {
-    await _cameraService.disposeController(flashOn: state.isFlashOn);
+    _awesomeCameraState = null;
     if (!isClosed) {
-      emit(state.copyWith(isInitialized: false, isFlashOn: false));
+      emit(
+        state.copyWith(isInitialized: false, isFlashOn: false, isPaused: false),
+      );
+      debugPrint(
+        '[CameraViewModel] Camera disposed ✓ (isInitialized: false, isPaused: false)',
+      );
     }
   }
 
   // ─── Camera actions ───────────────────────────────────────────────────────────
 
   Future<void> toggleFlash() async {
-    if (_cameraService.controller == null ||
-        !_cameraService.controller!.value.isInitialized) {
+    final cs = _awesomeCameraState;
+    if (cs == null || state.isPaused) {
       return;
     }
     try {
-      final nextMode = await _cameraService.toggleFlash(
-        currentlyOn: state.isFlashOn,
-      );
-      emit(state.copyWith(isFlashOn: nextMode == .torch));
+      final nextFlashOn = !state.isFlashOn;
+      final flashMode = nextFlashOn
+          ? awesome.FlashMode.always
+          : awesome.FlashMode.none;
+      await cs.sensorConfig.setFlashMode(flashMode);
+      emit(state.copyWith(isFlashOn: nextFlashOn));
     } catch (e) {
       debugPrint('[CameraViewModel] Error toggling flash: $e');
     }
   }
 
   Future<void> captureImage() async {
-    if (_cameraService.controller == null ||
-        !_cameraService.controller!.value.isInitialized ||
-        state.isCapturing) {
+    final cs = _awesomeCameraState;
+    if (cs == null || state.isCapturing || state.isPaused) {
+      return;
+    }
+
+    if (cs is! awesome.PhotoCameraState) {
+      debugPrint(
+        '[CameraViewModel] captureImage called but not PhotoCameraState: $cs',
+      );
       return;
     }
 
     try {
       emit(state.copyWith(isCapturing: true));
-      final path = await _cameraService.capturePhoto();
+      final captureResult = await cs.takePhoto();
+      String? path;
+      captureResult.when(
+        single: (singleRequest) {
+          path = singleRequest.file?.path;
+        },
+        multiple: (multipleRequest) {
+          path = multipleRequest.fileBySensor.values.firstOrNull?.path;
+        },
+      );
+
       if (path != null) {
         emit(
           state.copyWith(
@@ -252,7 +316,6 @@ class CameraViewModel extends BaseCubit<CameraState> {
 
   @override
   Future<void> close() async {
-    _cameraService.isCameraTabActive.removeListener(_onTabActiveChanged);
     await disposeCamera();
     return super.close();
   }

@@ -12,10 +12,12 @@ class CameraViewContent extends StatefulWidget {
   State<CameraViewContent> createState() => _CameraViewContentState();
 }
 
-class _CameraViewContentState extends State<CameraViewContent> {
+class _CameraViewContentState extends State<CameraViewContent>
+    with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
@@ -25,17 +27,36 @@ class _CameraViewContentState extends State<CameraViewContent> {
   }
 
   @override
+  void dispose() {
+    debugPrint('[CameraViewContent] dispose() called → removing observer');
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (!mounted) return;
+    final viewModel = context.read<CameraViewModel>();
+    debugPrint('[CameraViewContent] didChangeAppLifecycleState: $state');
+
+    if (state == .inactive || state == .paused || state == .hidden) {
+      viewModel.onAppPaused();
+    } else if (state == .resumed) {
+      final isCurrentRoute = ModalRoute.of(context)?.isCurrent ?? true;
+      debugPrint(
+        '[CameraViewContent] App resumed | isCurrentRoute: $isCurrentRoute',
+      );
+      if (isCurrentRoute) {
+        viewModel.onAppResumed();
+      }
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return PopScope(
-      onPopInvokedWithResult: (didPop, result) {
-        if (didPop) {
-          context.read<CameraViewModel>().disposeCamera();
-        }
-      },
-      child: ResponsiveBuilder(
-        xs: (_) => const CameraMobileLayout(),
-        md: (_) => const CameraTabletLayout(),
-      ),
+    return ResponsiveBuilder(
+      xs: (_) => const CameraMobileLayout(),
+      md: (_) => const CameraTabletLayout(),
     );
   }
 }

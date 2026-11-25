@@ -11,6 +11,7 @@ final class CameraState extends BaseState {
     this.isPermissionPermanentlyDenied = false,
     this.isRequestingPermission = false,
     this.isInitialized = false,
+    this.isPaused = false,
     this.isFlashOn = false,
     this.isCapturing = false,
     this.capturedImagePath,
@@ -22,6 +23,7 @@ final class CameraState extends BaseState {
   final bool isPermissionPermanentlyDenied;
   final bool isRequestingPermission;
   final bool isInitialized;
+  final bool isPaused;
   final bool isFlashOn;
   final bool isCapturing;
   final String? capturedImagePath;
@@ -36,6 +38,7 @@ final class CameraState extends BaseState {
     bool? isPermissionPermanentlyDenied,
     bool? isRequestingPermission,
     bool? isInitialized,
+    bool? isPaused,
     bool? isFlashOn,
     bool? isCapturing,
     Nullable<String>? capturedImagePath,
@@ -53,6 +56,7 @@ final class CameraState extends BaseState {
       isRequestingPermission:
           isRequestingPermission ?? this.isRequestingPermission,
       isInitialized: isInitialized ?? this.isInitialized,
+      isPaused: isPaused ?? this.isPaused,
       isFlashOn: isFlashOn ?? this.isFlashOn,
       isCapturing: isCapturing ?? this.isCapturing,
       capturedImagePath: capturedImagePath == null
