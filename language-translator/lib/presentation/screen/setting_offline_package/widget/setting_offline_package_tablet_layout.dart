@@ -23,6 +23,7 @@ class SettingOfflinePackageTabletLayout extends StatelessWidget {
       child: Column(
         spacing: 32,
         children: [
+          // Storage Usage Card
           BlocSelector<
             SettingOfflinePackageViewModel,
             SettingOfflinePackageState,
@@ -37,6 +38,8 @@ class SettingOfflinePackageTabletLayout extends StatelessWidget {
               );
             },
           ),
+
+          // Package Sections (Ready and Available)
           BlocSelector<
             SettingOfflinePackageViewModel,
             SettingOfflinePackageState,
@@ -72,15 +75,19 @@ class SettingOfflinePackageTabletLayout extends StatelessWidget {
 }
 
 class _PackageLayout extends StatelessWidget {
-  final bool isLandscape;
-  final List<OfflinePackage> readyPackages;
-  final List<OfflinePackage> availablePackages;
-
   const _PackageLayout({
     required this.isLandscape,
     required this.readyPackages,
     required this.availablePackages,
   });
+
+  final bool isLandscape;
+
+  /// List of offline packages that are ready for use
+  final List<OfflinePackage> readyPackages;
+
+  /// List of offline packages that are available for download
+  final List<OfflinePackage> availablePackages;
 
   @override
   Widget build(BuildContext context) {
@@ -109,10 +116,10 @@ class _PackageLayout extends StatelessWidget {
 }
 
 class _PackageSection extends StatelessWidget {
+  const _PackageSection({required this.title, required this.packages});
+
   final String title;
   final List<OfflinePackage> packages;
-
-  const _PackageSection({required this.title, required this.packages});
 
   @override
   Widget build(BuildContext context) {
@@ -132,6 +139,7 @@ class _PackageSection extends StatelessWidget {
           ),
         ),
         SizedBox(height: context.h(16)),
+        // If there are no packages, display a message indicating that there are no items
         if (packages.isEmpty)
           Center(
             child: Text(
@@ -144,6 +152,7 @@ class _PackageSection extends StatelessWidget {
               ),
             ),
           ),
+        // If there are packages, display them in a list
         ListView.separated(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),

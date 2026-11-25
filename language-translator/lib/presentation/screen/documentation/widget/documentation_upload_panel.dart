@@ -25,6 +25,7 @@ class DocumentationUploadPanel extends StatelessWidget {
         child: Column(
           mainAxisSize: .min,
           children: [
+            // Document icon
             Container(
               width: context.w(80),
               height: context.h(80),
@@ -41,6 +42,7 @@ class DocumentationUploadPanel extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 16),
+            // Title
             Text(
               context.l10n.documentation_title,
               style: AppTypography.semiBold.copyWith(
@@ -51,7 +53,7 @@ class DocumentationUploadPanel extends StatelessWidget {
               textAlign: .center,
             ),
             const SizedBox(height: 8),
-
+            // Description
             Text(
               context.l10n.documentation_description,
               style: AppTypography.regular.copyWith(
@@ -63,13 +65,16 @@ class DocumentationUploadPanel extends StatelessWidget {
             ),
             const SizedBox(height: 24),
 
+            // Upload button
             CommonButton.filled(
               text: context.l10n.documentation_choose_file,
               onPressed: () {
+                // TODO: Implement file picker and upload functionality
                 context.read<DocumentationViewModel>().analyzingDocument();
               },
             ),
             const SizedBox(height: 8),
+            // Supported file types
             Text(
               context.l10n.documentation_supported,
               style: AppTypography.medium.copyWith(

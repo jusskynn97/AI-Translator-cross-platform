@@ -69,6 +69,7 @@ class ConversationMessagesList extends StatelessWidget {
   }
 }
 
+// A widget that displays a listening indicator with animated dots and a "Listening..." text.
 class _ListeningIndicator extends StatelessWidget {
   const _ListeningIndicator();
 
@@ -95,6 +96,7 @@ class _ListeningIndicator extends StatelessWidget {
   }
 }
 
+// A widget that displays three animated dots to indicate that the application is listening for voice input.
 class _AnimatedDots extends StatefulWidget {
   const _AnimatedDots();
 

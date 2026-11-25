@@ -21,6 +21,7 @@ class SettingOfflinePackageMobileLayout extends StatelessWidget {
       child: Column(
         spacing: 32,
         children: [
+          // Storage Usage Card
           BlocSelector<
             SettingOfflinePackageViewModel,
             SettingOfflinePackageState,
@@ -35,6 +36,8 @@ class SettingOfflinePackageMobileLayout extends StatelessWidget {
               );
             },
           ),
+
+          // Ready Packages Section
           BlocSelector<
             SettingOfflinePackageViewModel,
             SettingOfflinePackageState,
@@ -48,6 +51,8 @@ class SettingOfflinePackageMobileLayout extends StatelessWidget {
               );
             },
           ),
+
+          // Available Packages Section
           BlocSelector<
             SettingOfflinePackageViewModel,
             SettingOfflinePackageState,
@@ -81,10 +86,10 @@ class SettingOfflinePackageMobileLayout extends StatelessWidget {
 }
 
 class _PackageSection extends StatelessWidget {
+  const _PackageSection({required this.title, required this.packages});
+
   final String title;
   final List<OfflinePackage> packages;
-
-  const _PackageSection({required this.title, required this.packages});
 
   @override
   Widget build(BuildContext context) {

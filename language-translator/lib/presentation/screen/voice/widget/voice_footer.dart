@@ -18,6 +18,7 @@ class VoiceFooter extends StatelessWidget {
       builder: (context, isListening) {
         return Column(
           children: [
+            // Ripple animation around the voice button when listening, otherwise just the button
             if (isListening)
               RippleAnimation(
                 repeat: true,
@@ -30,7 +31,10 @@ class VoiceFooter extends StatelessWidget {
               )
             else
               VoiceButton(isListening: isListening),
+
             SizedBox(height: context.h(40)),
+
+            // Text indicating the current state
             Container(
               width: context.lp(150, tablet: 200, smallMobile: 120),
               height: context.lp(40, tablet: 48, smallMobile: 36),

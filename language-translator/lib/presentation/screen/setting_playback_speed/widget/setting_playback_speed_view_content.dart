@@ -31,9 +31,7 @@ class SettingPlaybackSpeedViewContent extends StatelessWidget {
               spacing: 32,
               children: [
                 const PlaybackSpeedSelector(),
-                PlaybackPreviewPanel(
-                  previewText: context.l10n.setting_preview_text,
-                ),
+                const PlaybackPreviewPanel(),
                 SizedBox(height: context.h(8)),
                 const _BottomButtons(),
               ],
@@ -55,6 +53,7 @@ class _BottomButtons extends StatelessWidget {
       child: Column(
         spacing: 16,
         children: [
+          // Save Speed Button
           CommonButton.filled(
             text: context.l10n.setting_save_speed,
             onPressed: () {
@@ -63,6 +62,7 @@ class _BottomButtons extends StatelessWidget {
             cornerRadius: 16,
             width: .infinity,
           ),
+          // Back Button
           CommonButton.outline(
             text: context.l10n.back,
             onPressed: () {

@@ -7,9 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 class PlaybackPreviewPanel extends StatelessWidget {
-  const PlaybackPreviewPanel({super.key, required this.previewText});
-
-  final String previewText;
+  const PlaybackPreviewPanel({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -43,7 +41,7 @@ class PlaybackPreviewPanel extends StatelessWidget {
             ),
           ),
           Text(
-            previewText,
+            context.l10n.setting_preview_text,
             style: AppTypography.regular.copyWith(
               fontSize: 16,
               height: 26 / 16,

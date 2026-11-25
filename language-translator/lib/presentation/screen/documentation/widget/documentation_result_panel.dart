@@ -10,20 +10,13 @@ class DocumentationResultPanel extends StatelessWidget {
     super.key,
     required this.language,
     required this.translatedText,
-    this.onSpeakTap,
-    this.onMoreTap,
-    this.onCopyTap,
-    this.onDownloadTap,
-    this.onShareTap,
   });
 
+  /// The language of the translated text
   final String language;
+
+  /// The translated text to be displayed in the panel
   final String translatedText;
-  final VoidCallback? onSpeakTap;
-  final VoidCallback? onMoreTap;
-  final VoidCallback? onCopyTap;
-  final VoidCallback? onDownloadTap;
-  final VoidCallback? onShareTap;
 
   @override
   Widget build(BuildContext context) {
@@ -37,11 +30,13 @@ class DocumentationResultPanel extends StatelessWidget {
         crossAxisAlignment: .start,
         mainAxisSize: .min,
         children: [
+          // Header section with language label and action buttons
           Padding(
             padding: const .symmetric(horizontal: 20, vertical: 5),
             child: Row(
               mainAxisAlignment: .spaceBetween,
               children: [
+                // Language label
                 Text(
                   language.toUpperCase(),
                   style: AppTypography.bold.copyWith(
@@ -50,6 +45,7 @@ class DocumentationResultPanel extends StatelessWidget {
                     color: AppColorsPalette.slate900,
                   ),
                 ),
+                // Action buttons (play sound and three dots)
                 Row(
                   children: [
                     CommonButton.outline(
@@ -87,12 +83,14 @@ class DocumentationResultPanel extends StatelessWidget {
           ),
           const Divider(color: AppColorsPalette.gray100, height: 1),
 
+          // Content section with translated text and copy button
           Padding(
             padding: const .symmetric(horizontal: 20, vertical: 20),
             child: Column(
               mainAxisAlignment: .center,
               spacing: 20,
               children: [
+                // Translated text displayed in a selectable text widget
                 SelectableText(
                   translatedText,
                   style: TextStyle(
@@ -101,7 +99,7 @@ class DocumentationResultPanel extends StatelessWidget {
                     color: AppColorsPalette.slate900,
                   ),
                 ),
-
+                // Copy button to copy the translated text to clipboard
                 CommonButton.outline(
                   text: context.l10n.copy,
                   iconSpacingFromText: 6,
@@ -113,7 +111,9 @@ class DocumentationResultPanel extends StatelessWidget {
                   padding: const .symmetric(vertical: 6, horizontal: 16),
                   height: 34,
                   borderColor: AppColorsPalette.blue800,
-                  onPressed: () {},
+                  onPressed: () {
+                    // TODO: Implement copy to clipboard functionality
+                  },
                   cornerRadius: 9999,
                   leadingIcon: Image.asset(
                     AssetConstant.icon.copyBlue,
