@@ -5,6 +5,7 @@ import 'package:ai_language_translator/utility/constant/asset_constant.dart';
 import 'package:ai_language_translator/utility/extension/build_context.dart';
 import 'package:flutter/material.dart';
 
+/// Dialog content prompting user to grant camera permissions in app settings.
 class CameraPermissionDialogContent extends StatelessWidget {
   const CameraPermissionDialogContent({
     super.key,
@@ -12,9 +13,13 @@ class CameraPermissionDialogContent extends StatelessWidget {
     required this.onCancel,
   });
 
+  /// Callback executed when the user confirms opening settings.
   final VoidCallback onYes;
+
+  /// Callback executed when the user dismisses or cancels the dialog.
   final VoidCallback onCancel;
 
+  /// Builds the permission prompt modal with camera icon and action buttons.
   @override
   Widget build(BuildContext context) {
     return Container(

@@ -1,4 +1,3 @@
-import 'package:ai_language_translator/presentation/screen/camera/view_model/camera_state.dart';
 import 'package:ai_language_translator/presentation/screen/camera/view_model/camera_view_model.dart';
 import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
 import 'package:ai_language_translator/utility/constant/asset_constant.dart';
@@ -9,36 +8,32 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 class CameraBottomBar extends StatelessWidget {
   const CameraBottomBar({super.key, this.isLandscape = false});
 
+  /// Whether the layout is displayed in landscape orientation.
   final bool isLandscape;
 
+  /// Builds the bottom action bar with responsive layout.
   @override
   Widget build(BuildContext context) {
     final children = [
       // 1. Album / Gallery
       _SideActionButton(
         icon: Icons.photo_library_rounded,
-        onTap: () => context.read<CameraViewModel>().pickFromGallery(),
+        onTap: () =>
+            context.read<CameraViewModel>().add(const CameraGalleryPicked()),
       ),
 
       // 2. Capture Button with translator_text.webp icon
       const _ShutterCaptureButton(),
 
       // 3. Flash Toggle
-      BlocSelector<CameraViewModel, CameraState, (bool, bool, bool)>(
-        selector: (state) =>
-            (state.isFlashOn, state.isPermissionGranted, state.isInitialized),
-        builder: (context, data) {
-          final (isFlashOn, isPermissionGranted, isInitialized) = data;
+      BlocSelector<CameraViewModel, CameraState, bool>(
+        selector: (state) => state.isFlashOn,
+        builder: (context, isFlashOn) {
           return _SideActionButton(
             icon: isFlashOn ? Icons.flash_on_rounded : Icons.flash_off_rounded,
             isActive: isFlashOn,
-            onTap: () {
-              if (!isPermissionGranted || !isInitialized) {
-                context.read<CameraViewModel>().showPermissionDialog(context);
-              } else {
-                context.read<CameraViewModel>().toggleFlash();
-              }
-            },
+            onTap: () =>
+                context.read<CameraViewModel>().add(const CameraFlashToggled()),
           );
         },
       ),
@@ -79,18 +74,26 @@ class CameraBottomBar extends StatelessWidget {
   }
 }
 
+/// Animated shutter button with scale down effect on press.
 class _ShutterCaptureButton extends StatefulWidget {
+  /// Creates a [_ShutterCaptureButton].
   const _ShutterCaptureButton();
 
+  /// Creates the state for [_ShutterCaptureButton].
   @override
   State<_ShutterCaptureButton> createState() => _ShutterCaptureButtonState();
 }
 
+/// State managing press animations and capture triggering for the shutter button.
 class _ShutterCaptureButtonState extends State<_ShutterCaptureButton>
     with SingleTickerProviderStateMixin {
+  /// Controller animating the press feedback scale.
   late final AnimationController _animController;
+
+  /// Scale tween animation from 1.0 to pressed scale.
   late final Animation<double> _scaleAnimation;
 
+  /// Initializes the animation controller and scale curve.
   @override
   void initState() {
     super.initState();
@@ -105,31 +108,30 @@ class _ShutterCaptureButtonState extends State<_ShutterCaptureButton>
     );
   }
 
+  /// Disposes the animation controller.
   @override
   void dispose() {
     _animController.dispose();
     super.dispose();
   }
 
+  /// Triggered when user presses down on shutter button.
   void _onTapDown(TapDownDetails _) {
     _animController.forward();
   }
 
+  /// Triggered when user releases shutter button, firing image capture.
   void _onTapUp(TapUpDetails _) {
     _animController.reverse();
-    final cameraViewModel = context.read<CameraViewModel>();
-    if (!cameraViewModel.state.isPermissionGranted ||
-        !cameraViewModel.state.isInitialized) {
-      cameraViewModel.showPermissionDialog(context);
-    } else {
-      cameraViewModel.captureImage();
-    }
+    context.read<CameraViewModel>().add(const CameraImageCaptured());
   }
 
+  /// Triggered when tap gesture is cancelled.
   void _onTapCancel() {
     _animController.reverse();
   }
 
+  /// Builds the shutter capture button with active capture loading indicator.
   @override
   Widget build(BuildContext context) {
     return BlocSelector<CameraViewModel, CameraState, bool>(
@@ -194,9 +196,14 @@ class _SideActionButton extends StatelessWidget {
   });
 
   final IconData icon;
+
+  /// Callback triggered when button is tapped.
   final VoidCallback onTap;
+
+  /// Whether the button is currently in active state (e.g. flash enabled).
   final bool isActive;
 
+  /// Builds the circular action button with interactive styling.
   @override
   Widget build(BuildContext context) {
     return Material(

@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 
+/// Root page for the camera translation feature.
 class CameraPage extends StatelessWidget {
   const CameraPage({super.key});
 

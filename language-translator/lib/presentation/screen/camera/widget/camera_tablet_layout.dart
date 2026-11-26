@@ -1,7 +1,6 @@
 import 'package:ai_language_translator/presentation/common/widget/change_language_bar.dart';
 import 'package:ai_language_translator/presentation/common/widget/common_app_bar.dart';
 import 'package:ai_language_translator/presentation/screen/camera/camera_navigator.dart';
-import 'package:ai_language_translator/presentation/screen/camera/view_model/camera_state.dart';
 import 'package:ai_language_translator/presentation/screen/camera/view_model/camera_view_model.dart';
 import 'package:ai_language_translator/presentation/screen/camera/widget/camera_bottom_bar.dart';
 import 'package:ai_language_translator/presentation/screen/camera/widget/camera_preview_widget.dart';
@@ -13,6 +12,7 @@ import 'package:ai_language_translator/utility/extension/build_context.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+/// Tablet-optimized layout for camera screen supporting portrait and landscape orientations.
 class CameraTabletLayout extends StatelessWidget {
   const CameraTabletLayout({super.key});
 
@@ -31,7 +31,7 @@ class CameraTabletLayout extends StatelessWidget {
             foregroundColor: AppColorsPalette.white,
             connectStatus: false,
             onBackPressed: () {
-              context.read<CameraViewModel>().disposeCamera();
+              context.read<CameraViewModel>().add(const CameraDisposed());
               context.read<CameraNavigator>().goBack();
             },
             trailingIcon: Image.asset(
@@ -39,11 +39,11 @@ class CameraTabletLayout extends StatelessWidget {
               width: 20,
             ),
             onTrailingPressed: () async {
-              await context.read<CameraViewModel>().pauseCamera();
+              context.read<CameraViewModel>().add(const CameraPaused());
               if (!context.mounted) return;
               await context.read<CameraNavigator>().goToSetting();
               if (context.mounted) {
-                await context.read<CameraViewModel>().resumeCamera();
+                context.read<CameraViewModel>().add(const CameraResumed());
               }
             },
           ),
@@ -52,17 +52,15 @@ class CameraTabletLayout extends StatelessWidget {
             fit: .expand,
             children: [
               // 1. Camera Preview or Loading Indicator
-              if (state.isPermissionGranted &&
-                  state.isInitialized &&
-                  !state.isPaused)
+              if (state.isCameraReady)
                 CameraPreviewWidget(
                   onCameraStateReady: (cameraState) {
-                    context.read<CameraViewModel>().setAwesomeCameraState(
-                      cameraState,
+                    context.read<CameraViewModel>().add(
+                      CameraAwesomeStateChanged(cameraState),
                     );
                   },
                 )
-              else if (state.isRequestingPermission)
+              else if (state.permissionStatus.isRequesting)
                 _buildLoading(context),
 
               // 2. Scan frame and gradients overlay
@@ -102,6 +100,7 @@ class CameraTabletLayout extends StatelessWidget {
     );
   }
 
+  /// Builds the loading spinner displayed during camera initialization.
   Widget _buildLoading(BuildContext context) {
     return Center(
       child: Column(
