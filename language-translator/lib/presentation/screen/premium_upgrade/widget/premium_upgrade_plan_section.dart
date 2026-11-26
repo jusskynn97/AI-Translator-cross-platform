@@ -1,10 +1,12 @@
 import 'package:ai_language_translator/presentation/common/widget/common_button.dart';
+import 'package:ai_language_translator/presentation/screen/premium_upgrade/premium_upgrade_navigator.dart';
 import 'package:ai_language_translator/presentation/screen/premium_upgrade/widget/card_plan.dart';
 import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
 import 'package:ai_language_translator/presentation/theme/app_text_palette.dart';
 import 'package:ai_language_translator/utility/enumeration/plan_tier.dart';
 import 'package:ai_language_translator/utility/extension/build_context.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 class PremiumUpgradePlanSection extends StatefulWidget {
@@ -105,7 +107,9 @@ class _PremiumUpgradePlanSectionState extends State<PremiumUpgradePlanSection> {
           child: FractionallySizedBox(
             widthFactor: widget.isTablet && !widget.isLandscape ? 0.6 : 1.0,
             child: CommonButton.filled(
-              onPressed: () {},
+              onPressed: () {
+                context.read<PremiumUpgradeNavigator>().goToMain();
+              },
               cornerRadius: 16,
               text: context.l10n.premium_upgrade_button_upgrade_to_premium,
               textStyle: AppTypography.semiBold.copyWith(

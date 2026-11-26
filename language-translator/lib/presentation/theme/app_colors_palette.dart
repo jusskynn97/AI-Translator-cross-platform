@@ -19,6 +19,7 @@ abstract final class AppColorsPalette {
   static const blue600 = Color(0xFF3B82F6);
   static const blue700 = Color(0xFF2563EB);
   static const blue800 = Color(0xFF004AC6);
+  static const blue850 = Color(0xFF1E40AF);
   static const blue900 = Color(0xFF1E3A8A);
 
   // Gray (neutral)

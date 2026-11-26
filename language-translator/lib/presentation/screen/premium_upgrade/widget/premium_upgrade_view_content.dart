@@ -1,9 +1,11 @@
 import 'package:ai_language_translator/presentation/common/widget/common_app_bar.dart';
+import 'package:ai_language_translator/presentation/screen/premium_upgrade/premium_upgrade_navigator.dart';
 import 'package:ai_language_translator/presentation/screen/premium_upgrade/widget/premium_upgrade_mobile_layout.dart';
 import 'package:ai_language_translator/presentation/screen/premium_upgrade/widget/premium_upgrade_tablet_layout.dart';
 import 'package:ai_language_translator/utility/constant/asset_constant.dart';
 import 'package:ai_language_translator/utility/extension/build_context.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 class PremiumUpgradeViewContent extends StatelessWidget {
@@ -16,7 +18,9 @@ class PremiumUpgradeViewContent extends StatelessWidget {
         title: context.l10n.premium_upgrade_title_app_bar,
         centerTitle: true,
         connectStatus: false,
-        onTrailingPressed: () {},
+        onTrailingPressed: () {
+          context.read<PremiumUpgradeNavigator>().goToMain();
+        },
         trailingIcon: SizedBox(
           width: 32,
           child: Center(

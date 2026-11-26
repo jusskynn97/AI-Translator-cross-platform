@@ -9,6 +9,12 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get splash_app_title => 'AI Language Translator';
+
+  @override
+  String get splash_app_subtitle => 'Translate anything. Instantly.';
+
+  @override
   String get home_title => 'Home';
 
   @override
