@@ -1,5 +1,7 @@
 import 'package:ai_language_translator/presentation/common/base/base_view_model.dart';
 import 'package:ai_language_translator/utility/enumeration/action_status.dart';
+import 'package:ai_language_translator/utility/enumeration/camera_permission_status.dart';
+import 'package:ai_language_translator/utility/enumeration/camera_preview_status.dart';
 import 'package:ai_language_translator/utility/enumeration/view_status.dart';
 import 'package:ai_language_translator/utility/helper/nullable.dart';
 
@@ -7,65 +9,73 @@ final class CameraState extends BaseState {
   const CameraState({
     super.status = .initial,
     super.errorMessage,
-    this.isPermissionGranted = false,
-    this.isPermissionPermanentlyDenied = false,
-    this.isRequestingPermission = false,
-    this.isInitialized = false,
-    this.isPaused = false,
+    this.permissionStatus = .initial,
+    this.previewStatus = .uninitialized,
+    this.actionStatus = .initial,
     this.isFlashOn = false,
-    this.isCapturing = false,
+    this.showPermissionPrompt = false,
     this.capturedImagePath,
     this.selectedImagePath,
-    this.actionStatus = .initial,
   });
 
-  final bool isPermissionGranted;
-  final bool isPermissionPermanentlyDenied;
-  final bool isRequestingPermission;
-  final bool isInitialized;
-  final bool isPaused;
-  final bool isFlashOn;
-  final bool isCapturing;
-  final String? capturedImagePath;
-  final String? selectedImagePath;
+  /// Camera permission status (initial, requesting, granted, denied, permanentlyDenied).
+  final CameraPermissionStatus permissionStatus;
+
+  /// Camera preview lifecycle status (uninitialized, ready, paused).
+  final CameraPreviewStatus previewStatus;
+
+  /// Status of the last triggered action (e.g. capture or gallery pick).
   final ActionStatus actionStatus;
+
+  /// Whether camera flash / torch is turned on.
+  final bool isFlashOn;
+
+  /// Whether to show the custom camera permission dialog.
+  final bool showPermissionPrompt;
+
+  /// File path of the captured photo.
+  final String? capturedImagePath;
+
+  /// File path of the image selected from gallery.
+  final String? selectedImagePath;
+
+  /// Whether camera preview is ready to stream.
+  bool get isCameraReady =>
+      permissionStatus.isGranted &&
+      previewStatus.isReady &&
+      !previewStatus.isPaused;
+
+  /// Whether an image capture operation is in progress.
+  bool get isCapturing => actionStatus == .loading;
 
   @override
   CameraState copyWith({
     ViewStatus? status,
     Nullable<String>? errorMessage,
-    bool? isPermissionGranted,
-    bool? isPermissionPermanentlyDenied,
-    bool? isRequestingPermission,
-    bool? isInitialized,
-    bool? isPaused,
+    CameraPermissionStatus? permissionStatus,
+    CameraPreviewStatus? previewStatus,
+    ActionStatus? actionStatus,
     bool? isFlashOn,
-    bool? isCapturing,
+    bool? showPermissionPrompt,
     Nullable<String>? capturedImagePath,
     Nullable<String>? selectedImagePath,
-    ActionStatus? actionStatus,
   }) {
     return CameraState(
       status: status ?? this.status,
       errorMessage: errorMessage == null
           ? this.errorMessage
           : errorMessage.value,
-      isPermissionGranted: isPermissionGranted ?? this.isPermissionGranted,
-      isPermissionPermanentlyDenied:
-          isPermissionPermanentlyDenied ?? this.isPermissionPermanentlyDenied,
-      isRequestingPermission:
-          isRequestingPermission ?? this.isRequestingPermission,
-      isInitialized: isInitialized ?? this.isInitialized,
-      isPaused: isPaused ?? this.isPaused,
+      permissionStatus: permissionStatus ?? this.permissionStatus,
+      previewStatus: previewStatus ?? this.previewStatus,
+      actionStatus: actionStatus ?? this.actionStatus,
       isFlashOn: isFlashOn ?? this.isFlashOn,
-      isCapturing: isCapturing ?? this.isCapturing,
+      showPermissionPrompt: showPermissionPrompt ?? this.showPermissionPrompt,
       capturedImagePath: capturedImagePath == null
           ? this.capturedImagePath
           : capturedImagePath.value,
       selectedImagePath: selectedImagePath == null
           ? this.selectedImagePath
           : selectedImagePath.value,
-      actionStatus: actionStatus ?? this.actionStatus,
     );
   }
 }
