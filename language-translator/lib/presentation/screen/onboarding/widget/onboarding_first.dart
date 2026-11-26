@@ -58,13 +58,11 @@ class OnboardingFirst extends StatelessWidget {
                 ),
                 textAlign: .center,
               ),
-              SizedBox(
-                height: context.lp(12.h, tablet: isLandscape ? 8.h : 16.h),
-              ),
+              SizedBox(height: context.lp(12, tablet: isLandscape ? 8 : 16)),
               Text(
                 context.l10n.onboarding_introduce,
                 style: AppTypography.regular.copyWith(
-                  fontSize: context.lp(16, tablet: 18),
+                  fontSize: context.lp(16, tablet: 18, smallMobile: 14),
                   color: AppColorsPalette.gray850,
                   height: 1.5,
                 ),

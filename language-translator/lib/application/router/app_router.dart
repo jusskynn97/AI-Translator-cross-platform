@@ -27,7 +27,7 @@ import 'package:ai_language_translator/presentation/screen/home/home_page.dart';
 final class AppRouter {
   /// Configured [GoRouter] instance.
   late final GoRouter router = GoRouter(
-    initialLocation: RouterEndpoint.home.path,
+    initialLocation: RouterEndpoint.onboarding.path,
     navigatorKey: RouterKey.rootNavigatorKey,
     // List of available routes in the application.
     routes: <RouteBase>[
