@@ -1,6 +1,7 @@
 /// Contains all navigation endpoints used throughout the app.
 /// Use these constants when referencing route paths in navigation logic.
 enum RouterEndpoint {
+  splash(path: '/splash'),
   home(host: null, path: '/'),
   setting(path: '/setting'),
   settingPlaybackSpeed(path: '/setting-playback-speed'),

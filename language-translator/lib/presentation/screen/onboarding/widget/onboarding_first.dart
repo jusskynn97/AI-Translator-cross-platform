@@ -1,9 +1,11 @@
+import 'package:ai_language_translator/presentation/screen/onboarding/onboarding_navigator.dart';
 import 'package:ai_language_translator/presentation/screen/onboarding/widget/orbit_illustration.dart';
 import 'package:ai_language_translator/presentation/screen/onboarding/widget/offline_support_badge.dart';
 import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
 import 'package:ai_language_translator/presentation/theme/app_text_palette.dart';
 import 'package:ai_language_translator/utility/extension/build_context.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 class OnboardingFirst extends StatelessWidget {
@@ -24,7 +26,7 @@ class OnboardingFirst extends StatelessWidget {
             padding: const .only(top: 20, right: 20),
             child: TextButton(
               onPressed: () {
-                // TODO: Handle skip onboarding
+                context.read<OnboardingNavigator>().goToPremiumUpgrade();
               },
               child: Text(
                 context.l10n.onboarding_skip,

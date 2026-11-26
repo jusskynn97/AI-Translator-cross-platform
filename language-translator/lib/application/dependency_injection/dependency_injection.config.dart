@@ -69,6 +69,8 @@ import 'package:ai_language_translator/presentation/screen/voice/view_model/voic
     as _i500;
 import 'package:ai_language_translator/presentation/screen/voice/voice_navigator.dart'
     as _i863;
+import 'package:ai_language_translator/presentation/screen/splash/splash_navigator.dart'
+    as _i700;
 import 'package:ai_language_translator/service/camera_service/camera_service.dart'
     as _i295;
 import 'package:dio/dio.dart' as _i361;
@@ -156,6 +158,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i706.PremiumUpgradeNavigator>(
       () => _i706.PremiumUpgradeNavigator(router: gh<_i583.GoRouter>()),
+    );
+    gh.factory<_i700.SplashNavigator>(
+      () => _i700.SplashNavigator(router: gh<_i583.GoRouter>()),
     );
     gh.factory<_i491.ReportTranslationResultNavigator>(
       () =>

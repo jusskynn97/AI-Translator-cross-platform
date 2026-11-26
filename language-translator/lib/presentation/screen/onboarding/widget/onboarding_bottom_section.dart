@@ -1,8 +1,10 @@
 import 'package:ai_language_translator/presentation/common/widget/common_button.dart';
+import 'package:ai_language_translator/presentation/screen/onboarding/onboarding_navigator.dart';
 import 'package:ai_language_translator/presentation/screen/onboarding/widget/page_indicator.dart';
 import 'package:ai_language_translator/utility/constant/asset_constant.dart';
 import 'package:ai_language_translator/utility/extension/build_context.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 class OnboardingBottomSection extends StatelessWidget {
@@ -55,7 +57,7 @@ class OnboardingBottomSection extends StatelessWidget {
                     )
                   : null,
               cornerRadius: 16,
-              onPressed: _handleNextPage,
+              onPressed: () => _handleNextPage(context),
             ),
           ),
         ],
@@ -63,7 +65,7 @@ class OnboardingBottomSection extends StatelessWidget {
     );
   }
 
-  void _handleNextPage() {
+  void _handleNextPage(BuildContext context) {
     final isLastPage = currentPage == pageCount - 1;
     if (!isLastPage) {
       pageController.nextPage(
@@ -71,7 +73,7 @@ class OnboardingBottomSection extends StatelessWidget {
         curve: Curves.easeInOut,
       );
     } else {
-      // TODO: Finish onboarding & navigate to home
+      context.read<OnboardingNavigator>().goToPremiumUpgrade();
     }
   }
 }
