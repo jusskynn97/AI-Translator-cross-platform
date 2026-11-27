@@ -15,8 +15,14 @@ import 'package:ai_language_translator/application/lifecycle/app_lifecycle_obser
     as _i461;
 import 'package:ai_language_translator/application/view_model/global_view_model.dart'
     as _i712;
+import 'package:ai_language_translator/domain/repository/auth_repository.dart'
+    as _i14;
 import 'package:ai_language_translator/network/configuration/dio_configuration.dart'
     as _i855;
+import 'package:ai_language_translator/network/data_source/auth_data_source.dart'
+    as _i467;
+import 'package:ai_language_translator/network/repository_implementation/auth_repository_impl.dart'
+    as _i899;
 import 'package:ai_language_translator/presentation/screen/camera/camera_navigator.dart'
     as _i521;
 import 'package:ai_language_translator/presentation/screen/camera/view_model/camera_view_model.dart'
@@ -45,6 +51,8 @@ import 'package:ai_language_translator/presentation/screen/main/main_navigator.d
     as _i932;
 import 'package:ai_language_translator/presentation/screen/onboarding/onboarding_navigator.dart'
     as _i67;
+import 'package:ai_language_translator/presentation/screen/onboarding/view_model/onboarding_view_model.dart'
+    as _i971;
 import 'package:ai_language_translator/presentation/screen/premium_upgrade/premium_upgrade_navigator.dart'
     as _i706;
 import 'package:ai_language_translator/presentation/screen/report_translation_result/report_translation_result_navigator.dart'
@@ -65,12 +73,12 @@ import 'package:ai_language_translator/presentation/screen/setting_translation_v
     as _i826;
 import 'package:ai_language_translator/presentation/screen/setting_translation_voice/view_model/setting_translation_voice_view_model.dart'
     as _i880;
+import 'package:ai_language_translator/presentation/screen/splash/splash_navigator.dart'
+    as _i809;
 import 'package:ai_language_translator/presentation/screen/voice/view_model/voice_view_model.dart'
     as _i500;
 import 'package:ai_language_translator/presentation/screen/voice/voice_navigator.dart'
     as _i863;
-import 'package:ai_language_translator/presentation/screen/splash/splash_navigator.dart'
-    as _i700;
 import 'package:ai_language_translator/service/camera_service/camera_service.dart'
     as _i295;
 import 'package:dio/dio.dart' as _i361;
@@ -159,9 +167,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i706.PremiumUpgradeNavigator>(
       () => _i706.PremiumUpgradeNavigator(router: gh<_i583.GoRouter>()),
     );
-    gh.factory<_i700.SplashNavigator>(
-      () => _i700.SplashNavigator(router: gh<_i583.GoRouter>()),
-    );
     gh.factory<_i491.ReportTranslationResultNavigator>(
       () =>
           _i491.ReportTranslationResultNavigator(router: gh<_i583.GoRouter>()),
@@ -178,6 +183,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i826.SettingTranslationVoiceNavigator>(
       () =>
           _i826.SettingTranslationVoiceNavigator(router: gh<_i583.GoRouter>()),
+    );
+    gh.factory<_i809.SplashNavigator>(
+      () => _i809.SplashNavigator(router: gh<_i583.GoRouter>()),
     );
     gh.factory<_i863.VoiceNavigator>(
       () => _i863.VoiceNavigator(router: gh<_i583.GoRouter>()),
@@ -204,6 +212,21 @@ extension GetItInjectableX on _i174.GetIt {
       () =>
           globalDependencyInjectionModule.appDio(gh<_i855.DioConfiguration>()),
       instanceName: 'appDio',
+    );
+    gh.lazySingleton<_i467.AuthDataSource>(
+      () => _i467.AuthDataSource(gh<_i361.Dio>(instanceName: 'appDio')),
+    );
+    gh.lazySingleton<_i14.AuthRepository>(
+      () => _i899.AuthRepositoryImpl(
+        gh<_i467.AuthDataSource>(),
+        gh<_i460.SharedPreferences>(),
+      ),
+    );
+    gh.factory<_i971.OnboardingViewModel>(
+      () => _i971.OnboardingViewModel(
+        gh<_i14.AuthRepository>(),
+        gh<String>(instanceName: 'deviceID'),
+      ),
     );
     return this;
   }

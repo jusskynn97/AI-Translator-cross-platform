@@ -8,8 +8,9 @@ final class ApiEndpoint {
   /// Full base URL loaded from `.env` + version
   static String get baseUrl => '${NetworkConfiguration.apiUrl}/api/v1';
 
-  // TODO: Update token
-  static const String refreshToken = '/users/refresh-token/';
+  static const String authDevice = '/auth/device/';
+  static const String authToken = '/auth/token/';
+  static const String refreshToken = '/auth/refresh/';
 }
 
 final class HubEndpoint {

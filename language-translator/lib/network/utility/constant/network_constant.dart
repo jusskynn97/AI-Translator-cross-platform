@@ -15,7 +15,7 @@ final class NetworkConstant {
   static const injectDeviceUuidBody = 'injectDeviceUuidBodyKey';
 
   // Headers
-  static const apiKeyHeader = 'X-Api-Key';
+  static const apiKeyHeader = 'X-API-KEY';
   static const authorizationHeader = 'Authorization';
 
   // Request & Params keys
@@ -27,8 +27,8 @@ final class NetworkConstant {
   static const refreshKey = 'refresh';
 
   // Platform values
-  static const platformIOS = 'IOS';
-  static const platformAndroid = 'ANDROID';
+  static const platformIOS = 'ios';
+  static const platformAndroid = 'android';
 
   // SharedPreferences keys
   static const accessTokenKey = 'access_token';
