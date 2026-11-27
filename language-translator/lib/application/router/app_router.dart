@@ -1,3 +1,4 @@
+import 'package:ai_language_translator/presentation/screen/splash/splash_page.dart';
 import 'package:ai_language_translator/presentation/screen/camera/camera_page.dart';
 import 'package:ai_language_translator/presentation/screen/conversation/conversation_page.dart';
 import 'package:ai_language_translator/presentation/screen/conversation_starting/conversation_starting_page.dart';
@@ -27,10 +28,11 @@ import 'package:ai_language_translator/presentation/screen/home/home_page.dart';
 final class AppRouter {
   /// Configured [GoRouter] instance.
   late final GoRouter router = GoRouter(
-    initialLocation: RouterEndpoint.home.path,
+    initialLocation: RouterEndpoint.splash.path,
     navigatorKey: RouterKey.rootNavigatorKey,
     // List of available routes in the application.
     routes: <RouteBase>[
+      _splash,
       _mainShell,
       _camera,
       _settingShell,
@@ -74,6 +76,13 @@ final class AppRouter {
       _historyDetail,
       _feedback,
     ],
+  );
+
+  /// Route for the Splash screen.
+  GoRoute get _splash => GoRoute(
+    name: RouterEndpoint.splash.name,
+    path: RouterEndpoint.splash.path,
+    builder: (context, state) => const SplashPage(),
   );
 
   /// Route for the Home screen.

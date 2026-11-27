@@ -94,6 +94,18 @@ abstract class AppLocalizations {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[Locale('en')];
 
+  /// No description provided for @splash_app_title.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Language Translator'**
+  String get splash_app_title;
+
+  /// No description provided for @splash_app_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Translate anything. Instantly.'**
+  String get splash_app_subtitle;
+
   /// No description provided for @home_title.
   ///
   /// In en, this message translates to:

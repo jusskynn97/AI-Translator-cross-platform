@@ -1,6 +1,9 @@
 {
   "@@locale": "en",
 
+  "splash_app_title": "AI Language Translator",
+  "splash_app_subtitle": "Translate anything. Instantly.",
+
   "home_title": "Home",
 
   "premium_upgrade_title_app_bar": "PREMIUM UPGRADE",
