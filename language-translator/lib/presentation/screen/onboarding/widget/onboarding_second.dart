@@ -36,21 +36,21 @@ class OnboardingSecond extends StatelessWidget {
             context.l10n.onboarding_personalize,
             textAlign: .center,
             style: AppTypography.regular.copyWith(
-              fontSize: context.lp(16, tablet: 18),
+              fontSize: context.lp(16, tablet: 18, smallMobile: 14),
               color: AppColorsPalette.gray850,
             ),
           ),
 
-          SizedBox(height: context.lp(32.h, tablet: isLandscape ? 16.h : 40.h)),
+          SizedBox(height: context.lp(32.h, tablet: isLandscape ? 32.h : 40.h)),
 
           // Grid 2x2
           GridView.count(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            crossAxisCount: 2,
+            crossAxisCount: isLandscape && context.isTablet ? 4 : 2,
             mainAxisSpacing: gridSpacing,
             crossAxisSpacing: gridSpacing,
-            childAspectRatio: context.lp(1.0, tablet: isLandscape ? 2 : 1.6),
+            childAspectRatio: context.lp(1.0, tablet: isLandscape ? 1.3 : 1.6),
             children: [
               UsageCard(
                 iconAsset: AssetConstant.icon.travel,
