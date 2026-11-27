@@ -15,6 +15,7 @@ class OrbitIllustration extends StatelessWidget {
     final double illustrationSize = context.lp(
       260,
       tablet: isLandscape ? 260 : 320,
+      smallMobile: 220,
     );
 
     final double outerRadius = illustrationSize * 0.5;
