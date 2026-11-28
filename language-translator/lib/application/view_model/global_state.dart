@@ -11,6 +11,7 @@ final class GlobalViewModelState {
     this.isOnboardingCompleted = false,
     this.isNewSession = true,
     this.shouldShowInterstitialAd,
+    this.isOnline = true,
   });
 
   /// The current account type of the user.
@@ -46,6 +47,12 @@ final class GlobalViewModelState {
   /// Flag to show interstitial ad
   final bool? shouldShowInterstitialAd;
 
+  /// Whether the device currently has network connectivity. Kept up to date
+  /// by `ConnectivityService` via `GlobalViewModel`, so any widget can show
+  /// an offline indicator by watching this instead of checking connectivity
+  /// itself.
+  final bool isOnline;
+
   GlobalViewModelState copyWith({
     AccessLevel? accountType,
     bool? isAdmobReady,
@@ -57,6 +64,7 @@ final class GlobalViewModelState {
     TranslationLanguage? targetLanguage,
     Nullable<String>? errorMessage,
     bool? showInterstitialAd,
+    bool? isOnline,
   }) {
     return GlobalViewModelState(
       accountType: accountType ?? this.accountType,
@@ -73,6 +81,7 @@ final class GlobalViewModelState {
       errorMessage: errorMessage == null
           ? this.errorMessage
           : errorMessage.value,
+      isOnline: isOnline ?? this.isOnline,
     );
   }
 }

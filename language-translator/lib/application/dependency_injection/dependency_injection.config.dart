@@ -65,14 +65,16 @@ import 'package:ai_language_translator/presentation/screen/setting_translation_v
     as _i826;
 import 'package:ai_language_translator/presentation/screen/setting_translation_voice/view_model/setting_translation_voice_view_model.dart'
     as _i880;
+import 'package:ai_language_translator/presentation/screen/splash/splash_navigator.dart'
+    as _i809;
 import 'package:ai_language_translator/presentation/screen/voice/view_model/voice_view_model.dart'
     as _i500;
 import 'package:ai_language_translator/presentation/screen/voice/voice_navigator.dart'
     as _i863;
-import 'package:ai_language_translator/presentation/screen/splash/splash_navigator.dart'
-    as _i700;
 import 'package:ai_language_translator/service/camera_service/camera_service.dart'
     as _i295;
+import 'package:ai_language_translator/service/connectivity_service.dart'
+    as _i665;
 import 'package:dio/dio.dart' as _i361;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:go_router/go_router.dart' as _i583;
@@ -121,6 +123,9 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i461.AppLifecycleObserver(),
     );
     gh.lazySingleton<_i295.CameraService>(() => _i295.CameraService());
+    gh.lazySingleton<_i665.ConnectivityService>(
+      () => _i665.ConnectivityService(),
+    );
     await gh.factoryAsync<String>(
       () => globalDependencyInjectionModule.deviceID,
       instanceName: 'deviceID',
@@ -159,9 +164,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i706.PremiumUpgradeNavigator>(
       () => _i706.PremiumUpgradeNavigator(router: gh<_i583.GoRouter>()),
     );
-    gh.factory<_i700.SplashNavigator>(
-      () => _i700.SplashNavigator(router: gh<_i583.GoRouter>()),
-    );
     gh.factory<_i491.ReportTranslationResultNavigator>(
       () =>
           _i491.ReportTranslationResultNavigator(router: gh<_i583.GoRouter>()),
@@ -179,6 +181,9 @@ extension GetItInjectableX on _i174.GetIt {
       () =>
           _i826.SettingTranslationVoiceNavigator(router: gh<_i583.GoRouter>()),
     );
+    gh.factory<_i809.SplashNavigator>(
+      () => _i809.SplashNavigator(router: gh<_i583.GoRouter>()),
+    );
     gh.factory<_i863.VoiceNavigator>(
       () => _i863.VoiceNavigator(router: gh<_i583.GoRouter>()),
     );
@@ -189,11 +194,14 @@ extension GetItInjectableX on _i174.GetIt {
         gh<String>(instanceName: 'deviceID'),
       ),
     );
-    gh.lazySingleton<_i712.GlobalViewModel>(
-      () => _i712.GlobalViewModel(gh<_i461.AppLifecycleObserver>()),
-    );
     gh.factory<_i542.CameraViewModel>(
       () => _i542.CameraViewModel(gh<_i295.CameraService>()),
+    );
+    gh.lazySingleton<_i712.GlobalViewModel>(
+      () => _i712.GlobalViewModel(
+        gh<_i461.AppLifecycleObserver>(),
+        gh<_i665.ConnectivityService>(),
+      ),
     );
     gh.singleton<_i361.Dio>(
       () =>
