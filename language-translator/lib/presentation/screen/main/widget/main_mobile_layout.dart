@@ -34,7 +34,10 @@ class MainMobileLayout extends StatelessWidget {
           if (index == 0) {
             context.read<MainNavigator>().goToCamera();
           } else {
-            navigationShell.goBranch(index - 1);
+            context.read<MainNavigator>().goToBranch(
+              navigationShell,
+              index - 1,
+            );
           }
         },
       ),
