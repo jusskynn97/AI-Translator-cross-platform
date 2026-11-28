@@ -1,6 +1,8 @@
+import 'package:ai_language_translator/application/view_model/global_view_model.dart';
 import 'package:ai_language_translator/utility/constant/asset_constant.dart';
 import 'package:ai_language_translator/utility/extension/build_context.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:ai_language_translator/presentation/common/widget/common_button.dart';
 import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
 import 'package:ai_language_translator/presentation/theme/app_text_palette.dart';
@@ -45,7 +47,10 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   final bool centerTitle;
 
-  /// Show online/oflfline status badge
+  /// Whether this screen wants the offline badge feature enabled at all.
+  /// The badge itself is only actually shown when the device is offline
+  /// (see [GlobalViewModel.state.isOnline]) - this flag just lets a screen
+  /// opt out of the feature entirely.
   final bool connectStatus;
 
   final Color? foregroundColor;
@@ -119,27 +124,48 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
                 color: AppColorsPalette.blue50,
                 borderRadius: .all(.circular(9999)),
               ),
-              child: Row(
-                mainAxisSize: .min,
-                children: [
-                  Image.asset(AssetConstant.icon.offline, width: 13),
-                  context.lp(
-                    Row(
-                      children: [
-                        const SizedBox(width: 4),
-                        Text(
-                          context.l10n.offline,
-                          style: AppTypography.regular.copyWith(
-                            fontSize: 8,
-                            color: AppColorsPalette.gray600,
+              child: BlocBuilder<GlobalViewModel, GlobalViewModelState>(
+                buildWhen: (previous, current) =>
+                    previous.isOnline != current.isOnline,
+                builder: (context, state) {
+                  return Row(
+                    mainAxisSize: .min,
+                    children: [
+                      if (state.isOnline)
+                        Container(
+                          width: 10,
+                          height: 10,
+                          decoration: const BoxDecoration(
+                            color: AppColorsPalette.green500,
+                            shape: .circle,
                           ),
-                        ),
-                      ],
-                    ),
+                        )
+                      else
+                        Image.asset(AssetConstant.icon.offline, width: 13),
 
-                    smallMobile: const SizedBox.shrink(),
-                  ),
-                ],
+                      context.lp(
+                        Row(
+                          children: [
+                            const SizedBox(width: 4),
+                            Text(
+                              state.isOnline
+                                  ? context.l10n.online
+                                  : context.l10n.offline,
+                              style: AppTypography.regular.copyWith(
+                                fontSize: 8,
+                                color: state.isOnline
+                                    ? AppColorsPalette.green500
+                                    : AppColorsPalette.gray600,
+                              ),
+                            ),
+                          ],
+                        ),
+
+                        smallMobile: const SizedBox.shrink(),
+                      ),
+                    ],
+                  );
+                },
               ),
             ),
           ),

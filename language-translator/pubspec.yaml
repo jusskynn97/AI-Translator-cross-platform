@@ -33,6 +33,7 @@ dependencies:
   camerawesome: ^2.5.0
   permission_handler: ^12.0.3
   image_picker: ^1.2.3
+  internet_connection_checker: 3.0.1
 
 dev_dependencies:
   flutter_test:

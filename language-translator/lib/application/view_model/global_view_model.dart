@@ -1,4 +1,5 @@
 import 'dart:ui';
+import 'package:ai_language_translator/service/connectivity_service.dart';
 import 'package:ai_language_translator/utility/enumeration/translation_language.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'dart:async';
@@ -11,14 +12,33 @@ part 'global_state.dart';
 
 @lazySingleton
 class GlobalViewModel extends Cubit<GlobalViewModelState> {
-  GlobalViewModel(this._lifecycleObserver)
-    : super(const GlobalViewModelState());
+  GlobalViewModel(this._lifecycleObserver, this._connectivityService)
+    : super(const GlobalViewModelState()) {
+    _observeConnectivity();
+  }
 
   final AppLifecycleObserver _lifecycleObserver;
+  final ConnectivityService _connectivityService;
 
   bool get isPro => state.isPro;
 
   StreamSubscription? _lifecycleSubscription;
+  StreamSubscription<bool>? _connectivitySubscription;
+
+  /// Checks the connection once immediately, then keeps [state.isOnline] in
+  /// sync with the device's real connectivity for as long as the app runs.
+  Future<void> _observeConnectivity() async {
+    emit(state.copyWith(isOnline: await _connectivityService.isOnline));
+
+    _connectivitySubscription?.cancel();
+    _connectivitySubscription = _connectivityService.onStatusChanged.listen((
+      isOnline,
+    ) {
+      if (isOnline != state.isOnline) {
+        emit(state.copyWith(isOnline: isOnline));
+      }
+    });
+  }
 
   /// Initialize global data
   Future<void> initialize() async {
@@ -76,6 +96,7 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
   @override
   Future<void> close() {
     _lifecycleSubscription?.cancel();
+    _connectivitySubscription?.cancel();
     _lifecycleObserver.dispose();
     return super.close();
   }
