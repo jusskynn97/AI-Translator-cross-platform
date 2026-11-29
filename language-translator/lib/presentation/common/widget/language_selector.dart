@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:ai_language_translator/application/view_model/global_view_model.dart';
+import 'package:ai_language_translator/application/view_model/translation_view_model.dart';
 import 'package:ai_language_translator/presentation/common/widget/language_picker_bottom_sheet.dart';
 import 'package:ai_language_translator/presentation/common/widget/language_picker_dropdown.dart';
 import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
@@ -35,8 +35,8 @@ class LanguageSelector extends StatelessWidget {
     final isSource = selectorType == .source;
 
     return BlocSelector<
-      GlobalViewModel,
-      GlobalViewModelState,
+      TranslationViewModel,
+      TranslationState,
       TranslationLanguage?
     >(
       selector: (state) =>
@@ -97,9 +97,9 @@ class LanguageSelector extends StatelessWidget {
     final isSource = selectorType == .source;
 
     if (isSource) {
-      context.read<GlobalViewModel>().setSourceLanguage(language);
+      context.read<TranslationViewModel>().setSourceLanguage(language);
     } else if (language != null) {
-      context.read<GlobalViewModel>().setTargetLanguage(language);
+      context.read<TranslationViewModel>().setTargetLanguage(language);
     }
   }
 }

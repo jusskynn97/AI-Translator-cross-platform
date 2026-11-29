@@ -1,4 +1,4 @@
-import 'package:ai_language_translator/application/view_model/global_view_model.dart';
+import 'package:ai_language_translator/application/view_model/translation_view_model.dart';
 import 'package:ai_language_translator/presentation/common/widget/language_selector.dart';
 import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
 import 'package:ai_language_translator/utility/constant/asset_constant.dart';
@@ -52,7 +52,7 @@ class ChangeLanguageBar extends StatelessWidget {
             shape: const CircleBorder(),
             clipBehavior: .antiAlias,
             child: InkWell(
-              onTap: () => context.read<GlobalViewModel>().swapLanguages(),
+              onTap: () => context.read<TranslationViewModel>().swapLanguages(),
               child: Container(
                 width: context.w(40),
                 height: context.h(40),

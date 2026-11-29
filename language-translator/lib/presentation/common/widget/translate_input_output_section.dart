@@ -10,6 +10,7 @@ class TranslateInputOutputSection extends StatelessWidget {
     required this.onTap,
     required this.onChanged,
     required this.onClear,
+    this.isLoading = false,
     this.isLandscape = false,
   });
 
@@ -17,6 +18,7 @@ class TranslateInputOutputSection extends StatelessWidget {
   final String targetText;
   final bool isLandscape;
   final bool isEditing;
+  final bool isLoading;
   final VoidCallback onTap;
   final ValueChanged<String> onChanged;
   final VoidCallback onClear;
@@ -32,7 +34,11 @@ class TranslateInputOutputSection extends StatelessWidget {
       onClear: onClear,
     );
 
-    final targetPanel = TextInputPanel(languageType: .target, text: targetText);
+    final targetPanel = TextInputPanel(
+      languageType: .target,
+      text: targetText,
+      isLoading: isLoading,
+    );
 
     if (!isLandscape) {
       return Column(spacing: 16, children: [sourcePanel, targetPanel]);

@@ -1,5 +1,5 @@
+import 'package:ai_language_translator/application/view_model/translation_view_model.dart';
 import 'package:ai_language_translator/presentation/common/widget/common_button.dart';
-import 'package:ai_language_translator/presentation/screen/home/view_model/home_view_model.dart';
 import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
 import 'package:ai_language_translator/presentation/theme/app_text_palette.dart';
 import 'package:ai_language_translator/utility/constant/asset_constant.dart';
@@ -32,13 +32,22 @@ class _HomeInputSectionState extends State<HomeInputSection> {
   }
 
   @override
+  void didUpdateWidget(covariant HomeInputSection oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.initialText != oldWidget.initialText &&
+        widget.initialText != _textEditingController.text) {
+      _textEditingController.text = widget.initialText;
+    }
+  }
+
+  @override
   void dispose() {
     _textEditingController.dispose();
     super.dispose();
   }
 
   void _onTextChanged(String value) {
-    context.read<HomeViewModel>().onInputTextChanged(value);
+    context.read<TranslationViewModel>().onInputTextChanged(value);
   }
 
   @override
@@ -113,6 +122,7 @@ class _HomeInputSectionState extends State<HomeInputSection> {
                   width: 14,
                   height: 18,
                 ),
+                // TODO: Handle voice/mic input
                 onPressed: () {},
               ),
               const Spacer(),
@@ -127,6 +137,7 @@ class _HomeInputSectionState extends State<HomeInputSection> {
                   width: 14,
                   height: 18,
                 ),
+                // TODO: Handle copy action
                 onPressed: () {},
               ),
             ],
