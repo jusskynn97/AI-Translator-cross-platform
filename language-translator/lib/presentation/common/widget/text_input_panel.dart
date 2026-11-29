@@ -1,3 +1,4 @@
+import 'package:ai_language_translator/application/view_model/translation_view_model.dart';
 import 'package:ai_language_translator/presentation/common/widget/clickable_text.dart';
 import 'package:ai_language_translator/presentation/common/widget/common_button.dart';
 import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
@@ -6,6 +7,7 @@ import 'package:ai_language_translator/utility/constant/asset_constant.dart';
 import 'package:ai_language_translator/utility/enumeration/language_type.dart';
 import 'package:ai_language_translator/utility/extension/build_context.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 class TextInputPanel extends StatefulWidget {
@@ -17,6 +19,7 @@ class TextInputPanel extends StatefulWidget {
     this.onTap,
     this.onClear,
     this.enabled,
+    this.isLoading = false,
   });
 
   final LanguageType languageType;
@@ -25,6 +28,7 @@ class TextInputPanel extends StatefulWidget {
   final VoidCallback? onTap;
   final VoidCallback? onClear;
   final bool? enabled;
+  final bool isLoading;
 
   @override
   State<TextInputPanel> createState() => _TextInputPanelState();
@@ -56,6 +60,11 @@ class _TextInputPanelState extends State<TextInputPanel> {
   @override
   Widget build(BuildContext context) {
     final isSource = widget.languageType == .source;
+    final translationState = context.watch<TranslationViewModel>().state;
+    final languageName = isSource
+        ? (translationState.sourceLanguage?.displayName ??
+              context.l10n.auto_detect)
+        : translationState.targetLanguage.displayName;
 
     final double maxFieldHeight = context.lp(
       context.h(200),
@@ -77,20 +86,34 @@ class _TextInputPanelState extends State<TextInputPanel> {
             padding: const .symmetric(horizontal: 16.0),
             child: Row(
               mainAxisAlignment: .spaceBetween,
-              crossAxisAlignment: .baseline,
-              textBaseline: .alphabetic,
+              crossAxisAlignment: .center,
               children: [
                 Padding(
                   padding: const .only(top: 14, bottom: 6),
-                  child: Text(
-                    // TODO: Remove mock data
-                    isSource ? 'ENGLISH' : 'VIETNAMESE',
-                    style: AppTypography.semiBold.copyWith(
-                      fontSize: 12,
-                      height: 16 / 12,
-                      wordSpacing: 0.6,
-                      color: AppColorsPalette.gray850,
-                    ),
+                  child: Row(
+                    mainAxisSize: .min,
+                    children: [
+                      Text(
+                        languageName.toUpperCase(),
+                        style: AppTypography.semiBold.copyWith(
+                          fontSize: 12,
+                          height: 16 / 12,
+                          wordSpacing: 0.6,
+                          color: AppColorsPalette.gray850,
+                        ),
+                      ),
+                      if (!isSource && widget.isLoading) ...[
+                        const SizedBox(width: 8),
+                        const SizedBox(
+                          width: 12,
+                          height: 12,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 1.5,
+                            color: AppColorsPalette.blue800,
+                          ),
+                        ),
+                      ],
+                    ],
                   ),
                 ),
                 if (isSource)

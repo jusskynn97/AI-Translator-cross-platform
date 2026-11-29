@@ -11,6 +11,7 @@ class HomeResultSection extends StatelessWidget {
     this.targetText = '',
     required this.showInformationCards,
     this.isEditing = false,
+    this.isLoading = false,
     this.onClearInput,
     this.onEditInput,
     this.onChanged,
@@ -22,6 +23,7 @@ class HomeResultSection extends StatelessWidget {
   final String targetText;
   final bool showInformationCards;
   final bool isEditing;
+  final bool isLoading;
   final VoidCallback? onClearInput;
   final VoidCallback? onEditInput;
   final ValueChanged<String>? onChanged;
@@ -36,6 +38,7 @@ class HomeResultSection extends StatelessWidget {
           sourceText: inputText,
           targetText: targetText,
           isEditing: isEditing,
+          isLoading: isLoading,
           isLandscape: isLandscape,
           onTap: onEditInput ?? () {},
           onChanged: onChanged ?? (_) {},
@@ -51,6 +54,7 @@ class HomeResultSection extends StatelessWidget {
   }
 
   Widget _informationCards(BuildContext context) {
+    // TODO: Replace mock content with real dictionary/example data
     final cards = [
       WordDetailCard(
         title: context.l10n.title_example_card,

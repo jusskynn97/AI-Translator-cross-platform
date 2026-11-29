@@ -1,4 +1,4 @@
-import 'package:ai_language_translator/application/view_model/global_view_model.dart';
+import 'package:ai_language_translator/application/view_model/translation_view_model.dart';
 import 'package:ai_language_translator/presentation/common/widget/default_language_bottom_sheet_view_content.dart';
 import 'package:ai_language_translator/utility/enumeration/translation_language.dart';
 import 'package:flutter/material.dart';
@@ -20,9 +20,9 @@ class _DefaultLanguageBottomSheetState
   @override
   void initState() {
     super.initState();
-    final globalState = context.read<GlobalViewModel>().state;
-    _sourceLanguage = globalState.sourceLanguage ?? .english;
-    _targetLanguage = globalState.targetLanguage;
+    final translationState = context.read<TranslationViewModel>().state;
+    _sourceLanguage = translationState.sourceLanguage ?? .english;
+    _targetLanguage = translationState.targetLanguage;
   }
 
   void _handleSourceChanged(TranslationLanguage language) {

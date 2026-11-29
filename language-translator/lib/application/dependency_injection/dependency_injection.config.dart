@@ -15,8 +15,16 @@ import 'package:ai_language_translator/application/lifecycle/app_lifecycle_obser
     as _i461;
 import 'package:ai_language_translator/application/view_model/global_view_model.dart'
     as _i712;
+import 'package:ai_language_translator/application/view_model/translation_view_model.dart'
+    as _i1015;
+import 'package:ai_language_translator/domain/repository/translation_repository.dart'
+    as _i1051;
 import 'package:ai_language_translator/network/configuration/dio_configuration.dart'
     as _i855;
+import 'package:ai_language_translator/network/data_source/translation_data_source.dart'
+    as _i1039;
+import 'package:ai_language_translator/network/repository_implementation/translation_repository_impl.dart'
+    as _i426;
 import 'package:ai_language_translator/presentation/screen/camera/camera_navigator.dart'
     as _i521;
 import 'package:ai_language_translator/presentation/screen/camera/view_model/camera_view_model.dart'
@@ -39,8 +47,6 @@ import 'package:ai_language_translator/presentation/screen/history_detail/histor
     as _i605;
 import 'package:ai_language_translator/presentation/screen/home/home_navigator.dart'
     as _i145;
-import 'package:ai_language_translator/presentation/screen/home/view_model/home_view_model.dart'
-    as _i634;
 import 'package:ai_language_translator/presentation/screen/main/main_navigator.dart'
     as _i932;
 import 'package:ai_language_translator/presentation/screen/onboarding/onboarding_navigator.dart'
@@ -65,12 +71,12 @@ import 'package:ai_language_translator/presentation/screen/setting_translation_v
     as _i826;
 import 'package:ai_language_translator/presentation/screen/setting_translation_voice/view_model/setting_translation_voice_view_model.dart'
     as _i880;
+import 'package:ai_language_translator/presentation/screen/splash/splash_navigator.dart'
+    as _i809;
 import 'package:ai_language_translator/presentation/screen/voice/view_model/voice_view_model.dart'
     as _i500;
 import 'package:ai_language_translator/presentation/screen/voice/voice_navigator.dart'
     as _i863;
-import 'package:ai_language_translator/presentation/screen/splash/splash_navigator.dart'
-    as _i700;
 import 'package:ai_language_translator/service/camera_service/camera_service.dart'
     as _i295;
 import 'package:dio/dio.dart' as _i361;
@@ -100,7 +106,6 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i98.DocumentationViewModel(),
     );
     gh.factory<_i786.FeedbackViewModel>(() => _i786.FeedbackViewModel());
-    gh.factory<_i634.HomeViewModel>(() => _i634.HomeViewModel());
     gh.factory<_i873.ReportTranslationResultViewModel>(
       () => _i873.ReportTranslationResultViewModel(),
     );
@@ -159,9 +164,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i706.PremiumUpgradeNavigator>(
       () => _i706.PremiumUpgradeNavigator(router: gh<_i583.GoRouter>()),
     );
-    gh.factory<_i700.SplashNavigator>(
-      () => _i700.SplashNavigator(router: gh<_i583.GoRouter>()),
-    );
     gh.factory<_i491.ReportTranslationResultNavigator>(
       () =>
           _i491.ReportTranslationResultNavigator(router: gh<_i583.GoRouter>()),
@@ -178,6 +180,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i826.SettingTranslationVoiceNavigator>(
       () =>
           _i826.SettingTranslationVoiceNavigator(router: gh<_i583.GoRouter>()),
+    );
+    gh.factory<_i809.SplashNavigator>(
+      () => _i809.SplashNavigator(router: gh<_i583.GoRouter>()),
     );
     gh.factory<_i863.VoiceNavigator>(
       () => _i863.VoiceNavigator(router: gh<_i583.GoRouter>()),
@@ -204,6 +209,15 @@ extension GetItInjectableX on _i174.GetIt {
       () =>
           globalDependencyInjectionModule.appDio(gh<_i855.DioConfiguration>()),
       instanceName: 'appDio',
+    );
+    gh.lazySingleton<_i1039.TranslationDataSource>(
+      () => _i1039.TranslationDataSource(gh<_i361.Dio>(instanceName: 'appDio')),
+    );
+    gh.lazySingleton<_i1051.TranslationRepository>(
+      () => _i426.TranslationRepositoryImpl(gh<_i1039.TranslationDataSource>()),
+    );
+    gh.lazySingleton<_i1015.TranslationViewModel>(
+      () => _i1015.TranslationViewModel(gh<_i1051.TranslationRepository>()),
     );
     return this;
   }

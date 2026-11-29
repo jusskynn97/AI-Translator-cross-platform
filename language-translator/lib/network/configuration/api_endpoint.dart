@@ -10,6 +10,8 @@ final class ApiEndpoint {
 
   // TODO: Update token
   static const String refreshToken = '/users/refresh-token/';
+
+  static const String translationText = '/translations/text/';
 }
 
 final class HubEndpoint {
