@@ -17,12 +17,18 @@ import 'package:ai_language_translator/application/view_model/global_view_model.
     as _i712;
 import 'package:ai_language_translator/application/view_model/translation_view_model.dart'
     as _i1015;
+import 'package:ai_language_translator/domain/repository/auth_repository.dart'
+    as _i14;
 import 'package:ai_language_translator/domain/repository/translation_repository.dart'
     as _i1051;
 import 'package:ai_language_translator/network/configuration/dio_configuration.dart'
     as _i855;
+import 'package:ai_language_translator/network/data_source/auth_data_source.dart'
+    as _i467;
 import 'package:ai_language_translator/network/data_source/translation_data_source.dart'
     as _i1039;
+import 'package:ai_language_translator/network/repository_implementation/auth_repository_impl.dart'
+    as _i899;
 import 'package:ai_language_translator/network/repository_implementation/translation_repository_impl.dart'
     as _i426;
 import 'package:ai_language_translator/presentation/screen/camera/camera_navigator.dart'
@@ -51,6 +57,8 @@ import 'package:ai_language_translator/presentation/screen/main/main_navigator.d
     as _i932;
 import 'package:ai_language_translator/presentation/screen/onboarding/onboarding_navigator.dart'
     as _i67;
+import 'package:ai_language_translator/presentation/screen/onboarding/view_model/onboarding_view_model.dart'
+    as _i971;
 import 'package:ai_language_translator/presentation/screen/premium_upgrade/premium_upgrade_navigator.dart'
     as _i706;
 import 'package:ai_language_translator/presentation/screen/report_translation_result/report_translation_result_navigator.dart'
@@ -218,6 +226,9 @@ extension GetItInjectableX on _i174.GetIt {
           globalDependencyInjectionModule.appDio(gh<_i855.DioConfiguration>()),
       instanceName: 'appDio',
     );
+    gh.lazySingleton<_i467.AuthDataSource>(
+      () => _i467.AuthDataSource(gh<_i361.Dio>(instanceName: 'appDio')),
+    );
     gh.lazySingleton<_i1039.TranslationDataSource>(
       () => _i1039.TranslationDataSource(gh<_i361.Dio>(instanceName: 'appDio')),
     );
@@ -226,6 +237,18 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i1015.TranslationViewModel>(
       () => _i1015.TranslationViewModel(gh<_i1051.TranslationRepository>()),
+    );
+    gh.lazySingleton<_i14.AuthRepository>(
+      () => _i899.AuthRepositoryImpl(
+        gh<_i467.AuthDataSource>(),
+        gh<_i460.SharedPreferences>(),
+      ),
+    );
+    gh.factory<_i971.OnboardingViewModel>(
+      () => _i971.OnboardingViewModel(
+        gh<_i14.AuthRepository>(),
+        gh<String>(instanceName: 'deviceID'),
+      ),
     );
     return this;
   }
