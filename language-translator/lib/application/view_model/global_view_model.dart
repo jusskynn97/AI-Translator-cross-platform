@@ -1,6 +1,6 @@
 import 'dart:ui';
 import 'package:ai_language_translator/service/admob/admob_service.dart';
-import 'package:ai_language_translator/service/connectivity_service.dart';
+import 'package:ai_language_translator/service/connectivity_service/connectivity_service.dart';
 import 'package:ai_language_translator/utility/enumeration/translation_language.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

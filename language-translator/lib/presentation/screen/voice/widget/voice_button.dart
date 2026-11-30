@@ -1,3 +1,4 @@
+import 'package:ai_language_translator/application/view_model/translation_view_model.dart';
 import 'package:ai_language_translator/presentation/screen/voice/view_model/voice_view_model.dart';
 import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
 import 'package:ai_language_translator/utility/constant/asset_constant.dart';
@@ -20,6 +21,9 @@ class VoiceButton extends StatelessWidget {
         onTap: () {
           if (isListening) {
             context.read<VoiceViewModel>().stopListening();
+            context.read<TranslationViewModel>().translate(
+              VoiceViewModel.defaultMockTranscript,
+            );
           } else {
             context.read<VoiceViewModel>().startListening();
           }

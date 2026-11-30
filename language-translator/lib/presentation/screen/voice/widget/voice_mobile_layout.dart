@@ -1,3 +1,4 @@
+import 'package:ai_language_translator/application/view_model/translation_view_model.dart';
 import 'package:ai_language_translator/presentation/common/widget/change_language_bar.dart';
 import 'package:ai_language_translator/presentation/common/widget/recent_activity_section.dart';
 import 'package:ai_language_translator/presentation/common/widget/translate_input_output_section.dart';
@@ -28,16 +29,31 @@ class VoiceMobileLayout extends StatelessWidget {
           child: Stack(
             clipBehavior: .none,
             children: [
-              BlocSelector<VoiceViewModel, VoiceState, (ActionStatus, String)>(
-                selector: (state) => (state.actionStatus, state.sourceText),
-                builder: (context, data) {
-                  final (actionStatus, sourceText) = data;
-                  return AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 300),
-                    child: switch (actionStatus) {
-                      .initial || .listening => _buildInitialListening(context),
-                      .loading => _buildLoading(),
-                      _ => _buildResult(context, sourceText: sourceText),
+              BlocSelector<VoiceViewModel, VoiceState, bool>(
+                selector: (state) => state.isListening,
+                builder: (context, isListening) {
+                  return BlocSelector<
+                    TranslationViewModel,
+                    TranslationState,
+                    (ActionStatus, String, String)
+                  >(
+                    selector: (state) =>
+                        (state.actionStatus, state.inputText, state.targetText),
+                    builder: (context, data) {
+                      final (actionStatus, inputText, targetText) = data;
+                      return AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 300),
+                        child: switch ((isListening, actionStatus)) {
+                          (true, _) ||
+                          (_, .initial) => _buildInitialListening(context),
+                          (false, _) => _buildResult(
+                            context,
+                            inputText: inputText,
+                            targetText: targetText,
+                            actionStatus: actionStatus,
+                          ),
+                        },
+                      );
                     },
                   );
                 },
@@ -99,15 +115,16 @@ class VoiceMobileLayout extends StatelessWidget {
     );
   }
 
-  Widget _buildLoading() {
-    return const Center(
-      key: ValueKey('loading'),
-      child: CircularProgressIndicator(),
-    );
-  }
+  Widget _buildResult(
+    BuildContext context, {
+    required String inputText,
+    required String targetText,
+    required ActionStatus actionStatus,
+  }) {
+    final translationViewModel = context.read<TranslationViewModel>();
 
-  Widget _buildResult(BuildContext context, {required String sourceText}) {
     return LayoutBuilder(
+      key: const ValueKey('voice_result'),
       builder: (context, constraints) {
         return SingleChildScrollView(
           child: ConstrainedBox(
@@ -119,37 +136,20 @@ class VoiceMobileLayout extends StatelessWidget {
                 child: Column(
                   children: [
                     const _BarSpacer(),
-                    BlocSelector<
-                      VoiceViewModel,
-                      VoiceState,
-                      ({String sourceText, String targetText, bool isEditing})
-                    >(
-                      selector: (state) => (
-                        sourceText: state.sourceText,
-                        targetText: state.targetText,
-                        isEditing: state.actionStatus == .editing,
-                      ),
-                      builder: (context, data) {
-                        return TranslateInputOutputSection(
-                          sourceText: data.sourceText,
-                          targetText: data.targetText,
-                          isEditing: data.isEditing,
-                          onTap: context.read<VoiceViewModel>().startEditing,
-                          onChanged: context
-                              .read<VoiceViewModel>()
-                              .onSourceTextChanged,
-                          onClear: context.read<VoiceViewModel>().clear,
-                        );
-                      },
+                    TranslateInputOutputSection(
+                      sourceText: inputText,
+                      targetText: targetText,
+                      isEditing: actionStatus == .editing,
+                      isLoading: actionStatus == .loading,
+                      onTap: translationViewModel.editInputText,
+                      onChanged: translationViewModel.onInputTextChanged,
+                      onClear: translationViewModel.clearInputText,
                     ),
 
                     // If the source text is a single word, display detail cards
-                    if (sourceText.isSingleWord) ...[
+                    if (inputText.isSingleWord) ...[
                       const SizedBox(height: 32),
-                      _WordDetailCards(
-                        sourceText: sourceText,
-                        context: context,
-                      ),
+                      _WordDetailCards(sourceText: inputText, context: context),
                     ],
                     const RecentActivitySection(isTablet: false),
                   ],
