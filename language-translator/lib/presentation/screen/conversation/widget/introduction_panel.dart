@@ -3,14 +3,14 @@ import 'package:ai_language_translator/presentation/theme/app_text_palette.dart'
 import 'package:ai_language_translator/utility/constant/asset_constant.dart';
 import 'package:ai_language_translator/utility/extension/build_context.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 class IntroductionPanel extends StatelessWidget {
   const IntroductionPanel({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: .infinity,
+    return RContainer(
       decoration: BoxDecoration(
         color: AppColorsPalette.white,
         border: .all(color: AppColorsPalette.gray250, width: 1),
@@ -27,23 +27,23 @@ class IntroductionPanel extends StatelessWidget {
         children: [
           Image.asset(
             AssetConstant.image.conversationImage,
-            width: context.lp(300, tablet: 300, smallMobile: 250),
+            width: context.lp(300, smallMobile: 250),
           ),
           Padding(
             padding: const .only(left: 35, right: 35, bottom: 24),
             child: Column(
               spacing: 8,
               children: [
-                Text(
+                RText(
                   context.l10n.conversation_mode,
                   style: AppTypography.bold.copyWith(
-                    fontSize: context.lp(28, tablet: 30, smallMobile: 24),
+                    fontSize: 28,
                     height: 34 / 28,
                     color: AppColorsPalette.slate900,
                   ),
                   textAlign: .center,
                 ),
-                Text(
+                RText(
                   context.l10n.conversation_talk_naturally,
                   style: AppTypography.regular.copyWith(
                     fontSize: 14,

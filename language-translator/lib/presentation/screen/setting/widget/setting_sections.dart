@@ -194,13 +194,11 @@ class SettingPrivacySection extends StatelessWidget {
     super.key,
     this.onTermsTap,
     this.onPrivacyTap,
-    this.onRestorePurchaseTap,
     this.onFeedbackTap,
   });
 
   final VoidCallback? onTermsTap;
   final VoidCallback? onPrivacyTap;
-  final VoidCallback? onRestorePurchaseTap;
   final VoidCallback? onFeedbackTap;
 
   @override
@@ -217,11 +215,6 @@ class SettingPrivacySection extends StatelessWidget {
           title: context.l10n.setting_privacy_policy,
           showChevron: true,
           onTap: onPrivacyTap,
-        ),
-        SettingItemTile(
-          title: context.l10n.setting_restore_purchase,
-          showChevron: true,
-          onTap: onRestorePurchaseTap,
         ),
         SettingItemTile(
           title: context.l10n.setting_feedback,

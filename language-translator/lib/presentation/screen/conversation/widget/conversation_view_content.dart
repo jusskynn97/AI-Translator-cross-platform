@@ -1,3 +1,4 @@
+import 'package:ai_language_translator/presentation/common/widget/banner_ad_widget.dart';
 import 'package:ai_language_translator/presentation/common/widget/change_language_bar.dart';
 import 'package:ai_language_translator/presentation/common/widget/common_button.dart';
 import 'package:ai_language_translator/presentation/screen/conversation/conversation_navigator.dart';
@@ -18,15 +19,11 @@ class ConversationViewContent extends StatelessWidget {
     final isLandscape = MediaQuery.orientationOf(context) == .landscape;
 
     return SingleChildScrollView(
-      padding: .only(
-        left: 20,
-        right: 20,
-        top: 24,
-        bottom: MediaQuery.paddingOf(context).bottom + 24,
-      ),
+      padding: const .only(left: 20, right: 20, top: 24, bottom: 40),
       child: Column(
         spacing: 32,
         children: [
+          const BannerAdWidget(adSize: .banner),
           const IntroductionPanel(),
           const ChangeLanguageBar(isConversation: true),
           HowItWorkPanel(isLandscape: isLandscape),

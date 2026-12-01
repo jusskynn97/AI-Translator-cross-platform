@@ -1,3 +1,5 @@
+import 'package:ai_language_translator/application/view_model/global_view_model.dart';
+import 'package:ai_language_translator/presentation/common/widget/banner_ad_widget.dart';
 import 'package:ai_language_translator/presentation/common/widget/change_language_bar.dart';
 import 'package:ai_language_translator/presentation/common/widget/common_app_bar.dart';
 import 'package:ai_language_translator/presentation/screen/camera/camera_navigator.dart';
@@ -30,7 +32,9 @@ class CameraMobileLayout extends StatelessWidget {
             connectStatus: false,
             onBackPressed: () {
               context.read<CameraViewModel>().add(const CameraDisposed());
-              context.read<CameraNavigator>().goBack();
+              context.read<GlobalViewModel>().showInterstitialAd(
+                onDismiss: () => context.read<CameraNavigator>().goBack(),
+              );
             },
             trailingIcon: Image.asset(
               AssetConstant.icon.settingWhite,
@@ -72,7 +76,13 @@ class CameraMobileLayout extends StatelessWidget {
                 child: SafeArea(
                   child: Padding(
                     padding: .symmetric(horizontal: 16, vertical: 12),
-                    child: Center(child: ChangeLanguageBar()),
+                    child: Column(
+                      spacing: 10,
+                      children: [
+                        BannerAdWidget(adSize: .banner),
+                        ChangeLanguageBar(),
+                      ],
+                    ),
                   ),
                 ),
               ),

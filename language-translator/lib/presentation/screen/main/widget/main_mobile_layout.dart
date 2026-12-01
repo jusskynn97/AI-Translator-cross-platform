@@ -7,15 +7,40 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-class MainMobileLayout extends StatelessWidget {
+class MainMobileLayout extends StatefulWidget {
   const MainMobileLayout({super.key, required this.navigationShell});
 
   final StatefulNavigationShell navigationShell;
 
   @override
+  State<MainMobileLayout> createState() => _MainMobileLayoutState();
+}
+
+class _MainMobileLayoutState extends State<MainMobileLayout>
+    with SingleTickerProviderStateMixin {
+  final _mainScaffoldKey = GlobalKey<ScaffoldState>();
+  final ValueNotifier<bool> _isBottomBarVisible = ValueNotifier<bool>(true);
+
+  // Auto reset show BottomBar when change tab
+  @override
+  void didUpdateWidget(covariant MainMobileLayout oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.navigationShell.currentIndex !=
+        widget.navigationShell.currentIndex) {
+      _isBottomBarVisible.value = true;
+    }
+  }
+
+  @override
+  void dispose() {
+    _isBottomBarVisible.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: navigationShell,
+      key: _mainScaffoldKey,
       appBar: CommonAppBar(
         title: context.l10n.app_title,
         logo: Image.asset(AssetConstant.image.logo, width: 32),
@@ -27,19 +52,60 @@ class MainMobileLayout extends StatelessWidget {
           context.read<MainNavigator>().goToSetting();
         },
       ),
-      extendBody: true,
-      bottomNavigationBar: BottomNavBar(
-        currentIndex: navigationShell.currentIndex + 1,
-        onTap: (index) {
-          if (index == 0) {
-            context.read<MainNavigator>().goToCamera();
-          } else {
-            context.read<MainNavigator>().goToBranch(
-              navigationShell,
-              index - 1,
-            );
+      body: NotificationListener<ScrollNotification>(
+        onNotification: (scrollNotification) {
+          if (scrollNotification.metrics.axis != .vertical) {
+            return false;
           }
+
+          if (scrollNotification is UserScrollNotification) {
+            switch (scrollNotification.direction) {
+              case .reverse: // Hide bottom bar
+                if (_isBottomBarVisible.value) {
+                  _isBottomBarVisible.value = false;
+                }
+                break;
+              case .forward: // Show bottom bar
+                if (!_isBottomBarVisible.value) {
+                  _isBottomBarVisible.value = true;
+                }
+                break;
+              case .idle:
+                break;
+            }
+          }
+          return false;
         },
+        child: widget.navigationShell,
+      ),
+      extendBody: true,
+      bottomNavigationBar: ValueListenableBuilder<bool>(
+        valueListenable: _isBottomBarVisible,
+        builder: (context, isVisible, child) {
+          return AnimatedSlide(
+            duration: const Duration(milliseconds: 250),
+            curve: Curves.easeInOut,
+            offset: isVisible ? Offset.zero : const Offset(0, 1.2),
+            child: AnimatedOpacity(
+              duration: const Duration(milliseconds: 200),
+              opacity: isVisible ? 1.0 : 0.0,
+              child: child,
+            ),
+          );
+        },
+        child: BottomNavBar(
+          currentIndex: widget.navigationShell.currentIndex + 1,
+          onTap: (index) {
+            if (index == 0) {
+              context.read<MainNavigator>().goToCamera();
+            } else {
+              context.read<MainNavigator>().goToBranch(
+                widget.navigationShell,
+                index - 1,
+              );
+            }
+          },
+        ),
       ),
     );
   }

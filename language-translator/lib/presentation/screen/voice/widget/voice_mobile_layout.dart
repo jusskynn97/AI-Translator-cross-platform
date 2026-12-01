@@ -1,5 +1,6 @@
 import 'package:ai_language_translator/application/view_model/translation_view_model.dart';
 import 'package:ai_language_translator/presentation/common/widget/change_language_bar.dart';
+import 'package:ai_language_translator/presentation/common/widget/native_ad_widget.dart';
 import 'package:ai_language_translator/presentation/common/widget/recent_activity_section.dart';
 import 'package:ai_language_translator/presentation/common/widget/translate_input_output_section.dart';
 import 'package:ai_language_translator/presentation/common/widget/word_detail_card.dart';
@@ -24,7 +25,15 @@ class VoiceMobileLayout extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
+        const NativeAdWidget(templateType: .small),
         const ListeningTitle(),
+        const RSizedBox(height: 8),
+        Material(
+          elevation: 4,
+          shadowColor: AppColorsPalette.black.withValues(alpha: 0.15),
+          borderRadius: .circular(9999),
+          child: const ChangeLanguageBar(),
+        ),
         Expanded(
           child: Stack(
             clipBehavior: .none,
@@ -57,22 +66,6 @@ class VoiceMobileLayout extends StatelessWidget {
                     },
                   );
                 },
-              ),
-              Align(
-                alignment: .topCenter,
-                child: Column(
-                  mainAxisSize: .min,
-                  children: [
-                    Material(
-                      elevation: 4,
-                      shadowColor: AppColorsPalette.black.withValues(
-                        alpha: 0.15,
-                      ),
-                      borderRadius: .circular(9999),
-                      child: const ChangeLanguageBar(),
-                    ),
-                  ],
-                ),
               ),
             ],
           ),

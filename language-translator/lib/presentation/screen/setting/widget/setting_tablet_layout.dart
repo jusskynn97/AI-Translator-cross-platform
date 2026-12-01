@@ -57,7 +57,6 @@ class _SettingTabletLayoutState extends State<SettingTabletLayout> {
 
     final privacySection = SettingPrivacySection(
       onFeedbackTap: () => navigator.goToFeedback(),
-      onRestorePurchaseTap: () => navigator.goToPremiumUpgrade(),
     );
 
     if (isLandscape) {
