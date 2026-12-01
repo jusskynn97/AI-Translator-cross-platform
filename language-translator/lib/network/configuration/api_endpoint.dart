@@ -12,6 +12,7 @@ final class ApiEndpoint {
   static const String authDevice = '/auth/device/';
   static const String authToken = '/auth/token/';
   static const String refreshToken = '/auth/refresh/';
+  static const String feedback = '/feedbacks/';
 }
 
 final class HubEndpoint {

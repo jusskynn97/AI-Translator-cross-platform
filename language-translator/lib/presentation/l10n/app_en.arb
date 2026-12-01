@@ -255,6 +255,7 @@
   "feedback_button_send": "Send feedback",
   "feedback_button_cancel": "Cancel",
   "feedback_offline": "Offline",
+  "feedback_success": "Thank you for your feedback!",
 
   "camera_permission_title": "Camera Permission Required",
   "camera_permission_description": "Please allow camera access to scan and translate text instantly.",
@@ -264,6 +265,8 @@
   "camera_initializing": "Starting camera...",
   "camera_permission_dialog_title": "Allow Camera Access?",
   "camera_permission_dialog_description": "We need access to your camera to scan and translate text in real-time.",
-  "yes": "Yes",
-  "no": "No"
+  "camera_permission_dialog_yes": "Yes",
+  "camera_permission_dialog_no": "No",
+  "no_internet_connection": "No internet connection",
+  "something_went_wrong": "Something went wrong. Please try again."
 }

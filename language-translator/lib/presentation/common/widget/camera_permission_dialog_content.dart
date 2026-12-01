@@ -98,7 +98,7 @@ class CameraPermissionDialogContent extends StatelessWidget {
                   height: 48,
                   cornerRadius: 14,
                   backgroundColor: AppColorsPalette.blue800,
-                  text: context.l10n.yes,
+                  text: context.l10n.camera_permission_dialog_yes,
                   textStyle: AppTypography.semiBold.copyWith(
                     fontSize: 15,
                     color: AppColorsPalette.white,

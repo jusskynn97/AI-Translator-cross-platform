@@ -91,7 +91,7 @@ class _ToastWidgetState extends State<ToastWidget> {
                   vertical: 12,
                 ),
                 decoration: BoxDecoration(
-                  color: AppColorsPalette.gray300.withValues(alpha: 0.96),
+                  color: AppColorsPalette.slate900.withValues(alpha: 0.96),
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
                     color: accentColor.withValues(alpha: 0.45),
