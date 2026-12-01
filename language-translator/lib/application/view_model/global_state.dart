@@ -6,8 +6,6 @@ final class GlobalViewModelState {
     this.isAdmobReady = false,
     this.errorMessage,
     this.language = .english,
-    this.sourceLanguage,
-    this.targetLanguage = .vietnamese,
     this.isOnboardingCompleted = false,
     this.isNewSession = true,
     this.shouldShowInterstitialAd,
@@ -28,12 +26,6 @@ final class GlobalViewModelState {
 
   /// Locale derived from selected app language.
   Locale get locale => language.locale;
-
-  /// Source language for translation. `null` means Auto-Detect.
-  final TranslationLanguage? sourceLanguage;
-
-  /// Target language for translation.
-  final TranslationLanguage targetLanguage;
 
   /// Check if onboarding has been completed.
   final bool isOnboardingCompleted;
@@ -65,6 +57,7 @@ final class GlobalViewModelState {
     Nullable<String>? errorMessage,
     bool? showInterstitialAd,
     bool? isOnline,
+    Nullable<LanguageType>? speakingLanguageType,
   }) {
     return GlobalViewModelState(
       accountType: accountType ?? this.accountType,
@@ -73,10 +66,6 @@ final class GlobalViewModelState {
           isOnboardingCompleted ?? this.isOnboardingCompleted,
       isNewSession: isNewSession ?? this.isNewSession,
       language: language ?? this.language,
-      sourceLanguage: clearSourceLanguage
-          ? null
-          : (sourceLanguage ?? this.sourceLanguage),
-      targetLanguage: targetLanguage ?? this.targetLanguage,
       shouldShowInterstitialAd: showInterstitialAd,
       errorMessage: errorMessage == null
           ? this.errorMessage

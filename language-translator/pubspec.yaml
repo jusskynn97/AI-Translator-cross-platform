@@ -33,6 +33,10 @@ dependencies:
   camerawesome: ^2.5.0
   permission_handler: ^12.0.3
   image_picker: ^1.2.3
+  path_provider: ^2.1.6
+  audioplayers: ^6.7.1
+  flutter_edge_tts: ^0.0.2
+  flutter_tts: ^4.2.5
   internet_connection_checker: 3.0.1
   google_mobile_ads: ^8.0.0
 
@@ -80,4 +84,3 @@ flutter:
       - asset: asset/font/Inter-LightItalic.ttf
         weight: 300
         style: italic
-

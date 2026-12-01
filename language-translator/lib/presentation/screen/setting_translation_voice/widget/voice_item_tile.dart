@@ -15,6 +15,7 @@ class VoiceItemTile extends StatelessWidget {
     required this.voice,
     required this.isFirst,
     required this.isLast,
+    required this.isSource,
   });
 
   /// The voice selection item represented by this tile
@@ -26,17 +27,27 @@ class VoiceItemTile extends StatelessWidget {
   /// Indicates whether this tile is the last item in the list, used for styling purposes
   final bool isLast;
 
+  /// Whether this is for the source language
+  final bool isSource;
+
   @override
   Widget build(BuildContext context) {
     return BlocSelector<
       SettingTranslationVoiceViewModel,
       SettingTranslationVoiceState,
-      (String, String?)
+      (String?, String?, String?)
     >(
-      selector: (state) => (state.selectedVoiceId, state.playingVoiceId),
+      selector: (state) => (
+        state.selectedSourceVoiceId,
+        state.selectedTargetVoiceId,
+        state.playingVoiceId,
+      ),
       builder: (context, data) {
-        final (selectedVoiceId, playingVoiceId) = data;
-        final isSelected = selectedVoiceId == voice.id;
+        final (selectedSourceVoiceId, selectedTargetVoiceId, playingVoiceId) =
+            data;
+        final isSelected = isSource
+            ? selectedSourceVoiceId == voice.id
+            : selectedTargetVoiceId == voice.id;
         final isPlayingTest = playingVoiceId == voice.id;
 
         return InkWell(
@@ -44,9 +55,17 @@ class VoiceItemTile extends StatelessWidget {
             top: .circular(isFirst ? 24 : 0),
             bottom: .circular(isLast ? 24 : 0),
           ),
-          onTap: () => context
-              .read<SettingTranslationVoiceViewModel>()
-              .selectVoice(voice.id),
+          onTap: () {
+            if (isSource) {
+              context
+                  .read<SettingTranslationVoiceViewModel>()
+                  .selectSourceVoice(voice.id);
+            } else {
+              context
+                  .read<SettingTranslationVoiceViewModel>()
+                  .selectTargetVoice(voice.id);
+            }
+          },
           child: Container(
             padding: const .symmetric(horizontal: 20, vertical: 16),
             decoration: BoxDecoration(

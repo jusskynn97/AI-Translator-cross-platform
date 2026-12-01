@@ -1,9 +1,11 @@
 import 'package:ai_language_translator/presentation/common/widget/common_button.dart';
+import 'package:ai_language_translator/presentation/screen/setting_playback_speed/view_model/setting_playback_speed_view_model.dart';
 import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
 import 'package:ai_language_translator/presentation/theme/app_text_palette.dart';
 import 'package:ai_language_translator/utility/constant/asset_constant.dart';
 import 'package:ai_language_translator/utility/extension/build_context.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 class PlaybackPreviewPanel extends StatelessWidget {
@@ -59,7 +61,7 @@ class PlaybackPreviewPanel extends StatelessWidget {
               iconSpacingFromText: 12,
               cornerRadius: 9999,
               onPressed: () {
-                // TODO: Handle play preview
+                context.read<SettingPlaybackSpeedViewModel>().previewSpeed();
               },
               padding: const .symmetric(horizontal: 36, vertical: 14),
             ),
