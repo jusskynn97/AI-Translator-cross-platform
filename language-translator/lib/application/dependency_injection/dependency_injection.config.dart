@@ -19,16 +19,22 @@ import 'package:ai_language_translator/application/view_model/translation_view_m
     as _i1015;
 import 'package:ai_language_translator/domain/repository/auth_repository.dart'
     as _i14;
+import 'package:ai_language_translator/domain/repository/feedback_repository.dart'
+    as _i976;
 import 'package:ai_language_translator/domain/repository/translation_repository.dart'
     as _i1051;
 import 'package:ai_language_translator/network/configuration/dio_configuration.dart'
     as _i855;
 import 'package:ai_language_translator/network/data_source/auth_data_source.dart'
     as _i467;
+import 'package:ai_language_translator/network/data_source/feedback_data_source.dart'
+    as _i781;
 import 'package:ai_language_translator/network/data_source/translation_data_source.dart'
     as _i1039;
 import 'package:ai_language_translator/network/repository_implementation/auth_repository_impl.dart'
     as _i899;
+import 'package:ai_language_translator/network/repository_implementation/feedback_repository_impl.dart'
+    as _i990;
 import 'package:ai_language_translator/network/repository_implementation/translation_repository_impl.dart'
     as _i426;
 import 'package:ai_language_translator/presentation/screen/camera/camera_navigator.dart'
@@ -115,7 +121,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i98.DocumentationViewModel>(
       () => _i98.DocumentationViewModel(),
     );
-    gh.factory<_i786.FeedbackViewModel>(() => _i786.FeedbackViewModel());
     gh.factory<_i873.ReportTranslationResultViewModel>(
       () => _i873.ReportTranslationResultViewModel(),
     );
@@ -229,6 +234,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i467.AuthDataSource>(
       () => _i467.AuthDataSource(gh<_i361.Dio>(instanceName: 'appDio')),
     );
+    gh.lazySingleton<_i781.FeedbackDataSource>(
+      () => _i781.FeedbackDataSource(gh<_i361.Dio>(instanceName: 'appDio')),
+    );
     gh.lazySingleton<_i1039.TranslationDataSource>(
       () => _i1039.TranslationDataSource(gh<_i361.Dio>(instanceName: 'appDio')),
     );
@@ -244,11 +252,17 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i460.SharedPreferences>(),
       ),
     );
+    gh.lazySingleton<_i976.FeedbackRepository>(
+      () => _i990.FeedbackRepositoryImpl(gh<_i781.FeedbackDataSource>()),
+    );
     gh.factory<_i971.OnboardingViewModel>(
       () => _i971.OnboardingViewModel(
         gh<_i14.AuthRepository>(),
         gh<String>(instanceName: 'deviceID'),
       ),
+    );
+    gh.factory<_i786.FeedbackViewModel>(
+      () => _i786.FeedbackViewModel(gh<_i976.FeedbackRepository>()),
     );
     return this;
   }

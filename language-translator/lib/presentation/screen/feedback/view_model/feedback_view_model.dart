@@ -1,10 +1,13 @@
 import 'package:injectable/injectable.dart';
+import 'package:ai_language_translator/domain/repository/feedback_repository.dart';
 import 'package:ai_language_translator/presentation/common/base/base_view_model.dart';
 import 'package:ai_language_translator/presentation/screen/feedback/view_model/feedback_state.dart';
 
 @injectable
 class FeedbackViewModel extends BaseCubit<FeedbackState> {
-  FeedbackViewModel() : super(const FeedbackState());
+  FeedbackViewModel(this._feedbackRepository) : super(const FeedbackState());
+
+  final FeedbackRepository _feedbackRepository;
 
   void updateFeedback(String text) {
     emit(state.copyWith(feedbackText: text));
@@ -16,8 +19,14 @@ class FeedbackViewModel extends BaseCubit<FeedbackState> {
 
   Future<void> submitFeedback() async {
     if (!state.canSubmit) return;
-    emit(state.copyWith(status: .loading));
-    await Future.delayed(const Duration(milliseconds: 500));
-    emit(state.copyWith(status: .success));
+    await handleCallData(
+      apiCall: _feedbackRepository.sendFeedback(
+        content: state.feedbackText.trim(),
+        email: state.emailText.trim(),
+      ),
+      onSuccess: (_) {
+        emit(state.copyWith(status: .success));
+      },
+    );
   }
 }

@@ -59,7 +59,7 @@ class FeedbackInputCard extends StatelessWidget {
               textAlignVertical: .top,
               style: AppTypography.regular.copyWith(
                 fontSize: 15,
-                color: AppColorsPalette.lavender300,
+                color: AppColorsPalette.black,
               ),
               decoration: InputDecoration(
                 isDense: true,

@@ -13,8 +13,7 @@ final class FeedbackState extends BaseState {
   final String feedbackText;
   final String emailText;
 
-  bool get canSubmit =>
-      feedbackText.trim().isNotEmpty && emailText.trim().isNotEmpty;
+  bool get canSubmit => feedbackText.trim().isNotEmpty;
 
   @override
   FeedbackState copyWith({
