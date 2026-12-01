@@ -9,6 +9,7 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+
 import 'package:ai_language_translator/application/dependency_injection/dependency_injection.dart'
     as _i1061;
 import 'package:ai_language_translator/application/lifecycle/app_lifecycle_observer.dart'
@@ -85,10 +86,12 @@ import 'package:ai_language_translator/presentation/screen/voice/view_model/voic
     as _i500;
 import 'package:ai_language_translator/presentation/screen/voice/voice_navigator.dart'
     as _i863;
+import 'package:ai_language_translator/service/admob/admob_service.dart'
+    as _i787;
 import 'package:ai_language_translator/service/camera_service/camera_service.dart'
     as _i295;
 import 'package:ai_language_translator/service/connectivity_service/connectivity_service.dart'
-    as _i342;
+    as _i192;
 import 'package:dio/dio.dart' as _i361;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:go_router/go_router.dart' as _i583;
@@ -135,20 +138,18 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i461.AppLifecycleObserver>(
       () => _i461.AppLifecycleObserver(),
     );
+    gh.lazySingleton<_i787.AdmobService>(
+      () => _i787.AdmobService(),
+      dispose: (i) => i.dispose(),
+    );
     gh.lazySingleton<_i295.CameraService>(() => _i295.CameraService());
-    gh.lazySingleton<_i342.ConnectivityService>(
-      () => _i342.ConnectivityService(),
+    gh.lazySingleton<_i192.ConnectivityService>(
+      () => _i192.ConnectivityService(),
     );
     await gh.factoryAsync<String>(
       () => globalDependencyInjectionModule.deviceID,
       instanceName: 'deviceID',
       preResolve: true,
-    );
-    gh.lazySingleton<_i712.GlobalViewModel>(
-      () => _i712.GlobalViewModel(
-        gh<_i461.AppLifecycleObserver>(),
-        gh<_i342.ConnectivityService>(),
-      ),
     );
     gh.factory<_i521.CameraNavigator>(
       () => _i521.CameraNavigator(router: gh<_i583.GoRouter>()),
@@ -211,6 +212,13 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i460.SharedPreferences>(),
         gh<_i655.PackageInfo>(),
         gh<String>(instanceName: 'deviceID'),
+      ),
+    );
+    gh.lazySingleton<_i712.GlobalViewModel>(
+      () => _i712.GlobalViewModel(
+        gh<_i461.AppLifecycleObserver>(),
+        gh<_i192.ConnectivityService>(),
+        gh<_i787.AdmobService>(),
       ),
     );
     gh.factory<_i542.CameraViewModel>(

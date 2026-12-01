@@ -1,5 +1,7 @@
 import 'dart:io' show Platform;
 
+import 'package:flutter/foundation.dart';
+
 /// This class contains all the application keys
 class AppKeys {
   const AppKeys._();
@@ -17,14 +19,57 @@ final class _IAP {
 /// AdMob keys
 final class _AdMob {
   const _AdMob();
-  // TODO: Replace with real ad ids.
+
+  String _adUnit({required String prod, required String test}) =>
+      kDebugMode ? test : prod;
+
   String get banner => Platform.isIOS
-      ? 'ca-app-pub-3940256099942544/2435281174'
-      : 'ca-app-pub-3940256099942544/9214589741';
+      ? _adUnit(
+          prod: 'ca-app-pub-3940256099942544/2435281174',
+          test: 'ca-app-pub-3940256099942544/2435281174',
+        )
+      : _adUnit(
+          prod: 'ca-app-pub-3940256099942544/9214589741',
+          test: 'ca-app-pub-3940256099942544/9214589741',
+        );
+
   String get interstitial => Platform.isIOS
-      ? 'ca-app-pub-3940256099942544/4411468910'
-      : 'ca-app-pub-3940256099942544/1033173712';
+      ? _adUnit(
+          prod: 'ca-app-pub-3940256099942544/4411468910',
+          test: 'ca-app-pub-3940256099942544/4411468910',
+        )
+      : _adUnit(
+          prod: 'ca-app-pub-3940256099942544/1033173712',
+          test: 'ca-app-pub-3940256099942544/1033173712',
+        );
+
   String get appOpen => Platform.isIOS
-      ? 'ca-app-pub-3940256099942544/5575463023'
-      : 'ca-app-pub-3940256099942544/9257395921';
+      ? _adUnit(
+          prod: 'ca-app-pub-3940256099942544/5575463023',
+          test: 'ca-app-pub-3940256099942544/5575463023',
+        )
+      : _adUnit(
+          prod: 'ca-app-pub-3940256099942544/9257395921',
+          test: 'ca-app-pub-3940256099942544/9257395921',
+        );
+
+  String get reward => Platform.isIOS
+      ? _adUnit(
+          prod: 'ca-app-pub-3940256099942544/1712485313',
+          test: 'ca-app-pub-3940256099942544/1712485313',
+        )
+      : _adUnit(
+          prod: 'ca-app-pub-3940256099942544/5224354917',
+          test: 'ca-app-pub-3940256099942544/5224354917',
+        );
+
+  String get native => Platform.isIOS
+      ? _adUnit(
+          prod: 'ca-app-pub-3940256099942544/3986624511',
+          test: 'ca-app-pub-3940256099942544/3986624511',
+        )
+      : _adUnit(
+          prod: 'ca-app-pub-3940256099942544/2247696110',
+          test: 'ca-app-pub-3940256099942544/2247696110',
+        );
 }
