@@ -10,6 +10,7 @@ final class TranslationState extends BaseState {
     this.inputText = '',
     this.targetText = '',
     this.translationResult,
+    this.speakingLanguageType,
   });
 
   /// Source language for translation. `null` means Auto-Detect.
@@ -30,6 +31,14 @@ final class TranslationState extends BaseState {
   /// The full translation result domain model.
   final TranslationResult? translationResult;
 
+  /// Which [LanguageType] panel is currently speaking via TTS, if any.
+  /// `null` means nothing is speaking.
+  final LanguageType? speakingLanguageType;
+
+  /// Whether the given [languageType] panel is currently speaking.
+  bool isSpeaking(LanguageType languageType) =>
+      speakingLanguageType == languageType;
+
   @override
   TranslationState copyWith({
     ViewStatus? status,
@@ -41,6 +50,7 @@ final class TranslationState extends BaseState {
     String? inputText,
     String? targetText,
     Nullable<TranslationResult>? translationResult,
+    Nullable<LanguageType>? speakingLanguageType,
   }) {
     return TranslationState(
       status: status ?? this.status,
@@ -57,6 +67,9 @@ final class TranslationState extends BaseState {
       translationResult: translationResult == null
           ? this.translationResult
           : translationResult.value,
+      speakingLanguageType: speakingLanguageType == null
+          ? this.speakingLanguageType
+          : speakingLanguageType.value,
     );
   }
 }

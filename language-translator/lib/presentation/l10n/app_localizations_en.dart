@@ -617,6 +617,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feedback_offline => 'Offline';
 
   @override
+  String get feedback_success => 'Thank you for your feedback!';
+
+  @override
   String get camera_permission_title => 'Camera Permission Required';
 
   @override
@@ -643,8 +646,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'We need access to your camera to scan and translate text in real-time.';
 
   @override
-  String get yes => 'Yes';
+  String get camera_permission_dialog_yes => 'Yes';
 
   @override
-  String get no => 'No';
+  String get camera_permission_dialog_no => 'No';
+
+  @override
+  String get no_internet_connection => 'No internet connection';
+
+  @override
+  String get something_went_wrong => 'Something went wrong. Please try again.';
 }

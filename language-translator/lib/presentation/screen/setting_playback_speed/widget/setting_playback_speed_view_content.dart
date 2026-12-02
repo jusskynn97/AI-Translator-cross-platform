@@ -1,5 +1,6 @@
 import 'package:ai_language_translator/presentation/common/widget/common_button.dart';
 import 'package:ai_language_translator/presentation/screen/setting_playback_speed/setting_playback_speed_navigator.dart';
+import 'package:ai_language_translator/presentation/screen/setting_playback_speed/view_model/setting_playback_speed_view_model.dart';
 import 'package:ai_language_translator/presentation/screen/setting_playback_speed/widget/playback_preview_panel.dart';
 import 'package:ai_language_translator/presentation/screen/setting_playback_speed/widget/playback_speed_selector.dart';
 import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
@@ -57,7 +58,13 @@ class _BottomButtons extends StatelessWidget {
           CommonButton.filled(
             text: context.l10n.setting_save_speed,
             onPressed: () {
-              // TODO: Handle save speed
+              context.read<SettingPlaybackSpeedViewModel>().saveSpeed().then((
+                _,
+              ) {
+                if (context.mounted) {
+                  context.read<SettingPlaybackSpeedNavigator>().goBack();
+                }
+              });
             },
             cornerRadius: 16,
             width: .infinity,

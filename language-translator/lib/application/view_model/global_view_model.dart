@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:ai_language_translator/service/admob/admob_service.dart';
 import 'package:ai_language_translator/service/connectivity_service/connectivity_service.dart';
 import 'package:ai_language_translator/utility/enumeration/translation_language.dart';
+import 'package:ai_language_translator/utility/enumeration/language_type.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
@@ -30,6 +31,7 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
   bool get isPro => state.isPro;
 
   StreamSubscription? _lifecycleSubscription;
+
   StreamSubscription<bool>? _connectivitySubscription;
 
   /// Checks the connection once immediately, then keeps [state.isOnline] in
@@ -77,32 +79,6 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
   /// Set account type
   void setAccountType(AccessLevel accessLevel) {
     emit(state.copyWith(accountType: accessLevel));
-  }
-
-  /// Set source language for translation. Pass `null` for Auto-Detect.
-  void setSourceLanguage(TranslationLanguage? language) {
-    if (language == null) {
-      emit(state.copyWith(clearSourceLanguage: true));
-    } else {
-      emit(state.copyWith(sourceLanguage: language));
-    }
-  }
-
-  /// Set target language for translation.
-  void setTargetLanguage(TranslationLanguage language) {
-    emit(state.copyWith(targetLanguage: language));
-  }
-
-  /// Swap source and target languages.
-  void swapLanguages() {
-    final currentSource = state.sourceLanguage;
-    final currentTarget = state.targetLanguage;
-    emit(
-      state.copyWith(
-        sourceLanguage: currentTarget,
-        targetLanguage: currentSource ?? .english,
-      ),
-    );
   }
 
   /// Mark the session as old (no longer a new session)

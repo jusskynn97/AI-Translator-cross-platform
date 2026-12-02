@@ -1150,6 +1150,12 @@ abstract class AppLocalizations {
   /// **'Offline'**
   String get feedback_offline;
 
+  /// No description provided for @feedback_success.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for your feedback!'**
+  String get feedback_success;
+
   /// No description provided for @camera_permission_title.
   ///
   /// In en, this message translates to:
@@ -1198,17 +1204,29 @@ abstract class AppLocalizations {
   /// **'We need access to your camera to scan and translate text in real-time.'**
   String get camera_permission_dialog_description;
 
-  /// No description provided for @yes.
+  /// No description provided for @camera_permission_dialog_yes.
   ///
   /// In en, this message translates to:
   /// **'Yes'**
-  String get yes;
+  String get camera_permission_dialog_yes;
 
-  /// No description provided for @no.
+  /// No description provided for @camera_permission_dialog_no.
   ///
   /// In en, this message translates to:
   /// **'No'**
-  String get no;
+  String get camera_permission_dialog_no;
+
+  /// No description provided for @no_internet_connection.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection'**
+  String get no_internet_connection;
+
+  /// No description provided for @something_went_wrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get something_went_wrong;
 }
 
 class _AppLocalizationsDelegate
