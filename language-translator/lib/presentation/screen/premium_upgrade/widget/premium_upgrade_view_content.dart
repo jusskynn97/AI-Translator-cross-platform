@@ -1,3 +1,4 @@
+import 'package:ai_language_translator/application/view_model/global_view_model.dart';
 import 'package:ai_language_translator/presentation/common/widget/common_app_bar.dart';
 import 'package:ai_language_translator/presentation/screen/premium_upgrade/premium_upgrade_navigator.dart';
 import 'package:ai_language_translator/presentation/screen/premium_upgrade/widget/premium_upgrade_mobile_layout.dart';
@@ -19,7 +20,9 @@ class PremiumUpgradeViewContent extends StatelessWidget {
         centerTitle: true,
         connectStatus: false,
         onTrailingPressed: () {
-          context.read<PremiumUpgradeNavigator>().goToHome();
+          context.read<GlobalViewModel>().showInterstitialAd(
+            onDismiss: () => context.read<PremiumUpgradeNavigator>().goToHome(),
+          );
         },
         trailingIcon: SizedBox(
           width: 32,

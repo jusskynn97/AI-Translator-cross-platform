@@ -60,6 +60,22 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
     }
   }
 
+  /// Sync the user's Pro status from the user profile API into global state.
+  void updateAccountType(bool isPro) {
+    final level = isPro ? AccessLevel.pro : AccessLevel.free;
+    if (state.accountType != level) {
+      _admobService.updateProStatus(isPro);
+      emit(state.copyWith(accountType: level));
+      // If user just became Pro, stop observing lifecycle for app-open ads.
+      if (isPro) {
+        _lifecycleSubscription?.cancel();
+      } else {
+        // If user reverted to Free (e.g. subscription expired), restart.
+        _startAppOpenAdLifecycle();
+      }
+    }
+  }
+
   /// Set account type
   void setAccountType(AccessLevel accessLevel) {
     emit(state.copyWith(accountType: accessLevel));

@@ -1,4 +1,5 @@
 import 'package:ai_language_translator/application/view_model/translation_view_model.dart';
+import 'package:ai_language_translator/presentation/common/widget/banner_ad_widget.dart';
 import 'package:ai_language_translator/presentation/common/widget/change_language_bar.dart';
 import 'package:ai_language_translator/presentation/screen/home/widget/home_input_section.dart';
 import 'package:ai_language_translator/presentation/screen/home/widget/home_recent_activity_section.dart';
@@ -35,6 +36,8 @@ class HomeTabletLayout extends StatelessWidget {
                   child: Column(
                     mainAxisSize: .max,
                     children: [
+                      const BannerAdWidget(adSize: .leaderboard),
+                      const RSizedBox(height: 16),
                       BlocSelector<
                         TranslationViewModel,
                         TranslationState,

@@ -1,5 +1,6 @@
 import 'package:ai_language_translator/application/view_model/translation_view_model.dart';
 import 'package:ai_language_translator/presentation/common/widget/default_language_bottom_sheet.dart';
+import 'package:ai_language_translator/presentation/common/widget/native_ad_widget.dart';
 import 'package:ai_language_translator/presentation/screen/setting/setting_navigator.dart';
 import 'package:ai_language_translator/presentation/screen/setting/view_model/setting_state.dart';
 import 'package:ai_language_translator/presentation/screen/setting/view_model/setting_view_model.dart';
@@ -28,6 +29,7 @@ class _SettingMobileLayoutState extends State<SettingMobileLayout> {
 
     return Column(
       crossAxisAlignment: .start,
+      spacing: 24,
       children: [
         SettingTranslationSection(
           autoDetect: _autoDetect,
@@ -42,7 +44,7 @@ class _SettingMobileLayoutState extends State<SettingMobileLayout> {
           },
         ),
 
-        const SizedBox(height: 24),
+        const NativeAdWidget(templateType: .medium),
 
         SettingHistorySyncSection(
           autoSaveHistory: _autoSaveHistory,
@@ -88,20 +90,11 @@ class _SettingMobileLayoutState extends State<SettingMobileLayout> {
           },
         ),
 
-        const SizedBox(height: 24),
-
         SettingOfflineSection(
           downloadWifiOnly: _downloadWifiOnly,
           onDownloadWifiOnlyChanged: (val) =>
               setState(() => _downloadWifiOnly = val),
           onManageOfflinePacksTap: () => navigator.goToSettingOfflinePackage(),
-        ),
-
-        const SizedBox(height: 24),
-
-        SettingPrivacySection(
-          onFeedbackTap: () => navigator.goToFeedback(),
-          onRestorePurchaseTap: () => navigator.goToPremiumUpgrade(),
         ),
 
         const SizedBox(height: 32),

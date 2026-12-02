@@ -227,7 +227,6 @@ class _NativeAdWidgetState extends State<NativeAdWidget> {
     return NativeTemplateStyle(
       templateType: widget.templateType,
       mainBackgroundColor: AppColorsPalette.white,
-      cornerRadius: 12.0,
       callToActionTextStyle: NativeTemplateTextStyle(
         textColor: AppColorsPalette.white,
         backgroundColor: AppColorsPalette.blue600,

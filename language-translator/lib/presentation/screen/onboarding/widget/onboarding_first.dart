@@ -23,7 +23,7 @@ class OnboardingFirst extends StatelessWidget {
         Align(
           alignment: .topRight,
           child: Padding(
-            padding: const .only(top: 20, right: 20),
+            padding: const .only(right: 20),
             child: TextButton(
               onPressed: () {
                 context.read<OnboardingNavigator>().goToPremiumUpgrade();

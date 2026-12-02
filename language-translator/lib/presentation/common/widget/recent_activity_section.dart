@@ -47,7 +47,7 @@ class RecentActivitySection extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: .stretch,
                 spacing: 8,
-                children: List.generate(2, (index) => index).map((item) {
+                children: List.generate(4, (index) => index).map((item) {
                   return Expanded(
                     // TODO: Remove mock data
                     child: ActivityItem(
@@ -66,7 +66,7 @@ class RecentActivitySection extends StatelessWidget {
             Column(
               mainAxisSize: .min,
               spacing: 8,
-              children: List.generate(2, (index) => index).map((item) {
+              children: List.generate(4, (index) => index).map((item) {
                 // TODO: Remove mock data
                 return ActivityItem(
                   isFavorite: false,
