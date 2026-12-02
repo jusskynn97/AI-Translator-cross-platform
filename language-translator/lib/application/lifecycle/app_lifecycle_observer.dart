@@ -29,7 +29,7 @@ class AppLifecycleObserver with WidgetsBindingObserver {
     if (_isFlowLocked) return false;
     bool isDialogOpen = false;
     RouterKey.rootNavigatorKey.currentState?.popUntil((route) {
-      if (route is ModalRoute) {
+      if (route is PopupRoute) {
         isDialogOpen = true;
       }
       return true;

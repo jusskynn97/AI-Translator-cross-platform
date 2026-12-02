@@ -13,7 +13,24 @@ class AppKeys {
 /// In App Purchase keys
 final class _IAP {
   const _IAP();
-  final String pro = 'com.duydt.guitarlearning.iap.pro';
+
+  // Base group subscription ID in App Store & Google Play
+  final String baseGroup = 'com.hikoni.ailanguagetranslator.iap.premium';
+
+  // Product IDs for iOS
+  String get monthly => '$baseGroup.monthly';
+  String get yearly => '$baseGroup.yearly';
+
+  // Base plan IDs for Android Google Play Console
+  String get androidMonthlyPlanId => 'monthly';
+  String get androidYearlyPlanId => 'yearly';
+
+  Set<String> get productIds {
+    if (Platform.isAndroid) {
+      return {baseGroup};
+    }
+    return {monthly, yearly};
+  }
 }
 
 /// AdMob keys

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
 import 'package:ai_language_translator/presentation/theme/app_text_palette.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 class ToastWidget extends StatefulWidget {
   final String message;
@@ -71,7 +72,7 @@ class _ToastWidgetState extends State<ToastWidget> {
   Widget build(BuildContext context) {
     final accentColor = widget.isErrorMessage
         ? AppColorsPalette.red200
-        : AppColorsPalette.green500;
+        : AppColorsPalette.black;
 
     return SafeArea(
       bottom: false,
@@ -116,9 +117,10 @@ class _ToastWidgetState extends State<ToastWidget> {
                     ),
                     const SizedBox(width: 10),
                     Flexible(
-                      child: Text(
+                      child: RText(
                         widget.message,
                         style: AppTypography.medium.copyWith(
+                          fontSize: 16,
                           color: AppColorsPalette.white,
                           height: 20 / 14,
                           decoration: .none,
