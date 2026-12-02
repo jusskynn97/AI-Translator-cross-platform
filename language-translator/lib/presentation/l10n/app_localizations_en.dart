@@ -88,6 +88,22 @@ class AppLocalizationsEn extends AppLocalizations {
       'Subscriptions renew automatically unless canceled. Manage your subscription through the App Store or Google Play.';
 
   @override
+  String get premium_upgrade_payment_success =>
+      'Payment successful! Your account has been upgraded to Pro.';
+
+  @override
+  String get premium_upgrade_restore_success =>
+      'Restore successful! Your account has been upgraded to Pro.';
+
+  @override
+  String get premium_upgrade_payment_fail =>
+      'Payment failed. Please try again or contact support.';
+
+  @override
+  String get premium_upgrade_restore_fail =>
+      'No active subscription found to restore.';
+
+  @override
   String get onboarding_skip => 'Skip';
 
   @override

@@ -14,6 +14,9 @@ abstract final class AppTheme {
       ),
       appBarTheme: const AppBarTheme(scrolledUnderElevation: 0),
       scaffoldBackgroundColor: AppColorsPalette.gray50,
+      progressIndicatorTheme: const ProgressIndicatorThemeData(
+        color: AppColorsPalette.blue400,
+      ),
     );
   }
 }

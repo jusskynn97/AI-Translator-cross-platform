@@ -238,6 +238,30 @@ abstract class AppLocalizations {
   /// **'Subscriptions renew automatically unless canceled. Manage your subscription through the App Store or Google Play.'**
   String get premium_upgrade_desc_subscriptions;
 
+  /// No description provided for @premium_upgrade_payment_success.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment successful! Your account has been upgraded to Pro.'**
+  String get premium_upgrade_payment_success;
+
+  /// No description provided for @premium_upgrade_restore_success.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore successful! Your account has been upgraded to Pro.'**
+  String get premium_upgrade_restore_success;
+
+  /// No description provided for @premium_upgrade_payment_fail.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment failed. Please try again or contact support.'**
+  String get premium_upgrade_payment_fail;
+
+  /// No description provided for @premium_upgrade_restore_fail.
+  ///
+  /// In en, this message translates to:
+  /// **'No active subscription found to restore.'**
+  String get premium_upgrade_restore_fail;
+
   /// No description provided for @onboarding_skip.
   ///
   /// In en, this message translates to:

@@ -27,7 +27,11 @@
   "premium_upgrade_button_terms": "Terms",
   "premium_upgrade_button_privacy": "Privacy",
   "premium_upgrade_desc_subscriptions": "Subscriptions renew automatically unless canceled. Manage your subscription through the App Store or Google Play.",
-  
+  "premium_upgrade_payment_success": "Payment successful! Your account has been upgraded to Pro.",
+  "premium_upgrade_restore_success": "Restore successful! Your account has been upgraded to Pro.",
+  "premium_upgrade_payment_fail": "Payment failed. Please try again or contact support.",
+  "premium_upgrade_restore_fail": "No active subscription found to restore.",
+
   "onboarding_skip": "Skip",
   "onboarding_welcome": "Welcome to \n AI Language Translator",
   "onboarding_introduce": "Experience seamless communication across borders with high-precision AI translation for professionals and travelers.",
