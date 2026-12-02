@@ -115,10 +115,14 @@ class SettingHistorySyncSection extends StatelessWidget {
 class SettingSpeechAudioSection extends StatelessWidget {
   const SettingSpeechAudioSection({
     super.key,
+    required this.voiceLabel,
+    required this.speedLabel,
     this.onTranslationVoiceTap,
     this.onPlaybackSpeedTap,
   });
 
+  final String? voiceLabel;
+  final String? speedLabel;
   final VoidCallback? onTranslationVoiceTap;
   final VoidCallback? onPlaybackSpeedTap;
 
@@ -129,15 +133,13 @@ class SettingSpeechAudioSection extends StatelessWidget {
       children: [
         SettingItemTile(
           title: context.l10n.setting_translation_voice,
-          // TODO: Hardcoded text, replace with dynamic data
-          valueText: 'Emma (UK)',
+          valueText: voiceLabel,
           showChevron: true,
           onTap: onTranslationVoiceTap,
         ),
         SettingItemTile(
           title: context.l10n.setting_playback_speed,
-          // TODO: Hardcoded text, replace with dynamic data
-          valueText: '1.0x',
+          valueText: speedLabel,
           showChevron: true,
           onTap: onPlaybackSpeedTap,
         ),

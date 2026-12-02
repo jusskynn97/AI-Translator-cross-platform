@@ -1,8 +1,12 @@
+import 'package:ai_language_translator/domain/model/voice_selection_item.dart';
 import 'package:ai_language_translator/presentation/common/widget/common_button.dart';
 import 'package:ai_language_translator/presentation/screen/setting_translation_voice/setting_translation_voice_navigator.dart';
+import 'package:ai_language_translator/presentation/screen/setting_translation_voice/view_model/setting_translation_voice_state.dart';
+import 'package:ai_language_translator/presentation/screen/setting_translation_voice/view_model/setting_translation_voice_view_model.dart';
 import 'package:ai_language_translator/presentation/screen/setting_translation_voice/widget/voice_selection_section.dart';
 import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
 import 'package:ai_language_translator/presentation/theme/app_text_palette.dart';
+import 'package:ai_language_translator/utility/enumeration/translation_language.dart';
 import 'package:ai_language_translator/utility/extension/build_context.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -33,7 +37,37 @@ class SettingTranslationVoiceViewContent extends StatelessWidget {
               ),
               const SizedBox(height: 32),
 
-              const VoiceSelectionSection(),
+              BlocSelector<
+                SettingTranslationVoiceViewModel,
+                SettingTranslationVoiceState,
+                (
+                  TranslationLanguage?,
+                  TranslationLanguage?,
+                  List<VoiceSelectionItem>,
+                  List<VoiceSelectionItem>,
+                )
+              >(
+                selector: (state) => (
+                  state.sourceLanguage,
+                  state.targetLanguage,
+                  state.sourceVoices,
+                  state.targetVoices,
+                ),
+                builder: (context, state) {
+                  final (
+                    sourceLanguage,
+                    targetLanguage,
+                    sourceVoices,
+                    targetVoices,
+                  ) = state;
+                  return VoiceSelectionSection(
+                    sourceLanguage: sourceLanguage,
+                    targetLanguage: targetLanguage,
+                    sourceVoices: sourceVoices,
+                    targetVoices: targetVoices,
+                  );
+                },
+              ),
 
               Center(child: _buildBottomButtons(context)),
             ],
@@ -51,7 +85,9 @@ class SettingTranslationVoiceViewContent extends StatelessWidget {
         children: [
           CommonButton.filled(
             text: context.l10n.setting_save_voice,
-            onPressed: () {},
+            onPressed: () {
+              context.read<SettingTranslationVoiceNavigator>().goBack();
+            },
             cornerRadius: 16,
             width: .infinity,
           ),

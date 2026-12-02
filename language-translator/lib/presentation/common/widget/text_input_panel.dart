@@ -199,19 +199,11 @@ class _TextInputPanelState extends State<TextInputPanel> {
                         },
                       ),
 
-                      CommonButton.outline(
-                        width: 30,
-                        height: 30,
-                        padding: .zero,
-                        borderColor: AppColorsPalette.transparent,
-                        borderWidth: 0,
-                        leadingIcon: Image.asset(
-                          AssetConstant.icon.soundBlue,
-                          width: 15,
-                        ),
-                        onPressed: () {
-                          // TODO: Handle sound action
-                        },
+                      _SoundButton(
+                        languageType: widget.languageType,
+                        text: widget.text,
+                        iconAsset: AssetConstant.icon.soundBlue,
+                        indicatorColor: AppColorsPalette.blue800,
                       ),
                       const Spacer(),
                       CommonButton.outline(
@@ -245,25 +237,65 @@ class _TextInputPanelState extends State<TextInputPanel> {
                         },
                       ),
 
-                      CommonButton.outline(
-                        width: 30,
-                        height: 30,
-                        padding: .zero,
-                        borderColor: AppColorsPalette.transparent,
-                        borderWidth: 0,
-                        leadingIcon: Image.asset(
-                          AssetConstant.icon.soundGray,
-                          width: 15,
-                        ),
-                        onPressed: () {
-                          // TODO: Handle copy action
-                        },
+                      _SoundButton(
+                        languageType: widget.languageType,
+                        text: widget.text,
+                        iconAsset: AssetConstant.icon.soundGray,
+                        indicatorColor: AppColorsPalette.gray500,
                       ),
                     ],
             ),
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Speaker button that plays [text] aloud through [TranslationViewModel], which is
+/// the only thing here that talks to the TTS service.
+class _SoundButton extends StatelessWidget {
+  const _SoundButton({
+    required this.languageType,
+    required this.text,
+    required this.iconAsset,
+    required this.indicatorColor,
+  });
+
+  final LanguageType languageType;
+  final String? text;
+  final String iconAsset;
+  final Color indicatorColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<TranslationViewModel, TranslationState>(
+      buildWhen: (previous, current) =>
+          previous.isSpeaking(languageType) != current.isSpeaking(languageType),
+      builder: (context, state) {
+        final isSpeaking = state.isSpeaking(languageType);
+        return CommonButton.outline(
+          width: 30,
+          height: 30,
+          padding: .zero,
+          borderColor: AppColorsPalette.transparent,
+          borderWidth: 0,
+          leadingIcon: isSpeaking
+              ? SizedBox(
+                  width: 15,
+                  height: 15,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: indicatorColor,
+                  ),
+                )
+              : Image.asset(iconAsset, width: 15),
+          onPressed: () => context.read<TranslationViewModel>().toggleSpeak(
+            text,
+            languageType,
+          ),
+        );
+      },
     );
   }
 }

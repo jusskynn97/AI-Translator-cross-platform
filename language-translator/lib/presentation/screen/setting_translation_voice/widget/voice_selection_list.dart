@@ -9,6 +9,7 @@ class VoiceSelectionList extends StatelessWidget {
     super.key,
     required this.title,
     required this.voices,
+    required this.isSource,
   });
 
   /// Title of the voice selection list, e.g., "ENGLISH VOICES" or "VIETNAMESE VOICES"
@@ -16,6 +17,9 @@ class VoiceSelectionList extends StatelessWidget {
 
   /// List of voices to display in the selection list
   final List<VoiceSelectionItem> voices;
+
+  /// Whether this list is for the source language (true) or target language (false)
+  final bool isSource;
 
   @override
   Widget build(BuildContext context) {
@@ -53,6 +57,7 @@ class VoiceSelectionList extends StatelessWidget {
                   voice: voices[i],
                   isFirst: i == 0,
                   isLast: i == voices.length - 1,
+                  isSource: isSource,
                 ),
               ],
             ],

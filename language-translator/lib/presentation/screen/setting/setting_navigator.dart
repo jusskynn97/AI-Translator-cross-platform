@@ -18,12 +18,12 @@ class SettingNavigator extends BaseNavigator {
     router.pushNamed(RouterEndpoint.history.name);
   }
 
-  void goToSettingTranslationVoice() {
-    router.pushNamed(RouterEndpoint.settingTranslationVoice.name);
+  Future<void> goToSettingTranslationVoice() async {
+    await router.pushNamed(RouterEndpoint.settingTranslationVoice.name);
   }
 
-  void goToSettingPlaybackSpeed() {
-    router.pushNamed(RouterEndpoint.settingPlaybackSpeed.name);
+  Future<void> goToSettingPlaybackSpeed() async {
+    await router.pushNamed(RouterEndpoint.settingPlaybackSpeed.name);
   }
 
   void goToSettingOfflinePackage() {
