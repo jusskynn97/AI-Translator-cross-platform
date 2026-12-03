@@ -23,50 +23,18 @@ class DocumentationTabletLayout extends StatelessWidget {
   Widget build(BuildContext context) {
     final isLandscape = MediaQuery.orientationOf(context) == .landscape;
 
-    return SizedBox(
-      height: MediaQuery.of(context).size.height,
-      child: Stack(
-        children: [
-          // Main content scrollable area
-          SingleChildScrollView(
-            padding: .only(
-              left: 20,
-              right: 20,
-              top: context.h(24),
-              bottom: MediaQuery.paddingOf(context).bottom + 24,
-            ),
-            child: Column(
-              spacing: 32,
-              children: [
-                Material(
-                  elevation: 4,
-                  shadowColor: AppColorsPalette.black.withValues(alpha: 0.15),
-                  borderRadius: .circular(9999),
-                  child: const ChangeLanguageBar(),
-                ),
-                _buildContent(isLandscape, context),
-              ],
-            ),
-          ),
-          // Floating action button to reset the state after success
-          BlocSelector<DocumentationViewModel, DocumentationState, bool>(
-            selector: (state) => state.actionStatus == .success,
-            builder: (context, isSuccess) {
-              if (!isSuccess) return const SizedBox.shrink();
-
-              return Positioned(
-                right: 16,
-                bottom: MediaQuery.of(context).padding.bottom + 16,
-                child: CommonFloatingActionButton(
-                  onPressed: () => context
-                      .read<DocumentationViewModel>()
-                      .setActionStatus(.initial),
-                ),
-              );
-            },
-          ),
-        ],
-      ),
+    return Column(
+      children: [
+        const RSizedBox(height: 8),
+        Material(
+          elevation: 4,
+          shadowColor: AppColorsPalette.black.withValues(alpha: 0.15),
+          borderRadius: .circular(9999),
+          child: const ChangeLanguageBar(),
+        ),
+        const RSizedBox(height: 32),
+        Expanded(child: _buildContent(isLandscape, context)),
+      ],
     );
   }
 
@@ -95,70 +63,123 @@ class DocumentationTabletLayout extends StatelessWidget {
     switch (status) {
       // The content displayed when the action status is loading
       case .loading:
-        return Column(
-          key: const ValueKey('loading'),
-          spacing: 32,
-          children: [
-            const FileSection(),
-            // The analyzing loading animation displayed while the document is being processed
-            Column(
-              children: [
-                AnalyzingLoadingAnimation(
-                  centerChild: Image.asset(
-                    AssetConstant.icon.analyzing,
-                    width: 80,
+        return Padding(
+          padding: const .symmetric(horizontal: 20),
+          child: Column(
+            key: const ValueKey('loading'),
+            children: [
+              const FileSection(),
+              const SizedBox(height: 32),
+
+              // The analyzing loading animation displayed while the document is being processed
+              Column(
+                children: [
+                  AnalyzingLoadingAnimation(
+                    centerChild: Image.asset(
+                      AssetConstant.icon.analyzing,
+                      width: 80,
+                    ),
+                    size: 250,
                   ),
-                  size: 250,
-                ),
-                const SizedBox(height: 32),
-                Text(
-                  context.l10n.documentation_analyzing,
-                  style: AppTypography.semiBold.copyWith(
-                    fontSize: 30,
-                    height: 32 / 24,
-                    color: AppColorsPalette.slate900,
+                  const SizedBox(height: 32),
+                  Text(
+                    context.l10n.documentation_analyzing,
+                    style: AppTypography.semiBold.copyWith(
+                      fontSize: 30,
+                      height: 32 / 24,
+                      color: AppColorsPalette.slate900,
+                    ),
+                    textAlign: .center,
                   ),
-                  textAlign: .center,
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  context.l10n.documentation_analyzing_description,
-                  style: AppTypography.regular.copyWith(
-                    fontSize: 20,
-                    height: 26 / 16,
-                    color: AppColorsPalette.gray850,
+                  const SizedBox(height: 12),
+                  Text(
+                    context.l10n.documentation_analyzing_description,
+                    style: AppTypography.regular.copyWith(
+                      fontSize: 20,
+                      height: 26 / 16,
+                      color: AppColorsPalette.gray850,
+                    ),
+                    textAlign: .center,
                   ),
-                  textAlign: .center,
-                ),
-              ],
-            ),
-          ],
+                ],
+              ),
+            ],
+          ),
         );
       // The content displayed when the action status is success
       case .success:
-        return const Column(
-          key: ValueKey('success'),
-          spacing: 32,
-          children: [
-            FileSection(isSuccess: true),
-            // TODO: Remove mock data
-            DocumentationResultPanel(
-              language: 'ENGLISH',
-              translatedText:
-                  'Tôi muốn đặt bàn cho hai người vào tối nay, khoảng lúc 7 giờ rưỡi. Chúng tôi muốn một vị trí yên tĩnh, nếu có thể là ở góc phòng hoặc gần cửa sổ nhìn ra phố. Đây là một dịp kỷ niệm đặc biệt nên tôi rất mong có được không gian thoải mái nhất. Ngoài ra, tôi muốn hỏi liệu nhà hàng có thực đơn thuần chay hoặc các món ăn không chứa gluten hay không? Một người trong chúng tôi có chế độ ăn kiêng khá nghiêm ngặt. Nếu có thể chuẩn bị một chút bất ngờ nhỏ như nến hoặc hoa trên bàn, tôi sẽ rất trân trọng điều đó. Vui lòng xác nhận lại yêu cầu đặt chỗ này qua số điện thoại của tôi. Tôi cũng muốn biết liệu có...',
-            ),
-          ],
+        return LayoutBuilder(
+          key: const ValueKey('success'),
+          builder: (context, constraints) {
+            return Stack(
+              children: [
+                SingleChildScrollView(
+                  padding: .only(
+                    left: 20,
+                    right: 20,
+                    bottom: MediaQuery.paddingOf(context).bottom + 80,
+                  ),
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minHeight: constraints.maxHeight,
+                    ),
+                    child: const Column(
+                      children: [
+                        FileSection(isSuccess: true),
+
+                        SizedBox(height: 32),
+
+                        // TODO: Remove mock data
+                        DocumentationResultPanel(
+                          language: 'ENGLISH',
+                          translatedText:
+                              'Tôi muốn đặt bàn cho hai người vào tối nay, khoảng lúc 7 giờ rưỡi. Chúng tôi muốn một vị trí yên tĩnh, nếu có thể là ở góc phòng hoặc gần cửa sổ nhìn ra phố. Đây là một dịp kỷ niệm đặc biệt nên tôi rất mong có được không gian thoải mái nhất. Ngoài ra, tôi muốn hỏi liệu nhà hàng có thực đơn thuần chay hoặc các món ăn không chứa gluten hay không? Một người trong chúng tôi có chế độ ăn kiêng khá nghiêm ngặt. Nếu có thể chuẩn bị một chút bất ngờ nhỏ như nến hoặc hoa trên bàn, tôi sẽ rất trân trọng điều đó. Vui lòng xác nhận lại yêu cầu đặt chỗ này qua số điện thoại của tôi. Tôi cũng muốn biết liệu có...',
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+
+                // Floating action button
+                Positioned(
+                  right: 16,
+                  bottom: MediaQuery.paddingOf(context).bottom + 16,
+                  child: CommonFloatingActionButton(
+                    onPressed: () => context
+                        .read<DocumentationViewModel>()
+                        .setActionStatus(.initial),
+                  ),
+                ),
+              ],
+            );
+          },
         );
+
       // The content displayed when the action status is initial or any other unhandled status
       case .initial:
       default:
-        return Column(
+        return LayoutBuilder(
           key: const ValueKey('initial'),
-          spacing: 32,
-          children: [
-            const DocumentationUploadPanel(),
-            DocumentationAboutSection(isLandscape: isLandscape),
-          ],
+          builder: (context, constraints) {
+            return SingleChildScrollView(
+              padding: .only(
+                left: 20,
+                right: 20,
+                bottom: MediaQuery.paddingOf(context).bottom + 24,
+              ),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                child: Column(
+                  spacing: 32,
+                  mainAxisSize: .min,
+                  children: [
+                    const DocumentationUploadPanel(),
+                    DocumentationAboutSection(isLandscape: isLandscape),
+                  ],
+                ),
+              ),
+            );
+          },
         );
     }
   }
