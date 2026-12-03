@@ -1,8 +1,10 @@
 import 'package:ai_language_translator/presentation/common/widget/common_button.dart';
+import 'package:ai_language_translator/presentation/common/widget/pro_feature_dialog_content.dart';
+import 'package:ai_language_translator/presentation/screen/documentation/documentation_navigator.dart';
 import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
 import 'package:ai_language_translator/presentation/theme/app_text_palette.dart';
-import 'package:ai_language_translator/presentation/screen/documentation/view_model/documentation_view_model.dart';
 import 'package:ai_language_translator/utility/constant/asset_constant.dart';
+import 'package:ai_language_translator/utility/dialog_utility.dart';
 import 'package:ai_language_translator/utility/extension/build_context.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -69,8 +71,23 @@ class DocumentationUploadPanel extends StatelessWidget {
             CommonButton.filled(
               text: context.l10n.documentation_choose_file,
               onPressed: () {
-                // TODO: Implement file picker and upload functionality
-                context.read<DocumentationViewModel>().analyzingDocument();
+                DialogUtility.showGeneralModal(
+                  context: context,
+                  cornerRadius: 24,
+                  barrierDismissible: true,
+                  transitionDuration: const Duration(milliseconds: 250),
+                  child: ProFeatureDialogContent(
+                    onUpgrade: () {
+                      Navigator.of(context, rootNavigator: true).pop();
+                      context
+                          .read<DocumentationNavigator>()
+                          .goToPremiumUpgrade();
+                    },
+                    onCancel: () {
+                      Navigator.of(context, rootNavigator: true).pop();
+                    },
+                  ),
+                );
               },
             ),
             const SizedBox(height: 8),

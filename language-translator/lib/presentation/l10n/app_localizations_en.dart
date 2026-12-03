@@ -672,4 +672,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get something_went_wrong => 'Something went wrong. Please try again.';
+
+  @override
+  String get document_pro_dialog_title => 'Unlock Document Translation';
+
+  @override
+  String get document_pro_dialog_description =>
+      'Document translation is available exclusively for Pro members. Upgrade now to translate PDF and DOCX documents effortlessly.';
+
+  @override
+  String get document_pro_dialog_upgrade => 'Upgrade to Pro';
+
+  @override
+  String get document_pro_dialog_cancel => 'Maybe Later';
+
+  @override
+  String get conversation_coming_soon_dialog_title => 'Coming Soon';
+
+  @override
+  String get conversation_coming_soon_dialog_description =>
+      'Real-time conversation mode is currently under development. Stay tuned for future updates!';
+
+  @override
+  String get conversation_coming_soon_dialog_button => 'Got It';
 }

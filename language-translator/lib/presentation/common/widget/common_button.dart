@@ -138,9 +138,9 @@ class CommonButton extends StatelessWidget {
     final TextStyle resolvedTextStyle = (textStyle ?? AppTypography.semiBold)
         .copyWith(
           color: textStyle?.color ?? resolvedTextColor,
-          fontSize: 16,
-          height: 20 / 16,
-          letterSpacing: 0,
+          fontSize: textStyle?.fontSize ?? 16,
+          height: textStyle?.height ?? (20 / 16),
+          letterSpacing: textStyle?.letterSpacing ?? 0,
         );
     final Widget? resolvedLabel = text != null
         ? Text(
@@ -205,6 +205,10 @@ class CommonButton extends StatelessWidget {
           ],
         ],
       );
+    }
+
+    if (leadingIcon == null && trailingIcon == null) {
+      return Center(child: resolvedLabel);
     }
 
     return Row(
