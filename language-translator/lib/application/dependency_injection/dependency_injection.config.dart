@@ -105,6 +105,9 @@ import 'package:ai_language_translator/service/camera_service/camera_service.dar
     as _i295;
 import 'package:ai_language_translator/service/connectivity_service/connectivity_service.dart'
     as _i192;
+import 'package:ai_language_translator/service/iap/iap_service.dart' as _i849;
+import 'package:ai_language_translator/service/speech_service/speech_service.dart'
+    as _i353;
 import 'package:ai_language_translator/service/tts_service/tts_service.dart'
     as _i676;
 import 'package:ai_language_translator/utility/enumeration/translation_language.dart'
@@ -141,10 +144,10 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i166.SettingOfflinePackageViewModel>(
       () => _i166.SettingOfflinePackageViewModel(),
     );
-    gh.factory<_i500.VoiceViewModel>(() => _i500.VoiceViewModel());
     gh.singleton<_i583.GoRouter>(
       () => globalDependencyInjectionModule.router(),
     );
+    gh.singleton<_i849.IapService>(() => _i849.IapService());
     gh.lazySingleton<_i461.AppLifecycleObserver>(
       () => _i461.AppLifecycleObserver(),
     );
@@ -156,10 +159,14 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i192.ConnectivityService>(
       () => _i192.ConnectivityService(),
     );
+    gh.lazySingleton<_i353.SpeechService>(() => _i353.SystemSpeechService());
     await gh.factoryAsync<String>(
       () => globalDependencyInjectionModule.deviceID,
       instanceName: 'deviceID',
       preResolve: true,
+    );
+    gh.factory<_i500.VoiceViewModel>(
+      () => _i500.VoiceViewModel(gh<_i353.SpeechService>()),
     );
     gh.lazySingleton<_i692.SettingsLocalDataSource>(
       () => _i692.SettingsLocalDataSource(gh<_i460.SharedPreferences>()),

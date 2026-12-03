@@ -97,5 +97,7 @@
             <string>p78axxw29g.skadnetwork</string>
         </dict>
     </array>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>This app requires speech recognition to transcribe your voice for translation.</string>
 </dict>
 </plist>

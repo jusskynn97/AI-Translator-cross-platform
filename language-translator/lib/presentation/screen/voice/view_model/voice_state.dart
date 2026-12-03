@@ -9,10 +9,16 @@ final class VoiceState extends BaseState {
     super.errorMessage,
     this.isListening = false,
     this.actionStatus = .initial,
+    this.recognizedText = '',
+    this.soundLevel = 0.0,
+    this.hasPermission = true,
   });
 
   final bool isListening;
   final ActionStatus actionStatus;
+  final String recognizedText;
+  final double soundLevel;
+  final bool hasPermission;
 
   @override
   VoiceState copyWith({
@@ -20,6 +26,9 @@ final class VoiceState extends BaseState {
     Nullable<String>? errorMessage,
     bool? isListening,
     ActionStatus? actionStatus,
+    String? recognizedText,
+    double? soundLevel,
+    bool? hasPermission,
   }) {
     return VoiceState(
       status: status ?? this.status,
@@ -28,6 +37,9 @@ final class VoiceState extends BaseState {
           : errorMessage.value,
       isListening: isListening ?? this.isListening,
       actionStatus: actionStatus ?? this.actionStatus,
+      recognizedText: recognizedText ?? this.recognizedText,
+      soundLevel: soundLevel ?? this.soundLevel,
+      hasPermission: hasPermission ?? this.hasPermission,
     );
   }
 }

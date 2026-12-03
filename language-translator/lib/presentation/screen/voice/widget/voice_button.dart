@@ -18,14 +18,22 @@ class VoiceButton extends StatelessWidget {
       shape: const CircleBorder(),
       clipBehavior: .antiAlias,
       child: InkWell(
-        onTap: () {
+        onTap: () async {
           if (isListening) {
-            context.read<VoiceViewModel>().stopListening();
-            context.read<TranslationViewModel>().translate(
-              VoiceViewModel.defaultMockTranscript,
-            );
+            final transcript = await context
+                .read<VoiceViewModel>()
+                .stopListening();
+            if (context.mounted && transcript.trim().isNotEmpty) {
+              context.read<TranslationViewModel>().translate(transcript.trim());
+            }
           } else {
-            context.read<VoiceViewModel>().startListening();
+            final sourceLanguage = context
+                .read<TranslationViewModel>()
+                .state
+                .sourceLanguage;
+            context.read<VoiceViewModel>().startListening(
+              sourceLanguage: sourceLanguage,
+            );
           }
         },
         highlightColor: AppColorsPalette.white.withValues(alpha: 0.4),
