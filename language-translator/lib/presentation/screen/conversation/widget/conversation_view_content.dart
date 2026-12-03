@@ -1,15 +1,15 @@
 import 'package:ai_language_translator/presentation/common/widget/banner_ad_widget.dart';
 import 'package:ai_language_translator/presentation/common/widget/change_language_bar.dart';
+import 'package:ai_language_translator/presentation/common/widget/coming_soon_dialog_content.dart';
 import 'package:ai_language_translator/presentation/common/widget/common_button.dart';
-import 'package:ai_language_translator/presentation/screen/conversation/conversation_navigator.dart';
 import 'package:ai_language_translator/presentation/screen/conversation/widget/how_it_work_panel.dart';
 import 'package:ai_language_translator/presentation/screen/conversation/widget/introduction_panel.dart';
 import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
 import 'package:ai_language_translator/presentation/theme/app_text_palette.dart';
 import 'package:ai_language_translator/utility/constant/asset_constant.dart';
+import 'package:ai_language_translator/utility/dialog_utility.dart';
 import 'package:ai_language_translator/utility/extension/build_context.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ConversationViewContent extends StatelessWidget {
   const ConversationViewContent({super.key});
@@ -39,9 +39,17 @@ class ConversationViewContent extends StatelessWidget {
                 iconSpacingFromText: 8,
                 cornerRadius: 16,
                 onPressed: () {
-                  context
-                      .read<ConversationNavigator>()
-                      .goToConversationStarting();
+                  DialogUtility.showGeneralModal(
+                    context: context,
+                    cornerRadius: 24,
+                    barrierDismissible: true,
+                    transitionDuration: const Duration(milliseconds: 250),
+                    child: ComingSoonDialogContent(
+                      onClose: () {
+                        Navigator.of(context, rootNavigator: true).pop();
+                      },
+                    ),
+                  );
                 },
                 width: .infinity,
               ),

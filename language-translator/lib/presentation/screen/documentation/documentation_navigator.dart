@@ -10,4 +10,8 @@ class DocumentationNavigator extends BaseNavigator {
   void goToSetting() {
     router.pushNamed(RouterEndpoint.setting.name);
   }
+
+  void goToPremiumUpgrade() {
+    router.pushNamed(RouterEndpoint.premiumUpgrade.name);
+  }
 }

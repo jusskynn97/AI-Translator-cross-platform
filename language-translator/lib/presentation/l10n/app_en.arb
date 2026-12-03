@@ -268,5 +268,12 @@
   "camera_permission_dialog_yes": "Yes",
   "camera_permission_dialog_no": "No",
   "no_internet_connection": "No internet connection",
-  "something_went_wrong": "Something went wrong. Please try again."
+  "something_went_wrong": "Something went wrong. Please try again.",
+  "document_pro_dialog_title": "Unlock Document Translation",
+  "document_pro_dialog_description": "Document translation is available exclusively for Pro members. Upgrade now to translate PDF and DOCX documents effortlessly.",
+  "document_pro_dialog_upgrade": "Upgrade to Pro",
+  "document_pro_dialog_cancel": "Maybe Later",
+  "conversation_coming_soon_dialog_title": "Coming Soon",
+  "conversation_coming_soon_dialog_description": "Real-time conversation mode is currently under development. Stay tuned for future updates!",
+  "conversation_coming_soon_dialog_button": "Got It"
 }

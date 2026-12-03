@@ -15,6 +15,10 @@ class MainNavigator extends BaseNavigator {
     router.pushNamed(RouterEndpoint.camera.name);
   }
 
+  void goToPremiumUpgrade() {
+    router.pushNamed(RouterEndpoint.premiumUpgrade.name);
+  }
+
   void goToBranch(StatefulNavigationShell navigationShell, int index) {
     navigationShell.goBranch(
       index,

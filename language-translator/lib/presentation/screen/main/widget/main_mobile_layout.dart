@@ -1,7 +1,10 @@
+import 'package:ai_language_translator/presentation/common/widget/coming_soon_dialog_content.dart';
 import 'package:ai_language_translator/presentation/common/widget/common_app_bar.dart';
+import 'package:ai_language_translator/presentation/common/widget/pro_feature_dialog_content.dart';
 import 'package:ai_language_translator/presentation/screen/main/main_navigator.dart';
 import 'package:ai_language_translator/presentation/screen/main/widget/bottom_nav_bar.dart';
 import 'package:ai_language_translator/utility/constant/asset_constant.dart';
+import 'package:ai_language_translator/utility/dialog_utility.dart';
 import 'package:ai_language_translator/utility/extension/build_context.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -95,18 +98,52 @@ class _MainMobileLayoutState extends State<MainMobileLayout>
         },
         child: BottomNavBar(
           currentIndex: widget.navigationShell.currentIndex + 1,
-          onTap: (index) {
-            if (index == 0) {
-              context.read<MainNavigator>().goToCamera();
-            } else {
-              context.read<MainNavigator>().goToBranch(
-                widget.navigationShell,
-                index - 1,
-              );
-            }
-          },
+          onTap: (index) => _onNavItemTap(context, index),
         ),
       ),
     );
+  }
+
+  void _onNavItemTap(BuildContext context, int index) {
+    if (index == 0) {
+      context.read<MainNavigator>().goToCamera();
+      return;
+    }
+
+    final branchIndex = index - 1;
+    context.read<MainNavigator>().goToBranch(
+      widget.navigationShell,
+      branchIndex,
+    );
+
+    if (index == 3) {
+      DialogUtility.showGeneralModal(
+        context: context,
+        cornerRadius: 24,
+        barrierDismissible: true,
+        transitionDuration: const Duration(milliseconds: 250),
+        child: ProFeatureDialogContent(
+          onUpgrade: () {
+            Navigator.of(context, rootNavigator: true).pop();
+            context.read<MainNavigator>().goToPremiumUpgrade();
+          },
+          onCancel: () {
+            Navigator.of(context, rootNavigator: true).pop();
+          },
+        ),
+      );
+    } else if (index == 4) {
+      DialogUtility.showGeneralModal(
+        context: context,
+        cornerRadius: 24,
+        barrierDismissible: true,
+        transitionDuration: const Duration(milliseconds: 250),
+        child: ComingSoonDialogContent(
+          onClose: () {
+            Navigator.of(context, rootNavigator: true).pop();
+          },
+        ),
+      );
+    }
   }
 }
