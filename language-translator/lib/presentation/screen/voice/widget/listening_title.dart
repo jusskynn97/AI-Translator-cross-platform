@@ -24,23 +24,21 @@ class ListeningTitle extends StatelessWidget {
           child: AnimatedSize(
             duration: const Duration(milliseconds: 300),
             curve: Curves.easeInOut,
-            child: Padding(
-              padding: .only(top: context.h(24)),
-              child: !isListening
-                  ? const SizedBox.shrink()
-                  : Column(
-                      children: [
-                        Text(
-                          context.l10n.voice_listening,
-                          style: AppTypography.bold.copyWith(
-                            fontSize: context.lp(24, tablet: 28),
-                            color: AppColorsPalette.slate900,
-                          ),
+            child: !isListening
+                ? const SizedBox.shrink()
+                : Column(
+                    children: [
+                      const RSizedBox(height: 8),
+                      Text(
+                        context.l10n.voice_listening,
+                        style: AppTypography.bold.copyWith(
+                          fontSize: context.lp(24, tablet: 28),
+                          color: AppColorsPalette.slate900,
                         ),
-                        const SizedBox(height: 4),
-                      ],
-                    ),
-            ),
+                      ),
+                      const SizedBox(height: 4),
+                    ],
+                  ),
           ),
         );
       },
