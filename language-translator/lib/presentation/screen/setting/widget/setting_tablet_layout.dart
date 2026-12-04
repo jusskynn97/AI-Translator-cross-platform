@@ -88,6 +88,8 @@ class _SettingTabletLayoutState extends State<SettingTabletLayout> {
     );
 
     final privacySection = SettingPrivacySection(
+      onTermsTap: () => navigator.goToTerm(),
+      onPrivacyTap: () => navigator.goToPrivacy(),
       onFeedbackTap: () => navigator.goToFeedback(),
     );
 

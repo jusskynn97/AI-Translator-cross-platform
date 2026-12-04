@@ -39,6 +39,7 @@ dependencies:
   flutter_tts: ^4.2.5
   internet_connection_checker: 3.0.1
   google_mobile_ads: ^8.0.0
+  webview_flutter: ^4.14.1
   in_app_purchase: ^3.2.4
 
 dev_dependencies:

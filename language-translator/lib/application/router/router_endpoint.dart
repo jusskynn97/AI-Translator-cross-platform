@@ -17,6 +17,8 @@ enum RouterEndpoint {
   reportTranslationResult(path: '/report-translation-result'),
   history(path: '/history'),
   historyDetail(path: '/history-detail'),
+  term(path: '/term'),
+  privacy(path: '/privacy'),
   feedback(path: '/feedback');
 
   final String path;

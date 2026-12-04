@@ -54,8 +54,6 @@ class _SettingMobileLayoutState extends State<SettingMobileLayout> {
           onViewFullHistoryTap: () => navigator.goToHistory(),
         ),
 
-        const SizedBox(height: 24),
-
         BlocSelector<SettingViewModel, SettingState, (String?, String?)>(
           selector: (state) => (state.voiceLabel, state.speedLabel),
           builder: (context, data) {
@@ -97,7 +95,11 @@ class _SettingMobileLayoutState extends State<SettingMobileLayout> {
           onManageOfflinePacksTap: () => navigator.goToSettingOfflinePackage(),
         ),
 
-        const SizedBox(height: 32),
+        SettingPrivacySection(
+          onTermsTap: () => navigator.goToTerm(),
+          onPrivacyTap: () => navigator.goToPrivacy(),
+          onFeedbackTap: () => navigator.goToFeedback(),
+        ),
       ],
     );
   }

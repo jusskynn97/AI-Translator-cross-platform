@@ -9,4 +9,12 @@ class PremiumUpgradeNavigator extends BaseNavigator {
   void goToHome() {
     router.goNamed(RouterEndpoint.home.name);
   }
+
+  void goToTerm() {
+    router.pushNamed(RouterEndpoint.term.name);
+  }
+
+  void goToPrivacy() {
+    router.pushNamed(RouterEndpoint.privacy.name);
+  }
 }
