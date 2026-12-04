@@ -1,0 +1,3 @@
+Keystore Password: DuyDoan2981994
+Alias Name: ailanguagetranslator
+Alias Password: DuyDoan2981994

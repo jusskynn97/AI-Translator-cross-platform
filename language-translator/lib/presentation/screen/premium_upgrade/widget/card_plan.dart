@@ -1,25 +1,32 @@
+import 'package:ai_language_translator/domain/model/subscription_plan.dart';
+import 'package:flutter/material.dart';
 import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
 import 'package:ai_language_translator/presentation/theme/app_text_palette.dart';
 import 'package:ai_language_translator/utility/extension/build_context.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 class CardPlan extends StatelessWidget {
   const CardPlan({
     super.key,
+    this.plan,
     this.isSelected = false,
-    this.isAnnual = false,
     this.isLandscape = false,
     required this.onPressed,
   });
 
+  final SubscriptionPlan? plan;
   final bool isSelected;
-  final bool isAnnual;
   final bool isLandscape;
   final VoidCallback onPressed;
 
+  bool get isYearlyPlan => plan?.type == .yearly;
+
   @override
   Widget build(BuildContext context) {
+    /// Price from store
+    final displayPrice =
+        plan?.product.price ?? (isYearlyPlan ? '\$39.99' : '\$4.99');
+
     return GestureDetector(
       onTap: onPressed,
       behavior: .opaque,
@@ -76,7 +83,7 @@ class CardPlan extends StatelessWidget {
                     FittedBox(
                       fit: .scaleDown,
                       child: Text(
-                        isAnnual
+                        isYearlyPlan
                             ? context.l10n.premium_upgrade_annual
                             : context.l10n.premium_upgrade_monthly,
                         style: AppTypography.semiBold.copyWith(
@@ -93,17 +100,15 @@ class CardPlan extends StatelessWidget {
                 ),
                 // Plan price
                 Column(
-                  crossAxisAlignment: .end,
-                  mainAxisSize: .min,
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  mainAxisSize: MainAxisSize.min,
                   children: [
                     Row(
                       children: [
                         FittedBox(
                           fit: .scaleDown,
                           child: Text(
-                            // TODO: Update this data after
-                            // Mock data
-                            isAnnual ? '\$99.99' : '\$9.99',
+                            displayPrice,
                             style: AppTypography.semiBold.copyWith(
                               fontSize: context.lp(
                                 20,
@@ -116,8 +121,8 @@ class CardPlan extends StatelessWidget {
                         ),
                         FittedBox(
                           fit: .scaleDown,
-                          child: Text(
-                            isAnnual
+                          child: RText(
+                            isYearlyPlan
                                 ? context.l10n.premium_upgrade_year
                                 : context.l10n.premium_upgrade_month,
                             style: AppTypography.regular.copyWith(
@@ -132,12 +137,10 @@ class CardPlan extends StatelessWidget {
                         ),
                       ],
                     ),
-                    if (isAnnual)
+                    if (isYearlyPlan)
                       FittedBox(
-                        fit: .scaleDown,
-                        child: Text(
-                          // TODO: Update this data after
-                          // Mock data
+                        fit: BoxFit.scaleDown,
+                        child: RText(
                           context.l10n.premium_upgrade_save(16),
                           style: AppTypography.semiBold.copyWith(
                             fontSize: context.lp(
@@ -155,11 +158,11 @@ class CardPlan extends StatelessWidget {
             ),
           ),
           // Badge Best Value
-          if (isAnnual)
+          if (isYearlyPlan)
             Positioned(
               top: 2,
               right: 0,
-              child: Container(
+              child: RContainer(
                 padding: const .symmetric(horizontal: 8, vertical: 4),
                 decoration: const BoxDecoration(
                   color: AppColorsPalette.blue800,
@@ -170,13 +173,10 @@ class CardPlan extends StatelessWidget {
                 ),
                 child: FittedBox(
                   fit: .scaleDown,
-                  child: Text(
+                  child: RText(
                     context.l10n.premium_upgrade_best_value,
                     style: AppTypography.semiBold.copyWith(
-                      fontSize: context.lp(
-                        context.sp(12),
-                        tablet: isLandscape ? 14 : 12,
-                      ),
+                      fontSize: context.lp(12, tablet: isLandscape ? 14 : 12),
                       height: 16 / 12,
                       letterSpacing: 0.6,
                       color: AppColorsPalette.white,

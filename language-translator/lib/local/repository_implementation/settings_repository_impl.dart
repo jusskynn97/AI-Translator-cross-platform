@@ -117,4 +117,34 @@ class SettingsRepositoryImpl implements SettingsRepository {
       return .error(Exception('Failed to save target language: $e'));
     }
   }
+
+  @override
+  bool get isPro => _localDataSource.getIsPro();
+
+  @override
+  Future<void> setProStatus(bool isPro) async {
+    await _localDataSource.saveProStatus(isPro);
+  }
+
+  @override
+  String? get purchasedPackage => _localDataSource.getPurchasedPackage();
+
+  @override
+  DateTime? get purchaseTime => _localDataSource.getPurchaseTime();
+
+  @override
+  DateTime? get expiryTime => _localDataSource.getExpiryTime();
+
+  @override
+  Future<void> savePurchaseDetails({
+    required String packageId,
+    required DateTime purchaseTime,
+    required DateTime expiryTime,
+  }) async {
+    await _localDataSource.savePurchaseDetails(
+      packageId: packageId,
+      purchaseTime: purchaseTime,
+      expiryTime: expiryTime,
+    );
+  }
 }

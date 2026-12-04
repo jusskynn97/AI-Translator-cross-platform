@@ -60,4 +60,62 @@ class SettingsLocalDataSource {
 
   Future<void> saveTargetLanguageCode(String code) =>
       _preferences.setString(SharedPreferenceKey.targetLanguageCode, code);
+
+  /// Whether the user currently has active pro status.
+  bool getIsPro() => _preferences.getBool(SharedPreferenceKey.isPro) ?? false;
+
+  /// Save or update user pro status.
+  Future<void> saveProStatus(bool isPro) async {
+    await _preferences.setBool(SharedPreferenceKey.isPro, isPro);
+    if (!isPro) {
+      await clearPurchaseDetails();
+    }
+  }
+
+  /// Get the currently stored package ID.
+  String? getPurchasedPackage() =>
+      _preferences.getString(SharedPreferenceKey.purchasedPackage);
+
+  /// Get the original purchase timestamp.
+  DateTime? getPurchaseTime() {
+    final timeStr = _preferences.getString(SharedPreferenceKey.purchaseTime);
+    if (timeStr == null) return null;
+    return DateTime.tryParse(timeStr);
+  }
+
+  /// Get the package expiration timestamp.
+  DateTime? getExpiryTime() {
+    final timeStr = _preferences.getString(SharedPreferenceKey.expiryTime);
+    if (timeStr == null) return null;
+    return DateTime.tryParse(timeStr);
+  }
+
+  /// Persist purchase information to local storage.
+  Future<void> savePurchaseDetails({
+    required String packageId,
+    required DateTime purchaseTime,
+    required DateTime expiryTime,
+  }) async {
+    await Future.wait([
+      _preferences.setString(SharedPreferenceKey.purchasedPackage, packageId),
+      _preferences.setString(
+        SharedPreferenceKey.purchaseTime,
+        purchaseTime.toIso8601String(),
+      ),
+      _preferences.setString(
+        SharedPreferenceKey.expiryTime,
+        expiryTime.toIso8601String(),
+      ),
+      _preferences.setBool(SharedPreferenceKey.isPro, true),
+    ]);
+  }
+
+  /// Clear all stored purchase information when premium status is revoked.
+  Future<void> clearPurchaseDetails() async {
+    await Future.wait([
+      _preferences.remove(SharedPreferenceKey.purchasedPackage),
+      _preferences.remove(SharedPreferenceKey.purchaseTime),
+      _preferences.remove(SharedPreferenceKey.expiryTime),
+    ]);
+  }
 }
