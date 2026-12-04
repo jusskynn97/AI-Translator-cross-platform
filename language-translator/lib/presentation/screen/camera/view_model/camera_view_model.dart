@@ -1,7 +1,10 @@
+import 'package:ai_language_translator/domain/model/ocr_text_block.dart';
 import 'package:ai_language_translator/presentation/common/base/base_view_model.dart';
 import 'package:ai_language_translator/presentation/screen/camera/view_model/camera_event.dart';
 import 'package:ai_language_translator/presentation/screen/camera/view_model/camera_state.dart';
 import 'package:ai_language_translator/service/camera_service/camera_service.dart';
+import 'package:ai_language_translator/service/ocr_service/ocr_service.dart';
+import 'package:ai_language_translator/utility/extension/analysis_image_extension.dart';
 import 'package:ai_language_translator/utility/helper/nullable.dart';
 import 'package:camerawesome/camerawesome_plugin.dart' as awesome;
 import 'package:flutter/foundation.dart';
@@ -13,7 +16,8 @@ export 'camera_state.dart';
 
 @injectable
 class CameraViewModel extends BaseBloc<CameraEvent, CameraState> {
-  CameraViewModel(this._cameraService) : super(const CameraState()) {
+  CameraViewModel(this._cameraService, this._ocrService)
+    : super(const CameraState()) {
     on<CameraInitialPermissionChecked>(_onInitialPermissionChecked);
     on<CameraPermissionCheckedAndInit>(_onCheckPermissionAndInit);
     on<CameraPermissionDeclined>(_onPermissionDeclined);
@@ -26,16 +30,64 @@ class CameraViewModel extends BaseBloc<CameraEvent, CameraState> {
     on<CameraImageCaptured>(_onCaptureImage);
     on<CameraGalleryPicked>(_onPickFromGallery);
     on<CameraAwesomeStateChanged>(_onAwesomeStateChanged);
+    on<CameraOcrBlockTapped>(_onOcrBlockTapped);
+    on<CameraOcrOverlayDismissed>(_onOcrOverlayDismissed);
   }
 
   /// Service for camera permissions and device gallery access.
   final CameraService _cameraService;
+
+  /// Service for ML Kit text recognition.
+  final OcrService _ocrService;
 
   /// Current Camerawesome controller state reference.
   awesome.CameraState? _awesomeCameraState;
 
   /// Exposes the current Camerawesome camera state controller.
   awesome.CameraState? get awesomeCameraState => _awesomeCameraState;
+
+  /// OCR blocks updated per-frame without triggering a Bloc state rebuild.
+  /// Widgets should use [ValueListenableBuilder] to react to changes.
+  final ValueNotifier<List<OcrTextBlock>> ocrBlocks = ValueNotifier([]);
+
+  /// Stores the latest raw [AnalysisImage] from Camerawesome for coordinate conversion.
+  /// Overlays use this together with [analysisPreview] to call [AnalysisPreview.convertFromImage].
+  final ValueNotifier<awesome.AnalysisImage?> lastAnalysisImage = ValueNotifier(
+    null,
+  );
+
+  /// Stores the [AnalysisPreview] provided by the Camerawesome builder callback.
+  /// This contains scale, offset, and sensor info needed for correct coordinate mapping.
+  final ValueNotifier<awesome.AnalysisPreview?> analysisPreview = ValueNotifier(
+    null,
+  );
+
+  /// Prevents concurrent OCR processing of camera frames.
+  bool _isProcessingOcr = false;
+
+  // ─── OCR Frame Processing ─────────────────────────────────────────────────
+
+  /// Called from [CameraPreviewWidget.onImageForAnalysis] for each analysis frame.
+  ///
+  /// Skips if already processing or if camera is paused (e.g., overlay is open).
+  Future<void> processAnalysisImage(awesome.AnalysisImage image) async {
+    if (_isProcessingOcr || state.previewStatus.isPaused || isClosed) return;
+    _isProcessingOcr = true;
+
+    try {
+      final inputImage = image.toInputImage();
+      if (inputImage == null) return;
+
+      final blocks = await _ocrService.recognize(inputImage);
+
+      if (!isClosed) {
+        lastAnalysisImage.value = image;
+        ocrBlocks.value = blocks;
+      }
+    } finally {
+      _isProcessingOcr = false;
+    }
+  }
 
   // ─── Event Handlers ──────────────────────────────────────────────────────────
 
@@ -364,6 +416,40 @@ class CameraViewModel extends BaseBloc<CameraEvent, CameraState> {
     _awesomeCameraState = event.cameraState;
   }
 
+  /// Pauses the camera and stores the tapped OCR block to show the overlay.
+  Future<void> _onOcrBlockTapped(
+    CameraOcrBlockTapped event,
+    Emitter<CameraState> emit,
+  ) async {
+    if (isClosed) return;
+    // Stop OCR processing while overlay is open
+    _isProcessingOcr = true;
+    emit(
+      state.copyWith(
+        selectedBlock: Nullable(event.block),
+        previewStatus: .paused,
+      ),
+    );
+    debugPrint('[CameraViewModel] OCR block tapped: "${event.block.text}"');
+  }
+
+  /// Dismisses the OCR overlay and resumes the camera stream.
+  void _onOcrOverlayDismissed(
+    CameraOcrOverlayDismissed event,
+    Emitter<CameraState> emit,
+  ) {
+    if (isClosed) return;
+    ocrBlocks.value = [];
+    _isProcessingOcr = false;
+    emit(
+      state.copyWith(
+        selectedBlock: const Nullable(null),
+        previewStatus: .ready,
+      ),
+    );
+    debugPrint('[CameraViewModel] OCR overlay dismissed, camera resumed');
+  }
+
   /// Cleans up resources, turns off flash, and closes the bloc.
   @override
   Future<void> close() async {
@@ -375,6 +461,9 @@ class CameraViewModel extends BaseBloc<CameraEvent, CameraState> {
       } catch (_) {}
     }
     _awesomeCameraState = null;
+    ocrBlocks.dispose();
+    lastAnalysisImage.dispose();
+    analysisPreview.dispose();
     return super.close();
   }
 }

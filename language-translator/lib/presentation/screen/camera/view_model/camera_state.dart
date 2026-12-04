@@ -1,3 +1,4 @@
+import 'package:ai_language_translator/domain/model/ocr_text_block.dart';
 import 'package:ai_language_translator/presentation/common/base/base_view_model.dart';
 import 'package:ai_language_translator/utility/enumeration/action_status.dart';
 import 'package:ai_language_translator/utility/enumeration/camera_permission_status.dart';
@@ -16,6 +17,7 @@ final class CameraState extends BaseState {
     this.showPermissionPrompt = false,
     this.capturedImagePath,
     this.selectedImagePath,
+    this.selectedBlock,
   });
 
   /// Camera permission status (initial, requesting, granted, denied, permanentlyDenied).
@@ -39,11 +41,13 @@ final class CameraState extends BaseState {
   /// File path of the image selected from gallery.
   final String? selectedImagePath;
 
+  /// The OCR block currently tapped — non-null means overlay is visible and camera is paused.
+  final OcrTextBlock? selectedBlock;
+
   /// Whether camera preview is ready to stream.
   bool get isCameraReady =>
       permissionStatus.isGranted &&
-      previewStatus.isReady &&
-      !previewStatus.isPaused;
+      (previewStatus.isReady || previewStatus.isPaused);
 
   /// Whether an image capture operation is in progress.
   bool get isCapturing => actionStatus == .loading;
@@ -59,6 +63,7 @@ final class CameraState extends BaseState {
     bool? showPermissionPrompt,
     Nullable<String>? capturedImagePath,
     Nullable<String>? selectedImagePath,
+    Nullable<OcrTextBlock>? selectedBlock,
   }) {
     return CameraState(
       status: status ?? this.status,
@@ -76,6 +81,9 @@ final class CameraState extends BaseState {
       selectedImagePath: selectedImagePath == null
           ? this.selectedImagePath
           : selectedImagePath.value,
+      selectedBlock: selectedBlock == null
+          ? this.selectedBlock
+          : selectedBlock.value,
     );
   }
 }

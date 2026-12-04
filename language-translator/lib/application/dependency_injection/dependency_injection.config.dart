@@ -81,6 +81,8 @@ import 'package:ai_language_translator/service/camera_service/camera_service.dar
     as _i295;
 import 'package:ai_language_translator/service/connectivity_service.dart'
     as _i665;
+import 'package:ai_language_translator/service/ocr_service/ocr_service.dart'
+    as _i893;
 import 'package:dio/dio.dart' as _i361;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:go_router/go_router.dart' as _i583;
@@ -130,6 +132,10 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i295.CameraService>(() => _i295.CameraService());
     gh.lazySingleton<_i665.ConnectivityService>(
       () => _i665.ConnectivityService(),
+    );
+    gh.lazySingleton<_i893.OcrService>(
+      () => _i893.OcrService(),
+      dispose: (i) => i.dispose(),
     );
     await gh.factoryAsync<String>(
       () => globalDependencyInjectionModule.deviceID,
@@ -200,7 +206,10 @@ extension GetItInjectableX on _i174.GetIt {
       ),
     );
     gh.factory<_i542.CameraViewModel>(
-      () => _i542.CameraViewModel(gh<_i295.CameraService>()),
+      () => _i542.CameraViewModel(
+        gh<_i295.CameraService>(),
+        gh<_i893.OcrService>(),
+      ),
     );
     gh.lazySingleton<_i712.GlobalViewModel>(
       () => _i712.GlobalViewModel(

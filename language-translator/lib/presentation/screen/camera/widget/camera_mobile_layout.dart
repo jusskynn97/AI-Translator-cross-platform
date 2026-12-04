@@ -4,7 +4,8 @@ import 'package:ai_language_translator/presentation/screen/camera/camera_navigat
 import 'package:ai_language_translator/presentation/screen/camera/view_model/camera_view_model.dart';
 import 'package:ai_language_translator/presentation/screen/camera/widget/camera_bottom_bar.dart';
 import 'package:ai_language_translator/presentation/screen/camera/widget/camera_preview_widget.dart';
-import 'package:ai_language_translator/presentation/screen/camera/widget/camera_scan_overlay.dart';
+import 'package:ai_language_translator/presentation/screen/camera/widget/ocr_bounding_box_overlay.dart';
+import 'package:ai_language_translator/presentation/screen/camera/widget/ocr_text_overlay.dart';
 import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
 import 'package:ai_language_translator/presentation/theme/app_text_palette.dart';
 import 'package:ai_language_translator/utility/constant/asset_constant.dart';
@@ -61,10 +62,75 @@ class CameraMobileLayout extends StatelessWidget {
               else if (state.permissionStatus.isRequesting)
                 _buildLoading(context),
 
-              // 2. Scan frame and gradients overlay
-              const CameraScanOverlay(),
+              // 2. Full-screen tap-outside dismiss detector when an OCR block is selected
+              if (state.selectedBlock != null)
+                Positioned.fill(
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () {
+                      context.read<CameraViewModel>().add(
+                        const CameraOcrOverlayDismissed(),
+                      );
+                    },
+                    child: const ColoredBox(
+                      color: AppColorsPalette.transparent,
+                    ),
+                  ),
+                ),
 
-              // 3. Top Bar
+              // 2. OCR bounding boxes (ValueNotifier-driven, no Bloc rebuild)
+              const OcrBoundingBoxOverlay(),
+
+              // 3. OCR text popup (BlocSelector, only rebuilds on selectedBlock change)
+              const OcrTextOverlay(),
+
+              // 4. Top gradient for readability
+              Positioned(
+                top: 0,
+                left: 0,
+                right: 0,
+                height: 180,
+                child: IgnorePointer(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: .topCenter,
+                        end: .bottomCenter,
+                        colors: [
+                          AppColorsPalette.black.withValues(alpha: 0.7),
+                          AppColorsPalette.black.withValues(alpha: 0.3),
+                          AppColorsPalette.transparent,
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+
+              // 5. Bottom gradient for readability
+              Positioned(
+                bottom: 0,
+                left: 0,
+                right: 0,
+                height: 220,
+                child: IgnorePointer(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: .bottomCenter,
+                        end: .topCenter,
+                        colors: [
+                          AppColorsPalette.black.withValues(alpha: 0.8),
+                          AppColorsPalette.black.withValues(alpha: 0.4),
+                          AppColorsPalette.transparent,
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+
+              // 6. Top Bar
               const Positioned(
                 top: 0,
                 left: 0,
@@ -77,7 +143,7 @@ class CameraMobileLayout extends StatelessWidget {
                 ),
               ),
 
-              // 4. Bottom Bar
+              // 7. Bottom Bar
               const Positioned(
                 bottom: 0,
                 left: 0,

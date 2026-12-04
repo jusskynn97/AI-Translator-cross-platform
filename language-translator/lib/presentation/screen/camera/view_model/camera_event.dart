@@ -1,3 +1,4 @@
+import 'package:ai_language_translator/domain/model/ocr_text_block.dart';
 import 'package:camerawesome/camerawesome_plugin.dart' as awesome;
 import 'package:flutter/foundation.dart';
 
@@ -66,4 +67,16 @@ final class CameraAwesomeStateChanged extends CameraEvent {
   const CameraAwesomeStateChanged(this.cameraState);
 
   final awesome.CameraState? cameraState;
+}
+
+/// Dispatched when user taps an OCR bounding box to pause camera and show overlay.
+final class CameraOcrBlockTapped extends CameraEvent {
+  const CameraOcrBlockTapped(this.block);
+
+  final OcrTextBlock block;
+}
+
+/// Dispatched when user dismisses the OCR overlay to resume camera.
+final class CameraOcrOverlayDismissed extends CameraEvent {
+  const CameraOcrOverlayDismissed();
 }

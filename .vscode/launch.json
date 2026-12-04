@@ -1,0 +1,28 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "language-translator",
+            "cwd": "language-translator",
+            "request": "launch",
+            "type": "dart"
+        },
+        {
+            "name": "language-translator (profile mode)",
+            "cwd": "language-translator",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "profile"
+        },
+        {
+            "name": "language-translator (release mode)",
+            "cwd": "language-translator",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "release"
+        }
+    ]
+}
