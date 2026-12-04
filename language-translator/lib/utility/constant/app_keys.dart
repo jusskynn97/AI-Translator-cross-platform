@@ -14,20 +14,27 @@ class AppKeys {
 final class _IAP {
   const _IAP();
 
-  // Base group subscription ID in App Store & Google Play
-  final String baseGroup = 'com.hikoni.ailanguagetranslator.iap.premium';
+  // Base group subscription ID in App Store (iOS)
+  final String iosBaseGroup = 'com.hikoni.ailanguagetranslator.iap.premium';
+
+  // Base group subscription ID in Google Play Console (Android) - Max 40 chars limit
+  final String androidBaseGroup = 'com.hikoni.ailanguagetranslator.iap.prem';
 
   // Product IDs for iOS
-  String get monthly => '$baseGroup.monthly';
-  String get yearly => '$baseGroup.yearly';
+  String get monthly => '$iosBaseGroup.monthly';
+  String get yearly => '$iosBaseGroup.yearly';
 
   // Base plan IDs for Android Google Play Console
   String get androidMonthlyPlanId => 'monthly';
   String get androidYearlyPlanId => 'yearly';
 
+  /// Get active base group according to platform
+  String get activeBaseGroup =>
+      Platform.isAndroid ? androidBaseGroup : iosBaseGroup;
+
   Set<String> get productIds {
     if (Platform.isAndroid) {
-      return {baseGroup};
+      return {androidBaseGroup};
     }
     return {monthly, yearly};
   }

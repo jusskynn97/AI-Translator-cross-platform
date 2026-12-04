@@ -136,7 +136,7 @@ class IapService {
 
       for (var product in response.productDetails) {
         // Only process the Android baseGroup subscription product
-        if (product.id != AppKeys.iap.baseGroup) {
+        if (product.id != AppKeys.iap.activeBaseGroup) {
           log('Skipping product: ${product.id}', name: _tag);
           continue;
         }

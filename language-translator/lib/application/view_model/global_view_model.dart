@@ -1,4 +1,5 @@
 import 'dart:ui';
+import 'package:ai_language_translator/domain/repository/settings_repository.dart';
 import 'package:ai_language_translator/service/admob/admob_service.dart';
 import 'package:ai_language_translator/service/connectivity_service/connectivity_service.dart';
 import 'package:ai_language_translator/utility/enumeration/translation_language.dart';
@@ -20,6 +21,7 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
     this._lifecycleObserver,
     this._connectivityService,
     this._admobService,
+    this._settingRepository,
   ) : super(const GlobalViewModelState()) {
     _initialize();
   }
@@ -27,6 +29,7 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
   final AppLifecycleObserver _lifecycleObserver;
   final ConnectivityService _connectivityService;
   final AdmobService _admobService;
+  final SettingsRepository _settingRepository;
 
   bool get isPro => state.isPro;
 
@@ -51,21 +54,22 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
 
   /// Initialize global data
   Future<void> _initialize() async {
-    _observeConnectivity();
-
+    await _loadStatusAccount();
     await _initAdmob();
 
     if (!isPro) {
       _startAppOpenAdLifecycle();
     }
+    _observeConnectivity();
   }
 
   /// Sync the user's Pro status from the user profile API into global state.
-  void updateAccountType(bool isPro) {
-    final level = isPro ? AccessLevel.pro : AccessLevel.free;
-    if (state.accountType != level) {
+  void updateAccountType(AccessLevel accessLevel) {
+    final isPro = accessLevel == .pro;
+
+    if (state.accountType != accessLevel) {
       _admobService.updateProStatus(isPro);
-      emit(state.copyWith(accountType: level));
+      emit(state.copyWith(accountType: accessLevel));
       // If user just became Pro, stop observing lifecycle for app-open ads.
       if (isPro) {
         _lifecycleSubscription?.cancel();
@@ -195,13 +199,28 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
           _lifecycleObserver.canTriggerAdOnResume) {
         // Only show Ad if still a normal user (double check)
         if (!state.isPro) {
-          // TODO: Uncomment when Admob Service is ready
-          // _admobService.showAppOpenAd();
+          _admobService.showAppOpenAd();
         }
       }
     });
-    // TODO: Uncomment when Admob Service is ready
     _admobService.preloadAppOpenAd(showAfterLoad: true);
     _admobService.preloadInterstitialAd();
+  }
+
+  Future<void> _loadStatusAccount() async {
+    final isPro = _settingRepository.isPro;
+    final expiryTime = _settingRepository.expiryTime;
+
+    if (isPro && expiryTime != null) {
+      if (DateTime.now().isAfter(expiryTime)) {
+        // Subscription has expired client-side
+        await _settingRepository.setProStatus(false);
+        setAccountType(AccessLevel.free);
+      } else {
+        setAccountType(AccessLevel.pro);
+      }
+    } else if (isPro) {
+      setAccountType(AccessLevel.pro);
+    }
   }
 }

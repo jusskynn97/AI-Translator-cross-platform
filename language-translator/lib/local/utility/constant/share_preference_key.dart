@@ -10,4 +10,7 @@ final class SharedPreferenceKey {
   static const String onlineVoicePrefix = 'online_voice_';
   static const String offlineVoicePrefix = 'offline_voice_';
   static const String playbackSpeed = 'playback_speed';
+  static const String purchaseTime = 'purchase_time';
+  static const String purchasedPackage = 'purchased_package';
+  static const String expiryTime = 'expiry_time';
 }
