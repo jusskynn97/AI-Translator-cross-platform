@@ -30,6 +30,14 @@ class SettingNavigator extends BaseNavigator {
     router.pushNamed(RouterEndpoint.settingOfflinePackage.name);
   }
 
+  void goToTerm() {
+    router.pushNamed(RouterEndpoint.term.name);
+  }
+
+  void goToPrivacy() {
+    router.pushNamed(RouterEndpoint.privacy.name);
+  }
+
   void goToFeedback() {
     router.pushNamed(RouterEndpoint.feedback.name);
   }

@@ -9,6 +9,7 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+
 import 'package:ai_language_translator/application/dependency_injection/dependency_injection.dart'
     as _i1061;
 import 'package:ai_language_translator/application/lifecycle/app_lifecycle_observer.dart'
@@ -73,6 +74,8 @@ import 'package:ai_language_translator/presentation/screen/onboarding/view_model
     as _i971;
 import 'package:ai_language_translator/presentation/screen/premium_upgrade/premium_upgrade_navigator.dart'
     as _i706;
+import 'package:ai_language_translator/presentation/screen/privacy/privacy_navigator.dart'
+    as _i541;
 import 'package:ai_language_translator/presentation/screen/report_translation_result/report_translation_result_navigator.dart'
     as _i491;
 import 'package:ai_language_translator/presentation/screen/report_translation_result/view_model/report_translation_result_view_model.dart'
@@ -95,6 +98,8 @@ import 'package:ai_language_translator/presentation/screen/setting_translation_v
     as _i880;
 import 'package:ai_language_translator/presentation/screen/splash/splash_navigator.dart'
     as _i809;
+import 'package:ai_language_translator/presentation/screen/term/term_navigator.dart'
+    as _i170;
 import 'package:ai_language_translator/presentation/screen/voice/view_model/voice_view_model.dart'
     as _i500;
 import 'package:ai_language_translator/presentation/screen/voice/voice_navigator.dart'
@@ -105,6 +110,7 @@ import 'package:ai_language_translator/service/camera_service/camera_service.dar
     as _i295;
 import 'package:ai_language_translator/service/connectivity_service/connectivity_service.dart'
     as _i192;
+import 'package:ai_language_translator/service/iap/iap_service.dart' as _i849;
 import 'package:ai_language_translator/service/tts_service/tts_service.dart'
     as _i676;
 import 'package:ai_language_translator/utility/enumeration/translation_language.dart'
@@ -145,6 +151,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.singleton<_i583.GoRouter>(
       () => globalDependencyInjectionModule.router(),
     );
+    gh.singleton<_i849.IapService>(() => _i849.IapService());
     gh.lazySingleton<_i461.AppLifecycleObserver>(
       () => _i461.AppLifecycleObserver(),
     );
@@ -197,6 +204,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i706.PremiumUpgradeNavigator>(
       () => _i706.PremiumUpgradeNavigator(router: gh<_i583.GoRouter>()),
     );
+    gh.factory<_i541.PrivacyNavigator>(
+      () => _i541.PrivacyNavigator(router: gh<_i583.GoRouter>()),
+    );
     gh.factory<_i491.ReportTranslationResultNavigator>(
       () =>
           _i491.ReportTranslationResultNavigator(router: gh<_i583.GoRouter>()),
@@ -216,6 +226,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i809.SplashNavigator>(
       () => _i809.SplashNavigator(router: gh<_i583.GoRouter>()),
+    );
+    gh.factory<_i170.TermNavigator>(
+      () => _i170.TermNavigator(router: gh<_i583.GoRouter>()),
     );
     gh.factory<_i863.VoiceNavigator>(
       () => _i863.VoiceNavigator(router: gh<_i583.GoRouter>()),

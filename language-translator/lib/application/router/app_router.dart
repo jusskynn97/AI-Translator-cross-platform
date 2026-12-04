@@ -1,3 +1,4 @@
+import 'package:ai_language_translator/presentation/screen/privacy/privacy_page.dart';
 import 'package:ai_language_translator/presentation/screen/splash/splash_page.dart';
 import 'package:ai_language_translator/presentation/screen/camera/camera_page.dart';
 import 'package:ai_language_translator/presentation/screen/conversation/conversation_page.dart';
@@ -16,6 +17,7 @@ import 'package:ai_language_translator/presentation/screen/setting_offline_packa
 import 'package:ai_language_translator/presentation/screen/setting_playback_speed/setting_playback_speed_page.dart';
 import 'package:ai_language_translator/presentation/screen/report_translation_result/report_translation_result_page.dart';
 import 'package:ai_language_translator/presentation/screen/setting_translation_voice/setting_translation_voice_page.dart';
+import 'package:ai_language_translator/presentation/screen/term/term_page.dart';
 import 'package:ai_language_translator/presentation/screen/voice/voice_page.dart';
 import 'package:ai_language_translator/presentation/screen/main/main_page.dart';
 import 'package:go_router/go_router.dart';
@@ -39,6 +41,8 @@ final class AppRouter {
       _onboarding,
       _premiumUpgrade,
       _reportTranslationResult,
+      _term,
+      _privacy,
     ],
   );
   StatefulShellRoute get _mainShell => StatefulShellRoute.indexedStack(
@@ -188,6 +192,19 @@ final class AppRouter {
     builder: (context, state) =>
         HistoryDetailPage(item: state.extra as HistoryItemModel?),
   );
+
+  GoRoute get _term => GoRoute(
+    name: RouterEndpoint.term.name,
+    path: RouterEndpoint.term.path,
+    builder: (context, state) => const TermPage(),
+  );
+
+  GoRoute get _privacy => GoRoute(
+    name: RouterEndpoint.privacy.name,
+    path: RouterEndpoint.privacy.path,
+    builder: (context, state) => const PrivacyPage(),
+  );
+
   GoRoute get _feedback => GoRoute(
     name: RouterEndpoint.feedback.name,
     path: RouterEndpoint.feedback.path,
