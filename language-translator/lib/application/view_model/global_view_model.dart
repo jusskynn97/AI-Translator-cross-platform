@@ -195,12 +195,10 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
           _lifecycleObserver.canTriggerAdOnResume) {
         // Only show Ad if still a normal user (double check)
         if (!state.isPro) {
-          // TODO: Uncomment when Admob Service is ready
-          // _admobService.showAppOpenAd();
+          _admobService.showAppOpenAd();
         }
       }
     });
-    // TODO: Uncomment when Admob Service is ready
     _admobService.preloadAppOpenAd(showAfterLoad: true);
     _admobService.preloadInterstitialAd();
   }
