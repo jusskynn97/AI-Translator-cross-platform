@@ -3,6 +3,7 @@ import 'dart:developer' show log;
 import 'package:ai_language_translator/service/notification/fcm_helper.dart';
 import 'package:ai_language_translator/service/notification/local_notification_service.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 
 @lazySingleton
@@ -32,6 +33,13 @@ class FcmService {
     _localNotificationsService = LocalNotificationsService.instance();
     await _localNotificationsService?.init();
 
+    await FirebaseMessaging.instance
+        .setForegroundNotificationPresentationOptions(
+          alert: true,
+          badge: true,
+          sound: true,
+        );
+
     // Listen for messages when the app is in foreground
     FirebaseMessaging.onMessage.listen(_onForegroundMessage);
 
@@ -47,15 +55,20 @@ class FcmService {
 
   /// Handles messages received while the app is in the foreground
   void _onForegroundMessage(RemoteMessage message) {
-    log('Foreground message received: ${message.data}');
-    final notificationData = message.notification;
-    if (notificationData != null) {
-      // Display a local notification using the service
-      _localNotificationsService?.showNotification(
-        notificationData.title,
-        notificationData.body,
-        jsonEncode(message.data),
-      );
+    log(
+      'Foreground message received: ${message.data} ${message.notification?.apple} ${message.notification?.title}',
+    );
+
+    if (defaultTargetPlatform == .android) {
+      final notificationData = message.notification;
+      if (notificationData != null) {
+        // Display a local notification using the service
+        _localNotificationsService?.showNotification(
+          notificationData.title,
+          notificationData.body,
+          jsonEncode(message.data),
+        );
+      }
     }
   }
 
