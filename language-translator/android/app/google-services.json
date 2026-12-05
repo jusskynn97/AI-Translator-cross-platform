@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1059436853347",
+    "project_id": "ailanguagetranslator-2026",
+    "storage_bucket": "ailanguagetranslator-2026.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1059436853347:android:c8eb880eea26972965a056",
+        "android_client_info": {
+          "package_name": "com.hikoni.ailanguagetranslator"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCqLTwL4BcTj6qpsJ2c39C1ldjrxcD6r-E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
