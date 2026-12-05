@@ -50,9 +50,10 @@ class LocalNotificationsService {
     final initializationSettings = const InitializationSettings(
       android: AndroidInitializationSettings(FcmConstant.icon),
       iOS: DarwinInitializationSettings(
-        requestAlertPermission: false,
-        requestBadgePermission: false,
-        requestSoundPermission: false,
+        requestAlertPermission: true,
+        requestBadgePermission: true,
+        requestSoundPermission: true,
+        notificationCategories: [],
       ),
     );
 
@@ -93,7 +94,12 @@ class LocalNotificationsService {
         importance: Importance.max,
         priority: Priority.high,
       ),
-      iOS: DarwinNotificationDetails(),
+      iOS: DarwinNotificationDetails(
+        presentAlert: true,
+        presentBadge: true,
+        presentSound: true,
+        interruptionLevel: .active,
+      ),
     );
 
     // Display the notification

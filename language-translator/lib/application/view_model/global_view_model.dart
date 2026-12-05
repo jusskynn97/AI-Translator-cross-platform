@@ -1,8 +1,13 @@
+import 'dart:developer';
 import 'dart:ui';
+import 'package:ai_language_translator/domain/repository/ad_repository.dart';
+import 'package:ai_language_translator/domain/repository/app_tracking_repository.dart';
 import 'package:ai_language_translator/service/admob/admob_service.dart';
 import 'package:ai_language_translator/service/connectivity_service/connectivity_service.dart';
+import 'package:ai_language_translator/service/notification/fcm_service.dart';
 import 'package:ai_language_translator/utility/enumeration/translation_language.dart';
 import 'package:ai_language_translator/utility/enumeration/language_type.dart';
+import 'package:ai_language_translator/utility/helper/result.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
@@ -20,6 +25,9 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
     this._lifecycleObserver,
     this._connectivityService,
     this._admobService,
+    this._fcmService,
+    this._appTrackingRepository,
+    this._adRepository,
   ) : super(const GlobalViewModelState()) {
     _initialize();
   }
@@ -27,10 +35,14 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
   final AppLifecycleObserver _lifecycleObserver;
   final ConnectivityService _connectivityService;
   final AdmobService _admobService;
+  final FcmService _fcmService;
+  final AppTrackingRepository _appTrackingRepository;
+  final AdRepository _adRepository;
 
   bool get isPro => state.isPro;
 
   StreamSubscription? _lifecycleSubscription;
+  StreamSubscription? _fcmTokenSubscription;
 
   StreamSubscription<bool>? _connectivitySubscription;
 
@@ -56,8 +68,11 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
     await _initAdmob();
 
     if (!isPro) {
+      _loadFullscreenAdFrequency();
       _startAppOpenAdLifecycle();
     }
+
+    _trackInstallAndUpdateToken();
   }
 
   /// Sync the user's Pro status from the user profile API into global state.
@@ -201,5 +216,32 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
     });
     _admobService.preloadAppOpenAd(showAfterLoad: true);
     _admobService.preloadInterstitialAd();
+  }
+
+  /// Track install/open event with FCM token
+  Future<void> _trackInstallAndUpdateToken() async {
+    _fcmService.init();
+
+    // Get current token and send install event for first time open app
+    final token = await _fcmService.getToken();
+    log("Fcm Token: $token");
+    await _appTrackingRepository.sendInstallEvent(fcmToken: token);
+
+    // Update token if it is changed
+    _fcmTokenSubscription?.cancel();
+    _fcmTokenSubscription = _fcmService.onTokenRefresh.listen((token) {
+      _appTrackingRepository.sendInstallEvent(fcmToken: token);
+    });
+  }
+
+  Future<void> _loadFullscreenAdFrequency() async {
+    final result = await _adRepository.getFullscreenAdFrequency();
+    switch (result) {
+      case Success(data: final frequency):
+        _admobService.fullscreenAdRandomness = frequency;
+        break;
+      case Error():
+        break;
+    }
   }
 }

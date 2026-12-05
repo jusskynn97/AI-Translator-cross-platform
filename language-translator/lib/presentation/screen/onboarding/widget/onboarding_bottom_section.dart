@@ -1,5 +1,7 @@
+// ignore_for_file: use_build_context_synchronously
 import 'package:ai_language_translator/presentation/common/widget/common_button.dart';
 import 'package:ai_language_translator/presentation/screen/onboarding/onboarding_navigator.dart';
+import 'package:ai_language_translator/presentation/screen/onboarding/view_model/onboarding_view_model.dart';
 import 'package:ai_language_translator/presentation/screen/onboarding/widget/page_indicator.dart';
 import 'package:ai_language_translator/utility/constant/asset_constant.dart';
 import 'package:ai_language_translator/utility/extension/build_context.dart';
@@ -65,7 +67,7 @@ class OnboardingBottomSection extends StatelessWidget {
     );
   }
 
-  void _handleNextPage(BuildContext context) {
+  void _handleNextPage(BuildContext context) async {
     final isLastPage = currentPage == pageCount - 1;
     if (!isLastPage) {
       pageController.nextPage(
@@ -73,6 +75,7 @@ class OnboardingBottomSection extends StatelessWidget {
         curve: Curves.easeInOut,
       );
     } else {
+      await context.read<OnboardingViewModel>().requestAllPermissions();
       context.read<OnboardingNavigator>().goToPremiumUpgrade();
     }
   }
