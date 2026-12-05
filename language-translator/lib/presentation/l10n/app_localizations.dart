@@ -610,6 +610,18 @@ abstract class AppLocalizations {
   /// **'Offline mode supports basic text translation and short voice translation only.'**
   String get setting_offline_note;
 
+  /// No description provided for @setting_offline_downloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading...'**
+  String get setting_offline_downloading;
+
+  /// No description provided for @setting_offline_deleting.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting...'**
+  String get setting_offline_deleting;
+
   /// No description provided for @conversation_how_it_work.
   ///
   /// In en, this message translates to:

@@ -1,10 +1,10 @@
 import 'package:ai_language_translator/domain/model/offline_package.dart';
+import 'package:ai_language_translator/presentation/common/widget/common_button.dart';
 import 'package:ai_language_translator/presentation/screen/setting_offline_package/setting_offline_package_navigator.dart';
 import 'package:ai_language_translator/presentation/screen/setting_offline_package/view_model/setting_offline_package_state.dart';
 import 'package:ai_language_translator/presentation/screen/setting_offline_package/view_model/setting_offline_package_view_model.dart';
 import 'package:ai_language_translator/presentation/screen/setting_offline_package/widget/offline_storage_card.dart';
 import 'package:ai_language_translator/presentation/screen/setting_offline_package/widget/package_list_item.dart';
-import 'package:ai_language_translator/presentation/common/widget/common_button.dart';
 import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
 import 'package:ai_language_translator/presentation/theme/app_text_palette.dart';
 import 'package:ai_language_translator/utility/extension/build_context.dart';
@@ -43,16 +43,22 @@ class SettingOfflinePackageTabletLayout extends StatelessWidget {
           BlocSelector<
             SettingOfflinePackageViewModel,
             SettingOfflinePackageState,
-            ({List<OfflinePackage> ready, List<OfflinePackage> available})
+            ({
+              List<OfflinePackage> ready,
+              List<OfflinePackage> available,
+              bool isLoading,
+            })
           >(
             selector: (state) => (
               ready: state.readyPackages,
               available: state.availablePackages,
+              isLoading: state.status == .loading,
             ),
-            builder: (context, packages) => _PackageLayout(
+            builder: (context, data) => _PackageLayout(
               isLandscape: isLandscape,
-              readyPackages: packages.ready,
-              availablePackages: packages.available,
+              readyPackages: data.ready,
+              availablePackages: data.available,
+              isLoading: data.isLoading,
             ),
           ),
           Padding(
@@ -79,6 +85,7 @@ class _PackageLayout extends StatelessWidget {
     required this.isLandscape,
     required this.readyPackages,
     required this.availablePackages,
+    this.isLoading = false,
   });
 
   final bool isLandscape;
@@ -89,15 +96,19 @@ class _PackageLayout extends StatelessWidget {
   /// List of offline packages that are available for download
   final List<OfflinePackage> availablePackages;
 
+  final bool isLoading;
+
   @override
   Widget build(BuildContext context) {
     final readySection = _PackageSection(
       title: context.l10n.setting_offline_ready,
       packages: readyPackages,
+      isLoading: isLoading,
     );
     final availableSection = _PackageSection(
       title: context.l10n.setting_offline_available,
       packages: availablePackages,
+      isLoading: isLoading,
     );
 
     if (isLandscape) {
@@ -116,10 +127,15 @@ class _PackageLayout extends StatelessWidget {
 }
 
 class _PackageSection extends StatelessWidget {
-  const _PackageSection({required this.title, required this.packages});
+  const _PackageSection({
+    required this.title,
+    required this.packages,
+    this.isLoading = false,
+  });
 
   final String title;
   final List<OfflinePackage> packages;
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) {
@@ -139,8 +155,25 @@ class _PackageSection extends StatelessWidget {
           ),
         ),
         SizedBox(height: context.h(16)),
+        // If loading and list is empty, display progress spinner
+        if (isLoading && packages.isEmpty)
+          const Center(
+            child: Padding(
+              padding: .symmetric(vertical: 24),
+              child: SizedBox(
+                width: 24,
+                height: 24,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2.5,
+                  valueColor: AlwaysStoppedAnimation<Color>(
+                    AppColorsPalette.indigo700,
+                  ),
+                ),
+              ),
+            ),
+          )
         // If there are no packages, display a message indicating that there are no items
-        if (packages.isEmpty)
+        else if (packages.isEmpty)
           Center(
             child: Text(
               context.l10n.setting_offline_no_items,

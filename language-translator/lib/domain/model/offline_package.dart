@@ -22,4 +22,24 @@ class OfflinePackage {
 
   bool get isBiLanguage =>
       type == .translation && fromLanguage != null && toLanguage != null;
+
+  OfflinePackage copyWith({
+    String? id,
+    String? name,
+    TranslationLanguage? fromLanguage,
+    TranslationLanguage? toLanguage,
+    PackageType? type,
+    String? size,
+    bool? isReady,
+  }) {
+    return OfflinePackage(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      fromLanguage: fromLanguage ?? this.fromLanguage,
+      toLanguage: toLanguage ?? this.toLanguage,
+      type: type ?? this.type,
+      size: size ?? this.size,
+      isReady: isReady ?? this.isReady,
+    );
+  }
 }

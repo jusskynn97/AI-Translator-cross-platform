@@ -49,12 +49,9 @@ class TranslationViewModel extends BaseCubit<TranslationState> {
 
     if (savedSource == null && savedTarget == null) return;
 
-    emit(
-      state.copyWith(
-        sourceLanguage: savedSource,
-        targetLanguage: savedTarget ?? state.targetLanguage,
-      ),
-    );
+    final target = savedTarget ?? state.targetLanguage;
+
+    emit(state.copyWith(sourceLanguage: savedSource, targetLanguage: target));
   }
 
   /// Kicks off an unawaited background check for the given language: if the

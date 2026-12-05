@@ -1,58 +1,157 @@
 import 'package:ai_language_translator/domain/model/offline_package.dart';
-import 'package:ai_language_translator/presentation/screen/setting_offline_package/view_model/setting_offline_package_state.dart';
-import 'package:ai_language_translator/utility/constant/offline_package_constant.dart';
-import 'package:injectable/injectable.dart';
+import 'package:ai_language_translator/domain/repository/offline_package_repository.dart';
 import 'package:ai_language_translator/presentation/common/base/base_view_model.dart';
+import 'package:ai_language_translator/presentation/screen/setting_offline_package/view_model/setting_offline_package_state.dart';
+import 'package:ai_language_translator/utility/extension/offline_package.dart';
+import 'package:ai_language_translator/utility/helper/nullable.dart';
+import 'package:ai_language_translator/utility/helper/result.dart';
+import 'package:injectable/injectable.dart';
 
 @injectable
 class SettingOfflinePackageViewModel
     extends BaseCubit<SettingOfflinePackageState> {
-  SettingOfflinePackageViewModel()
+  SettingOfflinePackageViewModel(this._offlinePackageRepository)
     : super(
-        // TODO: Remove mock data
         const SettingOfflinePackageState(
-          storageUsed: 1.2,
-          storageTotal: 32,
-          readyPackages: OfflinePackageConstant.readyPackages,
-          availablePackages: OfflinePackageConstant.availablePackages,
+          storageUsed: 0.0,
+          storageTotal: 32.0,
+          readyPackages: [],
+          availablePackages: [],
         ),
-      );
-
-  void deletePackage(OfflinePackage package) {
-    // Remove the package from readyPackages and add it back to availablePackages
-    final newReady = List<OfflinePackage>.from(state.readyPackages)
-      ..removeWhere((p) => p.id == package.id);
-    final newAvailable = [
-      ...state.availablePackages,
-      OfflinePackage(
-        id: package.id,
-        name: package.name,
-        type: package.type,
-        size: package.size,
-        isReady: false,
-      ),
-    ];
-    emit(
-      state.copyWith(readyPackages: newReady, availablePackages: newAvailable),
-    );
+      ) {
+    loadPackages();
   }
 
-  void downloadPackage(OfflinePackage package) {
-    // Remove the package from availablePackages and add it to readyPackages
-    final newAvailable = List<OfflinePackage>.from(state.availablePackages)
-      ..removeWhere((p) => p.id == package.id);
-    final newReady = [
-      ...state.readyPackages,
-      OfflinePackage(
-        id: package.id,
-        name: package.name,
-        type: package.type,
-        size: package.size,
-        isReady: true,
-      ),
-    ];
+  final OfflinePackageRepository _offlinePackageRepository;
+
+  Future<void> loadPackages() async {
+    if (isClosed) return;
+    if (state.readyPackages.isEmpty && state.availablePackages.isEmpty) {
+      emit(state.copyWith(status: .loading));
+    }
+    final result = await _offlinePackageRepository.getOfflinePackages();
+    if (isClosed) return;
+
+    if (result is Success<List<OfflinePackage>>) {
+      final packages = result.data;
+      final ready = packages.where((p) => p.isReady).toList();
+      final available = packages.where((p) => !p.isReady).toList();
+
+      emit(
+        state.copyWith(
+          status: .success,
+          readyPackages: ready,
+          availablePackages: available,
+          storageUsed: ready.totalStorageUsedGb,
+        ),
+      );
+    } else if (result is Error<List<OfflinePackage>>) {
+      emit(
+        state.copyWith(
+          status: .failure,
+          errorMessage: Nullable(result.message ?? result.error.toString()),
+        ),
+      );
+    }
+  }
+
+  Future<void> downloadPackage(OfflinePackage package) async {
+    if (isClosed || state.downloadingPackageIds.contains(package.id)) return;
     emit(
-      state.copyWith(readyPackages: newReady, availablePackages: newAvailable),
+      state.copyWith(
+        downloadingPackageIds: {...state.downloadingPackageIds, package.id},
+        downloadProgress: {...state.downloadProgress, package.id: 0.0},
+      ),
     );
+    try {
+      final result = await _offlinePackageRepository.downloadPackage(
+        package,
+        onProgress: (progress) {
+          if (isClosed) return;
+          emit(
+            state.copyWith(
+              downloadProgress: {
+                ...state.downloadProgress,
+                package.id: progress,
+              },
+            ),
+          );
+        },
+      );
+      if (result is Success && !isClosed) {
+        final updatedAvailable = state.availablePackages
+            .where((p) => p.id != package.id)
+            .toList();
+        final downloadedPackage = package.copyWith(isReady: true);
+        final updatedReady = [...state.readyPackages, downloadedPackage];
+        final updatedDownloading = Set<String>.from(state.downloadingPackageIds)
+          ..remove(package.id);
+        final updatedProgress = Map<String, double>.from(state.downloadProgress)
+          ..remove(package.id);
+
+        emit(
+          state.copyWith(
+            readyPackages: updatedReady,
+            availablePackages: updatedAvailable,
+            downloadingPackageIds: updatedDownloading,
+            downloadProgress: updatedProgress,
+            storageUsed: updatedReady.totalStorageUsedGb,
+          ),
+        );
+
+        await loadPackages();
+      }
+    } finally {
+      if (!isClosed) {
+        final updatedDownloading = Set<String>.from(state.downloadingPackageIds)
+          ..remove(package.id);
+        final updatedProgress = Map<String, double>.from(state.downloadProgress)
+          ..remove(package.id);
+        emit(
+          state.copyWith(
+            downloadingPackageIds: updatedDownloading,
+            downloadProgress: updatedProgress,
+          ),
+        );
+      }
+    }
+  }
+
+  Future<void> deletePackage(OfflinePackage package) async {
+    if (isClosed || state.deletingPackageIds.contains(package.id)) return;
+    emit(
+      state.copyWith(
+        deletingPackageIds: {...state.deletingPackageIds, package.id},
+      ),
+    );
+    try {
+      final result = await _offlinePackageRepository.deletePackage(package);
+      if (result is Success && !isClosed) {
+        final updatedReady = state.readyPackages
+            .where((p) => p.id != package.id)
+            .toList();
+        final unreadyPackage = package.copyWith(isReady: false);
+        final updatedAvailable = [...state.availablePackages, unreadyPackage];
+        final updatedDeleting = Set<String>.from(state.deletingPackageIds)
+          ..remove(package.id);
+
+        emit(
+          state.copyWith(
+            readyPackages: updatedReady,
+            availablePackages: updatedAvailable,
+            deletingPackageIds: updatedDeleting,
+            storageUsed: updatedReady.totalStorageUsedGb,
+          ),
+        );
+
+        await loadPackages();
+      }
+    } finally {
+      if (!isClosed) {
+        final updatedDeleting = Set<String>.from(state.deletingPackageIds)
+          ..remove(package.id);
+        emit(state.copyWith(deletingPackageIds: updatedDeleting));
+      }
+    }
   }
 }

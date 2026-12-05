@@ -9,7 +9,6 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-
 import 'package:ai_language_translator/application/dependency_injection/dependency_injection.dart'
     as _i1061;
 import 'package:ai_language_translator/application/lifecycle/app_lifecycle_observer.dart'
@@ -22,12 +21,16 @@ import 'package:ai_language_translator/domain/repository/auth_repository.dart'
     as _i14;
 import 'package:ai_language_translator/domain/repository/feedback_repository.dart'
     as _i976;
+import 'package:ai_language_translator/domain/repository/offline_package_repository.dart'
+    as _i231;
 import 'package:ai_language_translator/domain/repository/settings_repository.dart'
     as _i51;
 import 'package:ai_language_translator/domain/repository/translation_repository.dart'
     as _i1051;
 import 'package:ai_language_translator/local/data_source/settings_local_data_source.dart'
     as _i692;
+import 'package:ai_language_translator/local/repository_implementation/offline_package_repository_impl.dart'
+    as _i43;
 import 'package:ai_language_translator/local/repository_implementation/settings_repository_impl.dart'
     as _i856;
 import 'package:ai_language_translator/network/configuration/dio_configuration.dart'
@@ -111,6 +114,10 @@ import 'package:ai_language_translator/service/camera_service/camera_service.dar
 import 'package:ai_language_translator/service/connectivity_service/connectivity_service.dart'
     as _i192;
 import 'package:ai_language_translator/service/iap/iap_service.dart' as _i849;
+import 'package:ai_language_translator/service/mlkit_translation_service/mlkit_translation_service.dart'
+    as _i568;
+import 'package:ai_language_translator/service/notification/fcm_service.dart'
+    as _i441;
 import 'package:ai_language_translator/service/tts_service/tts_service.dart'
     as _i676;
 import 'package:ai_language_translator/utility/enumeration/translation_language.dart'
@@ -144,9 +151,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i873.ReportTranslationResultViewModel>(
       () => _i873.ReportTranslationResultViewModel(),
     );
-    gh.factory<_i166.SettingOfflinePackageViewModel>(
-      () => _i166.SettingOfflinePackageViewModel(),
-    );
     gh.factory<_i500.VoiceViewModel>(() => _i500.VoiceViewModel());
     gh.singleton<_i583.GoRouter>(
       () => globalDependencyInjectionModule.router(),
@@ -163,10 +167,24 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i192.ConnectivityService>(
       () => _i192.ConnectivityService(),
     );
+    gh.lazySingleton<_i568.MlKitTranslationService>(
+      () => _i568.MlKitTranslationService(),
+    );
+    gh.lazySingleton<_i441.FcmService>(() => _i441.FcmService());
+    gh.lazySingleton<_i231.OfflinePackageRepository>(
+      () => _i43.OfflinePackageRepositoryImpl(
+        gh<_i568.MlKitTranslationService>(),
+      ),
+    );
     await gh.factoryAsync<String>(
       () => globalDependencyInjectionModule.deviceID,
       instanceName: 'deviceID',
       preResolve: true,
+    );
+    gh.factory<_i166.SettingOfflinePackageViewModel>(
+      () => _i166.SettingOfflinePackageViewModel(
+        gh<_i231.OfflinePackageRepository>(),
+      ),
     );
     gh.lazySingleton<_i692.SettingsLocalDataSource>(
       () => _i692.SettingsLocalDataSource(gh<_i460.SharedPreferences>()),
@@ -296,17 +314,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i1039.TranslationDataSource>(
       () => _i1039.TranslationDataSource(gh<_i361.Dio>(instanceName: 'appDio')),
     );
-    gh.lazySingleton<_i1051.TranslationRepository>(
-      () => _i426.TranslationRepositoryImpl(gh<_i1039.TranslationDataSource>()),
-    );
-    gh.lazySingleton<_i1015.TranslationViewModel>(
-      () => _i1015.TranslationViewModel(
-        gh<_i1051.TranslationRepository>(),
-        gh<_i51.SettingsRepository>(),
-        gh<_i676.TtsService>(),
-        gh<_i192.ConnectivityService>(),
-      ),
-    );
     gh.lazySingleton<_i14.AuthRepository>(
       () => _i899.AuthRepositoryImpl(
         gh<_i467.AuthDataSource>(),
@@ -315,6 +322,13 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i976.FeedbackRepository>(
       () => _i990.FeedbackRepositoryImpl(gh<_i781.FeedbackDataSource>()),
+    );
+    gh.lazySingleton<_i1051.TranslationRepository>(
+      () => _i426.TranslationRepositoryImpl(
+        gh<_i1039.TranslationDataSource>(),
+        gh<_i568.MlKitTranslationService>(),
+        gh<_i192.ConnectivityService>(),
+      ),
     );
     gh.factoryParam<
       _i880.SettingTranslationVoiceViewModel,
@@ -338,6 +352,14 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i786.FeedbackViewModel>(
       () => _i786.FeedbackViewModel(gh<_i976.FeedbackRepository>()),
+    );
+    gh.lazySingleton<_i1015.TranslationViewModel>(
+      () => _i1015.TranslationViewModel(
+        gh<_i1051.TranslationRepository>(),
+        gh<_i51.SettingsRepository>(),
+        gh<_i676.TtsService>(),
+        gh<_i192.ConnectivityService>(),
+      ),
     );
     return this;
   }

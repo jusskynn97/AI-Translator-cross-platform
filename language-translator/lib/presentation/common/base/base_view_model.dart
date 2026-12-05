@@ -149,6 +149,12 @@ mixin BaseCallDataHandler<S extends BaseState> on BlocBase<S> {
 abstract class BaseCubit<S extends BaseState> extends Cubit<S>
     with BaseCallDataHandler<S> {
   BaseCubit(super.initialState);
+
+  @override
+  void emit(S state) {
+    if (isClosed) return;
+    super.emit(state);
+  }
 }
 
 /// Base class for Bloc-style state management, provides access to [BaseCallDataHandler].
