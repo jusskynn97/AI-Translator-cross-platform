@@ -74,6 +74,8 @@ import 'package:ai_language_translator/presentation/screen/onboarding/view_model
     as _i971;
 import 'package:ai_language_translator/presentation/screen/premium_upgrade/premium_upgrade_navigator.dart'
     as _i706;
+import 'package:ai_language_translator/presentation/screen/premium_upgrade/view_model/premium_upgrade_view_model.dart'
+    as _i1000;
 import 'package:ai_language_translator/presentation/screen/privacy/privacy_navigator.dart'
     as _i541;
 import 'package:ai_language_translator/presentation/screen/report_translation_result/report_translation_result_navigator.dart'
@@ -111,6 +113,8 @@ import 'package:ai_language_translator/service/camera_service/camera_service.dar
 import 'package:ai_language_translator/service/connectivity_service/connectivity_service.dart'
     as _i192;
 import 'package:ai_language_translator/service/iap/iap_service.dart' as _i849;
+import 'package:ai_language_translator/service/notification/fcm_service.dart'
+    as _i441;
 import 'package:ai_language_translator/service/tts_service/tts_service.dart'
     as _i676;
 import 'package:ai_language_translator/utility/enumeration/translation_language.dart'
@@ -163,6 +167,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i192.ConnectivityService>(
       () => _i192.ConnectivityService(),
     );
+    gh.lazySingleton<_i441.FcmService>(() => _i441.FcmService());
     await gh.factoryAsync<String>(
       () => globalDependencyInjectionModule.deviceID,
       instanceName: 'deviceID',
@@ -240,23 +245,30 @@ extension GetItInjectableX on _i174.GetIt {
         gh<String>(instanceName: 'deviceID'),
       ),
     );
-    gh.lazySingleton<_i712.GlobalViewModel>(
-      () => _i712.GlobalViewModel(
-        gh<_i461.AppLifecycleObserver>(),
-        gh<_i192.ConnectivityService>(),
-        gh<_i787.AdmobService>(),
-      ),
-    );
     gh.factory<_i542.CameraViewModel>(
       () => _i542.CameraViewModel(gh<_i295.CameraService>()),
     );
     gh.lazySingleton<_i51.SettingsRepository>(
       () => _i856.SettingsRepositoryImpl(gh<_i692.SettingsLocalDataSource>()),
     );
+    gh.factory<_i1000.PremiumUpgradeViewModel>(
+      () => _i1000.PremiumUpgradeViewModel(
+        gh<_i849.IapService>(),
+        gh<_i51.SettingsRepository>(),
+      ),
+    );
     gh.singleton<_i361.Dio>(
       () =>
           globalDependencyInjectionModule.hubDio(gh<_i855.DioConfiguration>()),
       instanceName: 'hubDio',
+    );
+    gh.lazySingleton<_i712.GlobalViewModel>(
+      () => _i712.GlobalViewModel(
+        gh<_i461.AppLifecycleObserver>(),
+        gh<_i192.ConnectivityService>(),
+        gh<_i787.AdmobService>(),
+        gh<_i51.SettingsRepository>(),
+      ),
     );
     gh.singleton<_i361.Dio>(
       () =>
