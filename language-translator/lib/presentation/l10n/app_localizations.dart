@@ -1251,6 +1251,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong. Please try again.'**
   String get something_went_wrong;
+
+  /// No description provided for @document_pro_dialog_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock Document Translation'**
+  String get document_pro_dialog_title;
+
+  /// No description provided for @document_pro_dialog_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Document translation is available exclusively for Pro members. Upgrade now to translate PDF and DOCX documents effortlessly.'**
+  String get document_pro_dialog_description;
+
+  /// No description provided for @document_pro_dialog_upgrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade to Pro'**
+  String get document_pro_dialog_upgrade;
+
+  /// No description provided for @document_pro_dialog_cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Maybe Later'**
+  String get document_pro_dialog_cancel;
+
+  /// No description provided for @conversation_coming_soon_dialog_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming Soon'**
+  String get conversation_coming_soon_dialog_title;
+
+  /// No description provided for @conversation_coming_soon_dialog_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Real-time conversation mode is currently under development. Stay tuned for future updates!'**
+  String get conversation_coming_soon_dialog_description;
+
+  /// No description provided for @conversation_coming_soon_dialog_button.
+  ///
+  /// In en, this message translates to:
+  /// **'Got It'**
+  String get conversation_coming_soon_dialog_button;
 }
 
 class _AppLocalizationsDelegate

@@ -17,86 +17,80 @@ class HomeTabletLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isLandscape = MediaQuery.orientationOf(context) == .landscape;
-    return Stack(
-      clipBehavior: .none,
+    return Column(
       children: [
-        LayoutBuilder(
-          builder: (context, constraints) {
-            return SingleChildScrollView(
-              physics: const ClampingScrollPhysics(),
-              child: ConstrainedBox(
-                constraints: BoxConstraints(minHeight: constraints.maxHeight),
-                child: Padding(
-                  padding: .only(
-                    left: 20,
-                    top: context.h(24) + context.h(50) + 32,
-                    right: 20,
-                    bottom: MediaQuery.paddingOf(context).bottom + 24,
-                  ),
-                  child: Column(
-                    mainAxisSize: .max,
-                    children: [
-                      const BannerAdWidget(adSize: .leaderboard),
-                      const RSizedBox(height: 16),
-                      BlocSelector<
-                        TranslationViewModel,
-                        TranslationState,
-                        (ActionStatus, String, String)
-                      >(
-                        selector: (state) => (
-                          state.actionStatus,
-                          state.inputText,
-                          state.targetText,
-                        ),
-                        builder: (context, data) {
-                          final (actionStatus, inputText, targetText) = data;
-                          final translationViewModel = context
-                              .read<TranslationViewModel>();
+        const RSizedBox(height: 8),
+        Material(
+          elevation: 4,
+          shadowColor: AppColorsPalette.black.withValues(alpha: 0.15),
+          borderRadius: .circular(9999),
+          child: const ChangeLanguageBar(),
+        ),
+        const RSizedBox(height: 32),
+        Expanded(
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              return SingleChildScrollView(
+                physics: const ClampingScrollPhysics(),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                  child: Padding(
+                    padding: .only(
+                      left: 20,
+                      right: 20,
+                      bottom: MediaQuery.paddingOf(context).bottom + 24,
+                    ),
+                    child: Column(
+                      mainAxisSize: .max,
+                      children: [
+                        const BannerAdWidget(adSize: .leaderboard),
+                        const RSizedBox(height: 16),
+                        BlocSelector<
+                          TranslationViewModel,
+                          TranslationState,
+                          (ActionStatus, String, String)
+                        >(
+                          selector: (state) => (
+                            state.actionStatus,
+                            state.inputText,
+                            state.targetText,
+                          ),
+                          builder: (context, data) {
+                            final (actionStatus, inputText, targetText) = data;
+                            final translationViewModel = context
+                                .read<TranslationViewModel>();
 
-                          return switch (actionStatus) {
-                            .initial => HomeInputSection(
-                              initialText: inputText,
-                              isLandscape: isLandscape,
-                            ),
-                            _ => HomeResultSection(
-                              inputText: inputText,
-                              targetText: targetText,
-                              isEditing: actionStatus == .editing,
-                              isLoading: actionStatus == .loading,
-                              showInformationCards: inputText.isSingleWord,
-                              onClearInput: translationViewModel.clearInputText,
-                              onEditInput: translationViewModel.editInputText,
-                              onChanged:
-                                  translationViewModel.onInputTextChanged,
-                              isLandscape: isLandscape,
-                              isTablet: true,
-                            ),
-                          };
-                        },
-                      ),
-                      const SizedBox(height: 16),
-                      const HomeRecentActivitySection(isTablet: true),
-                      const SizedBox(height: 16),
-                    ],
+                            return switch (actionStatus) {
+                              .initial => HomeInputSection(
+                                initialText: inputText,
+                                isLandscape: isLandscape,
+                              ),
+                              _ => HomeResultSection(
+                                inputText: inputText,
+                                targetText: targetText,
+                                isEditing: actionStatus == .editing,
+                                isLoading: actionStatus == .loading,
+                                showInformationCards: inputText.isSingleWord,
+                                onClearInput:
+                                    translationViewModel.clearInputText,
+                                onEditInput: translationViewModel.editInputText,
+                                onChanged:
+                                    translationViewModel.onInputTextChanged,
+                                isLandscape: isLandscape,
+                                isTablet: true,
+                              ),
+                            };
+                          },
+                        ),
+                        const SizedBox(height: 16),
+                        const HomeRecentActivitySection(isTablet: true),
+                        const SizedBox(height: 16),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-            );
-          },
-        ),
-        Align(
-          alignment: .topCenter,
-          child: Column(
-            mainAxisSize: .min,
-            children: [
-              SizedBox(height: context.h(24)),
-              Material(
-                elevation: 4,
-                shadowColor: AppColorsPalette.black.withValues(alpha: 0.15),
-                borderRadius: .circular(9999),
-                child: const ChangeLanguageBar(),
-              ),
-            ],
+              );
+            },
           ),
         ),
       ],

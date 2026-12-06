@@ -26,12 +26,19 @@ class VoiceTabletLayout extends StatelessWidget {
 
     return Column(
       children: [
-        ListeningTitle(isLandscape: isLandscape),
+        const ListeningTitle(),
+        const RSizedBox(height: 8),
+        Material(
+          elevation: 4,
+          shadowColor: AppColorsPalette.black.withValues(alpha: 0.15),
+          borderRadius: .circular(9999),
+          child: const ChangeLanguageBar(),
+        ),
+        const RSizedBox(height: 32),
         Expanded(
-          child: Stack(
-            clipBehavior: .none,
-            children: [
-              BlocSelector<VoiceViewModel, VoiceState, bool>(
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              return BlocSelector<VoiceViewModel, VoiceState, bool>(
                 selector: (state) => state.isListening,
                 builder: (context, isListening) {
                   return BlocSelector<
@@ -45,87 +52,66 @@ class VoiceTabletLayout extends StatelessWidget {
                       final (actionStatus, inputText, targetText) = data;
                       return AnimatedSwitcher(
                         duration: const Duration(milliseconds: 300),
-                        child: Align(
-                          alignment: .topCenter,
-                          child: switch ((isListening, actionStatus)) {
-                            (true, _) ||
-                            (_, .initial) => _buildInitialListening(context),
-                            (false, _) => _buildResult(
-                              context,
-                              inputText: inputText,
-                              targetText: targetText,
-                              actionStatus: actionStatus,
-                              isLandscape: isLandscape,
-                            ),
-                          },
-                        ),
+                        child: switch ((isListening, actionStatus)) {
+                          (true, _) || (_, .initial) => _buildInitialListening(
+                            context,
+                            constraints,
+                          ),
+                          (false, _) => _buildResult(
+                            context,
+                            constraints: constraints,
+                            inputText: inputText,
+                            targetText: targetText,
+                            actionStatus: actionStatus,
+                            isLandscape: isLandscape,
+                          ),
+                        },
                       );
                     },
                   );
                 },
-              ),
-
-              // Floating change language bar at the top
-              Align(
-                alignment: .topCenter,
-                child: Column(
-                  mainAxisSize: .min,
-                  children: [
-                    Material(
-                      elevation: 4,
-                      shadowColor: AppColorsPalette.black.withValues(
-                        alpha: 0.15,
-                      ),
-                      borderRadius: .circular(9999),
-                      child: const ChangeLanguageBar(),
-                    ),
-                  ],
-                ),
-              ),
-            ],
+              );
+            },
           ),
         ),
       ],
     );
   }
 
-  Widget _buildInitialListening(BuildContext context) {
-    return SafeArea(
+  Widget _buildInitialListening(
+    BuildContext context,
+    BoxConstraints constraints,
+  ) {
+    return SingleChildScrollView(
       key: const ValueKey('initial_listening'),
-      bottom: true,
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          return SingleChildScrollView(
-            physics: const ClampingScrollPhysics(),
-            child: ConstrainedBox(
-              constraints: BoxConstraints(minHeight: constraints.maxHeight),
-              child: Padding(
-                padding: context.edgeInsets(horizontal: 20, vertical: 24),
-                child: const Column(
-                  mainAxisAlignment: .spaceBetween,
-                  children: [
-                    Column(
-                      mainAxisSize: .min,
-                      children: [
-                        _BarSpacer(),
-                        SoundWaveSection(),
-                        VoiceTranscriptPanel(),
-                      ],
-                    ),
-                    SizedBox(height: 16),
-                    VoiceFooter(),
-                  ],
-                ),
+      physics: const ClampingScrollPhysics(),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(minHeight: constraints.maxHeight),
+        child: Padding(
+          padding: .only(
+            left: 20,
+            right: 20,
+            bottom: MediaQuery.paddingOf(context).bottom + 24,
+          ),
+          child: const Column(
+            mainAxisAlignment: .spaceBetween,
+            children: [
+              Column(
+                mainAxisSize: .min,
+                children: [SoundWaveSection(), VoiceTranscriptPanel()],
               ),
-            ),
-          );
-        },
+              SizedBox(height: 16),
+              VoiceFooter(),
+            ],
+          ),
+        ),
       ),
     );
   }
 
   Widget _buildResult(
     BuildContext context, {
+    required BoxConstraints constraints,
     required String inputText,
     required String targetText,
     required ActionStatus actionStatus,
@@ -133,65 +119,42 @@ class VoiceTabletLayout extends StatelessWidget {
   }) {
     final translationViewModel = context.read<TranslationViewModel>();
 
-    return LayoutBuilder(
+    return SingleChildScrollView(
       key: const ValueKey('voice_result'),
-      builder: (context, constraints) {
-        return SingleChildScrollView(
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: constraints.maxHeight),
-            child: SafeArea(
-              bottom: true,
-              child: Padding(
-                padding: const .symmetric(horizontal: 20),
-                child: Column(
-                  children: [
-                    const _BarSpacer(),
-                    const SizedBox(height: 8),
-                    TranslateInputOutputSection(
-                      sourceText: inputText,
-                      targetText: targetText,
-                      isEditing: actionStatus == .editing,
-                      isLoading: actionStatus == .loading,
-                      isLandscape: isLandscape,
-                      onTap: translationViewModel.editInputText,
-                      onChanged: translationViewModel.onInputTextChanged,
-                      onClear: translationViewModel.clearInputText,
-                    ),
-
-                    // If the source text is a single word, display detail cards
-                    if (inputText.isSingleWord) ...[
-                      const SizedBox(height: 32),
-                      _TabletWordDetailCards(
-                        sourceText: inputText,
-                        isLandscape: isLandscape,
-                        context: context,
-                      ),
-                    ],
-                    const RecentActivitySection(isTablet: true),
-                  ],
-                ),
-              ),
-            ),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(minHeight: constraints.maxHeight),
+        child: Padding(
+          padding: .only(
+            left: 20,
+            right: 20,
+            bottom: MediaQuery.paddingOf(context).bottom + 24,
           ),
-        );
-      },
-    );
-  }
-}
+          child: Column(
+            children: [
+              TranslateInputOutputSection(
+                sourceText: inputText,
+                targetText: targetText,
+                isEditing: actionStatus == .editing,
+                isLoading: actionStatus == .loading,
+                isLandscape: isLandscape,
+                onTap: translationViewModel.editInputText,
+                onChanged: translationViewModel.onInputTextChanged,
+                onClear: translationViewModel.clearInputText,
+              ),
 
-/// Placeholder Have the same size with [ChangeLanguageBar] to push the content down
-/// below the floating bar at the top.
-class _BarSpacer extends StatelessWidget {
-  const _BarSpacer();
-
-  @override
-  Widget build(BuildContext context) {
-    return const Align(
-      alignment: .topCenter,
-      child: IgnorePointer(
-        child: Opacity(
-          opacity: 0,
-          child: Column(children: [ChangeLanguageBar(), SizedBox(height: 32)]),
+              // If the source text is a single word, display detail cards
+              if (inputText.isSingleWord) ...[
+                const SizedBox(height: 32),
+                _TabletWordDetailCards(
+                  sourceText: inputText,
+                  isLandscape: isLandscape,
+                  context: context,
+                ),
+              ],
+              const SizedBox(height: 16),
+              const RecentActivitySection(isTablet: true),
+            ],
+          ),
         ),
       ),
     );

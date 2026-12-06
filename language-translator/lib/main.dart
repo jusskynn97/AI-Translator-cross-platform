@@ -11,6 +11,7 @@ Future<void> main() async {
     dotenv.load(fileName: '.env'),
     configureDependencies(),
     _configureDeviceSettings(),
+    _initializeFirebase(),
   ]);
   runApp(const MyApp());
 }
@@ -24,4 +25,10 @@ Future<void> _configureDeviceSettings() async {
     // Hide status bar & navigation bar
     await SystemChrome.setEnabledSystemUIMode(.immersiveSticky);
   }
+}
+
+/// Initialize Firebase
+Future<void> _initializeFirebase() async {
+  // TODO: Uncomment
+  // await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 }

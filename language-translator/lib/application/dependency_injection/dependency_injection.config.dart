@@ -76,6 +76,8 @@ import 'package:ai_language_translator/presentation/screen/premium_upgrade/premi
     as _i706;
 import 'package:ai_language_translator/presentation/screen/premium_upgrade/view_model/premium_upgrade_view_model.dart'
     as _i1000;
+import 'package:ai_language_translator/presentation/screen/privacy/privacy_navigator.dart'
+    as _i541;
 import 'package:ai_language_translator/presentation/screen/report_translation_result/report_translation_result_navigator.dart'
     as _i491;
 import 'package:ai_language_translator/presentation/screen/report_translation_result/view_model/report_translation_result_view_model.dart'
@@ -98,6 +100,8 @@ import 'package:ai_language_translator/presentation/screen/setting_translation_v
     as _i880;
 import 'package:ai_language_translator/presentation/screen/splash/splash_navigator.dart'
     as _i809;
+import 'package:ai_language_translator/presentation/screen/term/term_navigator.dart'
+    as _i170;
 import 'package:ai_language_translator/presentation/screen/voice/view_model/voice_view_model.dart'
     as _i500;
 import 'package:ai_language_translator/presentation/screen/voice/voice_navigator.dart'
@@ -109,6 +113,8 @@ import 'package:ai_language_translator/service/camera_service/camera_service.dar
 import 'package:ai_language_translator/service/connectivity_service/connectivity_service.dart'
     as _i192;
 import 'package:ai_language_translator/service/iap/iap_service.dart' as _i849;
+import 'package:ai_language_translator/service/notification/fcm_service.dart'
+    as _i441;
 import 'package:ai_language_translator/service/tts_service/tts_service.dart'
     as _i676;
 import 'package:ai_language_translator/utility/enumeration/translation_language.dart'
@@ -161,6 +167,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i192.ConnectivityService>(
       () => _i192.ConnectivityService(),
     );
+    gh.lazySingleton<_i441.FcmService>(() => _i441.FcmService());
     await gh.factoryAsync<String>(
       () => globalDependencyInjectionModule.deviceID,
       instanceName: 'deviceID',
@@ -202,6 +209,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i706.PremiumUpgradeNavigator>(
       () => _i706.PremiumUpgradeNavigator(router: gh<_i583.GoRouter>()),
     );
+    gh.factory<_i541.PrivacyNavigator>(
+      () => _i541.PrivacyNavigator(router: gh<_i583.GoRouter>()),
+    );
     gh.factory<_i491.ReportTranslationResultNavigator>(
       () =>
           _i491.ReportTranslationResultNavigator(router: gh<_i583.GoRouter>()),
@@ -221,6 +231,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i809.SplashNavigator>(
       () => _i809.SplashNavigator(router: gh<_i583.GoRouter>()),
+    );
+    gh.factory<_i170.TermNavigator>(
+      () => _i170.TermNavigator(router: gh<_i583.GoRouter>()),
     );
     gh.factory<_i863.VoiceNavigator>(
       () => _i863.VoiceNavigator(router: gh<_i583.GoRouter>()),

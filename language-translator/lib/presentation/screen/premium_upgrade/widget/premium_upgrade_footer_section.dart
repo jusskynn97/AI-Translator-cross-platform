@@ -1,4 +1,5 @@
 import 'package:ai_language_translator/presentation/screen/premium_upgrade/view_model/premium_upgrade_view_model.dart';
+import 'package:ai_language_translator/presentation/screen/premium_upgrade/premium_upgrade_navigator.dart';
 import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
 import 'package:ai_language_translator/presentation/theme/app_text_palette.dart';
 import 'package:ai_language_translator/utility/extension/build_context.dart';
@@ -41,7 +42,9 @@ class PremiumUpgradeFooterSection extends StatelessWidget {
               _actionButtonText(
                 context: context,
                 text: context.l10n.premium_upgrade_button_terms,
-                onPressed: () {},
+                onPressed: () {
+                  context.read<PremiumUpgradeNavigator>().goToTerm();
+                },
                 isText: true,
               ),
               _actionButtonText(
@@ -51,7 +54,9 @@ class PremiumUpgradeFooterSection extends StatelessWidget {
               _actionButtonText(
                 context: context,
                 text: context.l10n.premium_upgrade_button_privacy,
-                onPressed: () {},
+                onPressed: () {
+                  context.read<PremiumUpgradeNavigator>().goToPrivacy();
+                },
                 isText: true,
               ),
             ],
