@@ -141,12 +141,14 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
 
     await _admobService.showInterstitialAd(
       onDismiss: () {
-        resumeAdOpenTrigger();
-
-        emit(state.copyWith(showInterstitialAd: false));
+        Future.delayed(const Duration(milliseconds: 500), () {
+          resumeAdOpenTrigger();
+        });
         onDismiss?.call();
       },
     );
+
+    emit(state.copyWith(showInterstitialAd: false));
   }
 
   /// Preload a rewarded ad so it is ready to show instantly.
@@ -161,12 +163,13 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
     VoidCallback? onFailedToShow,
   }) {
     pauseAdOpenTrigger();
-
     _admobService.showRewardedAd(
       onRewarded: onRewarded,
       onDismiss: () {
         onDismiss?.call();
-        resumeAdOpenTrigger();
+        Future.delayed(const Duration(milliseconds: 500), () {
+          resumeAdOpenTrigger();
+        });
       },
       onFailedToShow: () {
         onFailedToShow?.call();
@@ -194,7 +197,7 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
       if (lifecycleState == .resumed &&
           _lifecycleObserver.canTriggerAdOnResume) {
         // Only show Ad if still a normal user (double check)
-        if (!state.isPro) {
+        if (!isPro && state.shouldShowInterstitialAd != true) {
           _admobService.showAppOpenAd();
         }
       }
