@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:injectable/injectable.dart';
 import 'package:ai_language_translator/application/router/router_key.dart';
 
@@ -27,9 +27,10 @@ class AppLifecycleObserver with WidgetsBindingObserver {
   /// Checks if App Open Ad should be shown on resume (not locked and not in dialog).
   bool get canTriggerAdOnResume {
     if (_isFlowLocked) return false;
+
     bool isDialogOpen = false;
     RouterKey.rootNavigatorKey.currentState?.popUntil((route) {
-      if (route is PopupRoute) {
+      if (route is DialogRoute) {
         isDialogOpen = true;
       }
       return true;
