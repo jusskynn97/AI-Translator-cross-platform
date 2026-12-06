@@ -695,4 +695,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get conversation_coming_soon_dialog_button => 'Got It';
+
+  @override
+  String get dialog_advertisement_title => 'Featured App';
+
+  @override
+  String get dialog_advertisement_download => 'Install Now';
+
+  @override
+  String get dialog_advertisement_sponsored => 'Must Try';
 }

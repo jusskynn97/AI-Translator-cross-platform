@@ -1,9 +1,12 @@
 import 'dart:ui';
 import 'package:ai_language_translator/domain/repository/settings_repository.dart';
+import 'package:ai_language_translator/domain/model/advertisement.dart';
+import 'package:ai_language_translator/domain/repository/ad_repository.dart';
 import 'package:ai_language_translator/service/admob/admob_service.dart';
 import 'package:ai_language_translator/service/connectivity_service/connectivity_service.dart';
 import 'package:ai_language_translator/utility/enumeration/translation_language.dart';
 import 'package:ai_language_translator/utility/enumeration/language_type.dart';
+import 'package:ai_language_translator/utility/helper/result.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
@@ -22,6 +25,7 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
     this._connectivityService,
     this._admobService,
     this._settingRepository,
+    this._adRepository,
   ) : super(const GlobalViewModelState()) {
     _initialize();
   }
@@ -30,6 +34,7 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
   final ConnectivityService _connectivityService;
   final AdmobService _admobService;
   final SettingsRepository _settingRepository;
+  final AdRepository _adRepository;
 
   bool get isPro => state.isPro;
 
@@ -180,6 +185,31 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
         resumeAdOpenTrigger();
       },
     );
+  }
+
+  /// Fetches a cross-promotion advertisement from the Central Hub.
+  Future<void> loadCrossPromotionAd() async {
+    if (state.isPro) return;
+
+    final result = await _adRepository.getCrossPromotionAd();
+    if (state.isPro) return;
+
+    if (result is Success<Advertisement>) {
+      emit(state.copyWith(advertisement: Nullable(result.data)));
+    }
+  }
+
+  /// Clears active advertisement from state.
+  void clearAdvertisement() {
+    emit(state.copyWith(advertisement: const Nullable(null)));
+  }
+
+  /// Sends an interaction event (click, skip) for an advertisement.
+  Future<void> sendAdEvent({
+    required String targetAppId,
+    required AdEvent event,
+  }) async {
+    await _adRepository.sendAdEvent(targetAppId: targetAppId, event: event);
   }
 
   /// Initialize admob once on app start
