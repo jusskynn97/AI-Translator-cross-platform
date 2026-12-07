@@ -35,7 +35,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get premium_upgrade_unlock_document_description =>
-      'Translate PDF and DOCX files into copyable text.';
+      'Translate PDF, DOCX and TXT files into copyable text.';
 
   @override
   String get premium_upgrade_unlock_real_time =>
@@ -187,13 +187,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get documentation_description =>
-      'Upload a PDF or DOCX file to extract text and translate it.';
+      'Upload a PDF, DOCX or TXT file to extract text and translate it.';
 
   @override
   String get documentation_choose_file => 'Choose file';
 
   @override
-  String get documentation_supported => 'Supported formats: PDF, DOCX';
+  String get documentation_supported =>
+      'Supported formats: PDF, DOCX, TXT (Max 10MB)';
+
+  @override
+  String get documentation_file_size_limit_error =>
+      'File size must be less than 10MB.';
 
   @override
   String get documentation_about_title => 'About document translation';
@@ -207,7 +212,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get documentation_supported_description =>
-      'Only PDF and DOCX documents are supported.';
+      'Only PDF, DOCX and TXT documents under 10MB are supported.';
 
   @override
   String get documentation_text_only_title => 'Text-only translation';
@@ -232,6 +237,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get documentation_original => 'ORIGINAL FILE';
+
+  @override
+  String get documentation_preview_title => 'Preview Document';
+
+  @override
+  String get documentation_preview_button => 'Preview Document';
+
+  @override
+  String get documentation_translate_now_button => 'Translate Now';
+
+  @override
+  String get documentation_translate_file_button => 'Translate Document';
+
+  @override
+  String get documentation_file_selected => 'Document Selected';
+
+  @override
+  String get documentation_open_external => 'Open in system app';
+
+  @override
+  String get documentation_change_file => 'Choose another file';
+
+  @override
+  String get documentation_preview_loading => 'Loading document preview...';
+
+  @override
+  String get documentation_preview_error => 'Unable to load document preview';
+
+  @override
+  String documentation_preview_page_indicator(int current, int total) {
+    return 'Page $current of $total';
+  }
+
+  @override
+  String get documentation_unsupported_preview =>
+      'Preview not supported for this format. Tap the icon in the top right to open in default app.';
 
   @override
   String get setting_preview => 'PREVIEW';
@@ -678,7 +719,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get document_pro_dialog_description =>
-      'Document translation is available exclusively for Pro members. Upgrade now to translate PDF and DOCX documents effortlessly.';
+      'Document translation is available exclusively for Pro members. Upgrade now to translate PDF, DOCX and TXT documents effortlessly.';
 
   @override
   String get document_pro_dialog_upgrade => 'Upgrade to Pro';

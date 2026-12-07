@@ -19,7 +19,8 @@ enum RouterEndpoint {
   historyDetail(path: '/history-detail'),
   term(path: '/term'),
   privacy(path: '/privacy'),
-  feedback(path: '/feedback');
+  feedback(path: '/feedback'),
+  documentPreview(path: '/document-preview');
 
   final String path;
   final String? host;

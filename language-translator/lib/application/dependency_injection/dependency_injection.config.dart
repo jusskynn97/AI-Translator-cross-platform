@@ -64,6 +64,8 @@ import 'package:ai_language_translator/presentation/screen/conversation/conversa
     as _i907;
 import 'package:ai_language_translator/presentation/screen/conversation_starting/conversation_starting_navigator.dart'
     as _i744;
+import 'package:ai_language_translator/presentation/screen/document_preview/document_preview_navigator.dart'
+    as _i980;
 import 'package:ai_language_translator/presentation/screen/documentation/documentation_navigator.dart'
     as _i590;
 import 'package:ai_language_translator/presentation/screen/documentation/view_model/documentation_view_model.dart'
@@ -124,6 +126,8 @@ import 'package:ai_language_translator/service/camera_service/camera_service.dar
     as _i295;
 import 'package:ai_language_translator/service/connectivity_service/connectivity_service.dart'
     as _i192;
+import 'package:ai_language_translator/service/document_service/document_service.dart'
+    as _i234;
 import 'package:ai_language_translator/service/iap/iap_service.dart' as _i849;
 import 'package:ai_language_translator/service/notification/fcm_service.dart'
     as _i441;
@@ -156,9 +160,6 @@ extension GetItInjectableX on _i174.GetIt {
       () => globalDependencyInjectionModule.packageInfo,
       preResolve: true,
     );
-    gh.factory<_i98.DocumentationViewModel>(
-      () => _i98.DocumentationViewModel(),
-    );
     gh.factory<_i873.ReportTranslationResultViewModel>(
       () => _i873.ReportTranslationResultViewModel(),
     );
@@ -181,12 +182,18 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i192.ConnectivityService>(
       () => _i192.ConnectivityService(),
     );
+    gh.lazySingleton<_i234.DocumentService>(
+      () => const _i234.DocumentService(),
+    );
     gh.lazySingleton<_i441.FcmService>(() => _i441.FcmService());
     gh.lazySingleton<_i631.PermissionService>(() => _i631.PermissionService());
     await gh.factoryAsync<String>(
       () => globalDependencyInjectionModule.deviceID,
       instanceName: 'deviceID',
       preResolve: true,
+    );
+    gh.factory<_i98.DocumentationViewModel>(
+      () => _i98.DocumentationViewModel(gh<_i234.DocumentService>()),
     );
     gh.lazySingleton<_i692.SettingsLocalDataSource>(
       () => _i692.SettingsLocalDataSource(gh<_i460.SharedPreferences>()),
@@ -199,6 +206,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i744.ConversationStartingNavigator>(
       () => _i744.ConversationStartingNavigator(router: gh<_i583.GoRouter>()),
+    );
+    gh.factory<_i980.DocumentPreviewNavigator>(
+      () => _i980.DocumentPreviewNavigator(router: gh<_i583.GoRouter>()),
     );
     gh.factory<_i590.DocumentationNavigator>(
       () => _i590.DocumentationNavigator(router: gh<_i583.GoRouter>()),

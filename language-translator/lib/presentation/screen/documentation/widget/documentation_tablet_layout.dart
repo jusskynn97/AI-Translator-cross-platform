@@ -145,9 +145,8 @@ class DocumentationTabletLayout extends StatelessWidget {
                   right: 16,
                   bottom: MediaQuery.paddingOf(context).bottom + 16,
                   child: CommonFloatingActionButton(
-                    onPressed: () => context
-                        .read<DocumentationViewModel>()
-                        .setActionStatus(.initial),
+                    onPressed: () =>
+                        context.read<DocumentationViewModel>().resetState(),
                   ),
                 ),
               ],

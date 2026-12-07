@@ -1,21 +1,21 @@
-import 'package:ai_language_translator/application/view_model/translation_view_model.dart';
+// import 'package:ai_language_translator/application/view_model/translation_view_model.dart';
 import 'package:ai_language_translator/presentation/common/widget/change_language_bar.dart';
 import 'package:ai_language_translator/presentation/common/widget/native_ad_widget.dart';
-import 'package:ai_language_translator/presentation/common/widget/recent_activity_section.dart';
-import 'package:ai_language_translator/presentation/common/widget/translate_input_output_section.dart';
-import 'package:ai_language_translator/presentation/common/widget/word_detail_card.dart';
-import 'package:ai_language_translator/presentation/screen/voice/view_model/voice_state.dart';
-import 'package:ai_language_translator/presentation/screen/voice/view_model/voice_view_model.dart';
+// import 'package:ai_language_translator/presentation/common/widget/recent_activity_section.dart';
+// import 'package:ai_language_translator/presentation/common/widget/translate_input_output_section.dart';
+// import 'package:ai_language_translator/presentation/common/widget/word_detail_card.dart';
+// import 'package:ai_language_translator/presentation/screen/voice/view_model/voice_state.dart';
+// import 'package:ai_language_translator/presentation/screen/voice/view_model/voice_view_model.dart';
 import 'package:ai_language_translator/presentation/screen/voice/widget/listening_title.dart';
 import 'package:ai_language_translator/presentation/screen/voice/widget/sound_wave_section.dart';
 import 'package:ai_language_translator/presentation/screen/voice/widget/voice_footer.dart';
 import 'package:ai_language_translator/presentation/screen/voice/widget/voice_transcript_panel.dart';
 import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
-import 'package:ai_language_translator/utility/enumeration/action_status.dart';
-import 'package:ai_language_translator/utility/extension/build_context.dart';
-import 'package:ai_language_translator/utility/extension/string.dart';
+// import 'package:ai_language_translator/utility/enumeration/action_status.dart';
+// import 'package:ai_language_translator/utility/extension/build_context.dart';
+// import 'package:ai_language_translator/utility/extension/string.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+// import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 class VoiceMobileLayout extends StatelessWidget {
@@ -38,6 +38,10 @@ class VoiceMobileLayout extends StatelessWidget {
         Expanded(
           child: LayoutBuilder(
             builder: (context, constraints) {
+              // Coming soon
+              return _buildInitialListening(context, constraints);
+
+              /*
               return BlocSelector<VoiceViewModel, VoiceState, bool>(
                 selector: (state) => state.isListening,
                 builder: (context, isListening) {
@@ -70,6 +74,7 @@ class VoiceMobileLayout extends StatelessWidget {
                   );
                 },
               );
+              */
             },
           ),
         ),
@@ -107,6 +112,7 @@ class VoiceMobileLayout extends StatelessWidget {
     );
   }
 
+  /*
   Widget _buildResult(
     BuildContext context, {
     required BoxConstraints constraints,
@@ -151,8 +157,10 @@ class VoiceMobileLayout extends StatelessWidget {
       ),
     );
   }
+  */
 }
 
+/*
 class _WordDetailCards extends StatelessWidget {
   const _WordDetailCards({required this.sourceText, required this.context});
 
@@ -185,3 +193,4 @@ class _WordDetailCards extends StatelessWidget {
     );
   }
 }
+*/
