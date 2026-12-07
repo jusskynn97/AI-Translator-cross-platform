@@ -1,4 +1,7 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:ai_language_translator/presentation/screen/onboarding/onboarding_navigator.dart';
+import 'package:ai_language_translator/presentation/screen/onboarding/view_model/onboarding_view_model.dart';
 import 'package:ai_language_translator/presentation/screen/onboarding/widget/orbit_illustration.dart';
 import 'package:ai_language_translator/presentation/screen/onboarding/widget/offline_support_badge.dart';
 import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
@@ -25,7 +28,10 @@ class OnboardingFirst extends StatelessWidget {
           child: Padding(
             padding: const .only(right: 20),
             child: TextButton(
-              onPressed: () {
+              onPressed: () async {
+                await context
+                    .read<OnboardingViewModel>()
+                    .requestAllPermissions();
                 context.read<OnboardingNavigator>().goToPremiumUpgrade();
               },
               child: Text(

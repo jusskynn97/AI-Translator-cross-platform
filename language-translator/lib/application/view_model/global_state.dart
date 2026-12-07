@@ -10,6 +10,7 @@ final class GlobalViewModelState {
     this.isNewSession = true,
     this.shouldShowInterstitialAd,
     this.isOnline = true,
+    this.advertisement,
   });
 
   /// The current account type of the user.
@@ -45,6 +46,9 @@ final class GlobalViewModelState {
   /// itself.
   final bool isOnline;
 
+  /// Active cross-promotion advertisement if loaded.
+  final Advertisement? advertisement;
+
   GlobalViewModelState copyWith({
     AccessLevel? accountType,
     bool? isAdmobReady,
@@ -58,6 +62,7 @@ final class GlobalViewModelState {
     bool? showInterstitialAd,
     bool? isOnline,
     Nullable<LanguageType>? speakingLanguageType,
+    Nullable<Advertisement>? advertisement,
   }) {
     return GlobalViewModelState(
       accountType: accountType ?? this.accountType,
@@ -71,6 +76,9 @@ final class GlobalViewModelState {
           ? this.errorMessage
           : errorMessage.value,
       isOnline: isOnline ?? this.isOnline,
+      advertisement: advertisement == null
+          ? this.advertisement
+          : advertisement.value,
     );
   }
 }

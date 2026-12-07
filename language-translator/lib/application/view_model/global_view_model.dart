@@ -2,6 +2,8 @@ import 'dart:developer';
 import 'dart:ui';
 import 'package:ai_language_translator/domain/repository/ad_repository.dart';
 import 'package:ai_language_translator/domain/repository/app_tracking_repository.dart';
+import 'package:ai_language_translator/domain/repository/settings_repository.dart';
+import 'package:ai_language_translator/domain/model/advertisement.dart';
 import 'package:ai_language_translator/service/admob/admob_service.dart';
 import 'package:ai_language_translator/service/connectivity_service/connectivity_service.dart';
 import 'package:ai_language_translator/service/notification/fcm_service.dart';
@@ -28,6 +30,7 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
     this._fcmService,
     this._appTrackingRepository,
     this._adRepository,
+    this._settingRepository,
   ) : super(const GlobalViewModelState()) {
     _initialize();
   }
@@ -38,6 +41,7 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
   final FcmService _fcmService;
   final AppTrackingRepository _appTrackingRepository;
   final AdRepository _adRepository;
+  final SettingsRepository _settingRepository;
 
   bool get isPro => state.isPro;
 
@@ -63,8 +67,7 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
 
   /// Initialize global data
   Future<void> _initialize() async {
-    _observeConnectivity();
-
+    await _loadStatusAccount();
     await _initAdmob();
 
     if (!isPro) {
@@ -73,14 +76,16 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
     }
 
     _trackInstallAndUpdateToken();
+    _observeConnectivity();
   }
 
   /// Sync the user's Pro status from the user profile API into global state.
-  void updateAccountType(bool isPro) {
-    final level = isPro ? AccessLevel.pro : AccessLevel.free;
-    if (state.accountType != level) {
+  void updateAccountType(AccessLevel accessLevel) {
+    final isPro = accessLevel == .pro;
+
+    if (state.accountType != accessLevel) {
       _admobService.updateProStatus(isPro);
-      emit(state.copyWith(accountType: level));
+      emit(state.copyWith(accountType: accessLevel));
       // If user just became Pro, stop observing lifecycle for app-open ads.
       if (isPro) {
         _lifecycleSubscription?.cancel();
@@ -156,12 +161,14 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
 
     await _admobService.showInterstitialAd(
       onDismiss: () {
-        resumeAdOpenTrigger();
-
-        emit(state.copyWith(showInterstitialAd: false));
+        Future.delayed(const Duration(milliseconds: 500), () {
+          resumeAdOpenTrigger();
+        });
         onDismiss?.call();
       },
     );
+
+    emit(state.copyWith(showInterstitialAd: false));
   }
 
   /// Preload a rewarded ad so it is ready to show instantly.
@@ -176,18 +183,44 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
     VoidCallback? onFailedToShow,
   }) {
     pauseAdOpenTrigger();
-
     _admobService.showRewardedAd(
       onRewarded: onRewarded,
       onDismiss: () {
         onDismiss?.call();
-        resumeAdOpenTrigger();
+        Future.delayed(const Duration(milliseconds: 500), () {
+          resumeAdOpenTrigger();
+        });
       },
       onFailedToShow: () {
         onFailedToShow?.call();
         resumeAdOpenTrigger();
       },
     );
+  }
+
+  /// Fetches a cross-promotion advertisement from the Central Hub.
+  Future<void> loadCrossPromotionAd() async {
+    if (state.isPro) return;
+
+    final result = await _adRepository.getCrossPromotionAd();
+    if (state.isPro) return;
+
+    if (result is Success<Advertisement>) {
+      emit(state.copyWith(advertisement: Nullable(result.data)));
+    }
+  }
+
+  /// Clears active advertisement from state.
+  void clearAdvertisement() {
+    emit(state.copyWith(advertisement: const Nullable(null)));
+  }
+
+  /// Sends an interaction event (click, skip) for an advertisement.
+  Future<void> sendAdEvent({
+    required String targetAppId,
+    required AdEvent event,
+  }) async {
+    await _adRepository.sendAdEvent(targetAppId: targetAppId, event: event);
   }
 
   /// Initialize admob once on app start
@@ -209,7 +242,7 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
       if (lifecycleState == .resumed &&
           _lifecycleObserver.canTriggerAdOnResume) {
         // Only show Ad if still a normal user (double check)
-        if (!state.isPro) {
+        if (!isPro && state.shouldShowInterstitialAd != true) {
           _admobService.showAppOpenAd();
         }
       }
@@ -224,7 +257,7 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
 
     // Get current token and send install event for first time open app
     final token = await _fcmService.getToken();
-    log("Fcm Token: $token");
+    log('Fcm Token: $token');
     await _appTrackingRepository.sendInstallEvent(fcmToken: token);
 
     // Update token if it is changed
@@ -242,6 +275,23 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
         break;
       case Error():
         break;
+    }
+  }
+
+  Future<void> _loadStatusAccount() async {
+    final isPro = _settingRepository.isPro;
+    final expiryTime = _settingRepository.expiryTime;
+
+    if (isPro && expiryTime != null) {
+      if (DateTime.now().isAfter(expiryTime)) {
+        // Subscription has expired client-side
+        await _settingRepository.setProStatus(false);
+        setAccountType(.free);
+      } else {
+        setAccountType(.pro);
+      }
+    } else if (isPro) {
+      setAccountType(.pro);
     }
   }
 }

@@ -1,10 +1,11 @@
 import 'package:json_annotation/json_annotation.dart';
 
+export 'package:ai_language_translator/utility/enumeration/ad_event.dart';
+
 part 'advertisement.g.dart';
 
-/// The model for an advertisement, including the headline, promotion image URL,
-/// and download URL.
-@JsonSerializable()
+/// The model for an advertisement.
+@JsonSerializable(createToJson: false)
 class Advertisement {
   const Advertisement({
     required this.appId,
@@ -18,8 +19,10 @@ class Advertisement {
 
   @JsonKey(name: 'headline')
   final String headline;
+
   @JsonKey(name: 'promotion_image')
   final String imageUrl;
+
   @JsonKey(name: 'store_url')
   final String storeUrl;
 

@@ -21,14 +21,14 @@ class AdRepositoryImpl implements AdRepository {
   }
 
   @override
-  Future<Result<void>> sendAdsEvent({
-    required String event,
-    required String promotedAppId,
+  Future<Result<void>> sendAdEvent({
+    required String targetAppId,
+    required AdEvent event,
   }) async {
     try {
       await remoteDataSource.sendAdsEvent({
-        'event': event,
-        'promoted_app_id': promotedAppId,
+        'promoted_app_ids': targetAppId,
+        'event': event.name,
       });
       return const Result.success(null);
     } catch (error) {

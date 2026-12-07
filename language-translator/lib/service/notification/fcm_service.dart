@@ -2,9 +2,31 @@ import 'dart:convert';
 import 'dart:developer' show log;
 import 'package:ai_language_translator/service/notification/fcm_helper.dart';
 import 'package:ai_language_translator/service/notification/local_notification_service.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
+
+/// Top-level handler for message Background / Terminated
+@pragma('vm:entry-point')
+Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  log('Handling a background message: ${message.messageId}');
+
+  await Firebase.initializeApp();
+
+  final notificationData = message.notification;
+  if (notificationData != null) {
+    final localNotificationsService = LocalNotificationsService.instance();
+
+    await localNotificationsService.init();
+
+    await localNotificationsService.showNotification(
+      notificationData.title,
+      notificationData.body,
+      jsonEncode(message.data),
+    );
+  }
+}
 
 @lazySingleton
 /// Service for handling Firebase Cloud Messaging
@@ -39,6 +61,8 @@ class FcmService {
           badge: true,
           sound: true,
         );
+
+    FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
     // Listen for messages when the app is in foreground
     FirebaseMessaging.onMessage.listen(_onForegroundMessage);

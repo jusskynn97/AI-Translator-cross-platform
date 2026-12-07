@@ -86,6 +86,8 @@ import 'package:ai_language_translator/presentation/screen/onboarding/view_model
     as _i971;
 import 'package:ai_language_translator/presentation/screen/premium_upgrade/premium_upgrade_navigator.dart'
     as _i706;
+import 'package:ai_language_translator/presentation/screen/premium_upgrade/view_model/premium_upgrade_view_model.dart'
+    as _i1000;
 import 'package:ai_language_translator/presentation/screen/privacy/privacy_navigator.dart'
     as _i541;
 import 'package:ai_language_translator/presentation/screen/report_translation_result/report_translation_result_navigator.dart'
@@ -264,6 +266,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i51.SettingsRepository>(
       () => _i856.SettingsRepositoryImpl(gh<_i692.SettingsLocalDataSource>()),
     );
+    gh.factory<_i1000.PremiumUpgradeViewModel>(
+      () => _i1000.PremiumUpgradeViewModel(
+        gh<_i849.IapService>(),
+        gh<_i51.SettingsRepository>(),
+      ),
+    );
     gh.singleton<_i361.Dio>(
       () =>
           globalDependencyInjectionModule.hubDio(gh<_i855.DioConfiguration>()),
@@ -326,6 +334,14 @@ extension GetItInjectableX on _i174.GetIt {
         remoteDataSource: gh<_i441.AdRemoteDataSource>(),
       ),
     );
+    gh.lazySingleton<_i1015.TranslationViewModel>(
+      () => _i1015.TranslationViewModel(
+        gh<_i1051.TranslationRepository>(),
+        gh<_i51.SettingsRepository>(),
+        gh<_i676.TtsService>(),
+        gh<_i192.ConnectivityService>(),
+      ),
+    );
     gh.lazySingleton<_i712.GlobalViewModel>(
       () => _i712.GlobalViewModel(
         gh<_i461.AppLifecycleObserver>(),
@@ -334,14 +350,7 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i441.FcmService>(),
         gh<_i752.AppTrackingRepository>(),
         gh<_i332.AdRepository>(),
-      ),
-    );
-    gh.lazySingleton<_i1015.TranslationViewModel>(
-      () => _i1015.TranslationViewModel(
-        gh<_i1051.TranslationRepository>(),
         gh<_i51.SettingsRepository>(),
-        gh<_i676.TtsService>(),
-        gh<_i192.ConnectivityService>(),
       ),
     );
     gh.lazySingleton<_i14.AuthRepository>(

@@ -13,11 +13,3 @@ Advertisement _$AdvertisementFromJson(Map<String, dynamic> json) =>
       imageUrl: json['promotion_image'] as String,
       storeUrl: json['store_url'] as String,
     );
-
-Map<String, dynamic> _$AdvertisementToJson(Advertisement instance) =>
-    <String, dynamic>{
-      'app_id': instance.appId,
-      'headline': instance.headline,
-      'promotion_image': instance.imageUrl,
-      'store_url': instance.storeUrl,
-    };

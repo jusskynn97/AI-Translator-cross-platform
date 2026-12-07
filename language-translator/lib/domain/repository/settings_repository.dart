@@ -38,4 +38,26 @@ abstract class SettingsRepository {
 
   /// Save the target language.
   Future<Result<void>> saveTargetLanguage(TranslationLanguage language);
+
+  /// Whether the user currently has an active premium subscription.
+  bool get isPro;
+
+  /// Update and persist the user's premium status.
+  Future<void> setProStatus(bool isPro);
+
+  /// Get the ID of the currently purchased subscription package, if any.
+  String? get purchasedPackage;
+
+  /// Get the transaction date and time of the current purchase.
+  DateTime? get purchaseTime;
+
+  /// Get the expiration date and time of the active subscription.
+  DateTime? get expiryTime;
+
+  /// Save and persist purchase details locally after a successful transaction or restore.
+  Future<void> savePurchaseDetails({
+    required String packageId,
+    required DateTime purchaseTime,
+    required DateTime expiryTime,
+  });
 }

@@ -8,9 +8,9 @@ abstract class AdRepository {
   /// Get cross-promotion advertisement.
   Future<Result<Advertisement>> getCrossPromotionAd();
 
-  /// Send ads event.
-  Future<Result<void>> sendAdsEvent({
-    required String event,
-    required String promotedAppId,
+  /// Send an advertisement interaction event (click, skip).
+  Future<Result<void>> sendAdEvent({
+    required String targetAppId,
+    required AdEvent event,
   });
 }
