@@ -1,3 +1,4 @@
+import 'package:ai_language_translator/domain/model/document_file.dart';
 import 'package:injectable/injectable.dart';
 import 'package:ai_language_translator/application/router/router_endpoint.dart';
 import 'package:ai_language_translator/presentation/common/base/base_navigator.dart';
@@ -6,7 +7,10 @@ import 'package:ai_language_translator/presentation/common/base/base_navigator.d
 class DocumentationNavigator extends BaseNavigator {
   const DocumentationNavigator({required super.router});
 
-  // TODO: Update function
+  void goToDocumentPreview(DocumentFile file) {
+    router.pushNamed(RouterEndpoint.documentPreview.name, extra: file);
+  }
+
   void goToSetting() {
     router.pushNamed(RouterEndpoint.setting.name);
   }

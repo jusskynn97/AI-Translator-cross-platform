@@ -145,7 +145,7 @@ abstract class AppLocalizations {
   /// No description provided for @premium_upgrade_unlock_document_description.
   ///
   /// In en, this message translates to:
-  /// **'Translate PDF and DOCX files into copyable text.'**
+  /// **'Translate PDF, DOCX and TXT files into copyable text.'**
   String get premium_upgrade_unlock_document_description;
 
   /// No description provided for @premium_upgrade_unlock_real_time.
@@ -421,7 +421,7 @@ abstract class AppLocalizations {
   /// No description provided for @documentation_description.
   ///
   /// In en, this message translates to:
-  /// **'Upload a PDF or DOCX file to extract text and translate it.'**
+  /// **'Upload a PDF, DOCX or TXT file to extract text and translate it.'**
   String get documentation_description;
 
   /// No description provided for @documentation_choose_file.
@@ -433,8 +433,14 @@ abstract class AppLocalizations {
   /// No description provided for @documentation_supported.
   ///
   /// In en, this message translates to:
-  /// **'Supported formats: PDF, DOCX'**
+  /// **'Supported formats: PDF, DOCX, TXT (Max 10MB)'**
   String get documentation_supported;
+
+  /// No description provided for @documentation_file_size_limit_error.
+  ///
+  /// In en, this message translates to:
+  /// **'File size must be less than 10MB.'**
+  String get documentation_file_size_limit_error;
 
   /// No description provided for @documentation_about_title.
   ///
@@ -457,7 +463,7 @@ abstract class AppLocalizations {
   /// No description provided for @documentation_supported_description.
   ///
   /// In en, this message translates to:
-  /// **'Only PDF and DOCX documents are supported.'**
+  /// **'Only PDF, DOCX and TXT documents under 10MB are supported.'**
   String get documentation_supported_description;
 
   /// No description provided for @documentation_text_only_title.
@@ -501,6 +507,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'ORIGINAL FILE'**
   String get documentation_original;
+
+  /// No description provided for @documentation_preview_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview Document'**
+  String get documentation_preview_title;
+
+  /// No description provided for @documentation_preview_button.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview Document'**
+  String get documentation_preview_button;
+
+  /// No description provided for @documentation_translate_now_button.
+  ///
+  /// In en, this message translates to:
+  /// **'Translate Now'**
+  String get documentation_translate_now_button;
+
+  /// No description provided for @documentation_translate_file_button.
+  ///
+  /// In en, this message translates to:
+  /// **'Translate Document'**
+  String get documentation_translate_file_button;
+
+  /// No description provided for @documentation_file_selected.
+  ///
+  /// In en, this message translates to:
+  /// **'Document Selected'**
+  String get documentation_file_selected;
+
+  /// No description provided for @documentation_open_external.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in system app'**
+  String get documentation_open_external;
+
+  /// No description provided for @documentation_change_file.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another file'**
+  String get documentation_change_file;
+
+  /// No description provided for @documentation_preview_loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading document preview...'**
+  String get documentation_preview_loading;
+
+  /// No description provided for @documentation_preview_error.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load document preview'**
+  String get documentation_preview_error;
+
+  /// No description provided for @documentation_preview_page_indicator.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {current} of {total}'**
+  String documentation_preview_page_indicator(int current, int total);
+
+  /// No description provided for @documentation_unsupported_preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview not supported for this format. Tap the icon in the top right to open in default app.'**
+  String get documentation_unsupported_preview;
 
   /// No description provided for @setting_preview.
   ///
@@ -1261,7 +1333,7 @@ abstract class AppLocalizations {
   /// No description provided for @document_pro_dialog_description.
   ///
   /// In en, this message translates to:
-  /// **'Document translation is available exclusively for Pro members. Upgrade now to translate PDF and DOCX documents effortlessly.'**
+  /// **'Document translation is available exclusively for Pro members. Upgrade now to translate PDF, DOCX and TXT documents effortlessly.'**
   String get document_pro_dialog_description;
 
   /// No description provided for @document_pro_dialog_upgrade.

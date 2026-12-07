@@ -23,6 +23,8 @@ import 'package:ai_language_translator/presentation/screen/main/main_page.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ai_language_translator/application/router/router_endpoint.dart';
 import 'package:ai_language_translator/application/router/router_key.dart';
+import 'package:ai_language_translator/domain/model/document_file.dart';
+import 'package:ai_language_translator/presentation/screen/document_preview/document_preview_page.dart';
 import 'package:ai_language_translator/presentation/screen/home/home_page.dart';
 
 /// The application's central router for navigation.
@@ -43,6 +45,7 @@ final class AppRouter {
       _reportTranslationResult,
       _term,
       _privacy,
+      _documentPreview,
     ],
   );
   StatefulShellRoute get _mainShell => StatefulShellRoute.indexedStack(
@@ -209,5 +212,15 @@ final class AppRouter {
     name: RouterEndpoint.feedback.name,
     path: RouterEndpoint.feedback.path,
     builder: (context, state) => const FeedbackPage(),
+  );
+
+  /// Route for the Document Preview screen.
+  GoRoute get _documentPreview => GoRoute(
+    name: RouterEndpoint.documentPreview.name,
+    path: RouterEndpoint.documentPreview.path,
+    builder: (context, state) {
+      final file = state.extra as DocumentFile;
+      return DocumentPreviewPage(file: file);
+    },
   );
 }

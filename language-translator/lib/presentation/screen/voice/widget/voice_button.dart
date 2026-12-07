@@ -7,9 +7,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 class VoiceButton extends StatelessWidget {
-  const VoiceButton({super.key, required this.isListening});
+  const VoiceButton({super.key, required this.isListening, this.onTap});
 
   final bool isListening;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -18,16 +19,18 @@ class VoiceButton extends StatelessWidget {
       shape: const CircleBorder(),
       clipBehavior: .antiAlias,
       child: InkWell(
-        onTap: () {
-          if (isListening) {
-            context.read<VoiceViewModel>().stopListening();
-            context.read<TranslationViewModel>().translate(
-              VoiceViewModel.defaultMockTranscript,
-            );
-          } else {
-            context.read<VoiceViewModel>().startListening();
-          }
-        },
+        onTap:
+            onTap ??
+            () {
+              if (isListening) {
+                context.read<VoiceViewModel>().stopListening();
+                context.read<TranslationViewModel>().translate(
+                  VoiceViewModel.defaultMockTranscript,
+                );
+              } else {
+                context.read<VoiceViewModel>().startListening();
+              }
+            },
         highlightColor: AppColorsPalette.white.withValues(alpha: 0.4),
         splashColor: AppColorsPalette.white.withValues(alpha: 0.2),
         child: Ink(

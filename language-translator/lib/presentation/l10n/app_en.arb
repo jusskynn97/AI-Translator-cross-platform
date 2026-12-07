@@ -11,7 +11,7 @@
   "premium_upgrade_description": "Unlock advanced translation features and enjoy an ad-free experience.",
   "premium_upgrade_remove_ads": "Remove ads",
   "premium_upgrade_unlock_document": "Unlock document translation",
-  "premium_upgrade_unlock_document_description": "Translate PDF and DOCX files into copyable text.",
+  "premium_upgrade_unlock_document_description": "Translate PDF, DOCX and TXT files into copyable text.",
   "premium_upgrade_unlock_real_time": "Unlock real-time conversation mode",
   "premium_upgrade_unlock_real_time_description": "Continuously listen and translate conversations between two languages.",
   "premium_upgrade_choose_your_plan": "Choose your plan",
@@ -60,13 +60,14 @@
   "voice_listening": "Listening...",
 
   "documentation_title": "Translate a document",
-  "documentation_description": "Upload a PDF or DOCX file to extract text and translate it.",
+  "documentation_description": "Upload a PDF, DOCX or TXT file to extract text and translate it.",
   "documentation_choose_file": "Choose file",
-  "documentation_supported": "Supported formats: PDF, DOCX",
+  "documentation_supported": "Supported formats: PDF, DOCX, TXT (Max 10MB)",
+  "documentation_file_size_limit_error": "File size must be less than 10MB.",
   "documentation_about_title": "About document translation",
   "documentation_about_description": "Translate text content from supported document files quickly and clearly.",
   "documentation_supported_title": "Supported file types",
-  "documentation_supported_description": "Only PDF and DOCX documents are supported.",
+  "documentation_supported_description": "Only PDF, DOCX and TXT documents under 10MB are supported.",
   "documentation_text_only_title": "Text-only translation",
   "documentation_text_only_description": "Only textual content inside the document is translated. Text that appears inside images in the document is not translated.",
   "documentation_output_title": "Output format",
@@ -74,6 +75,27 @@
   "documentation_analyzing": "Analyzing...",
   "documentation_analyzing_description": "Extracting text and identifying context for accurate translation.",
   "documentation_original": "ORIGINAL FILE",
+  "documentation_preview_title": "Preview Document",
+  "documentation_preview_button": "Preview Document",
+  "documentation_translate_now_button": "Translate Now",
+  "documentation_translate_file_button": "Translate Document",
+  "documentation_file_selected": "Document Selected",
+  "documentation_open_external": "Open in system app",
+  "documentation_change_file": "Choose another file",
+  "documentation_preview_loading": "Loading document preview...",
+  "documentation_preview_error": "Unable to load document preview",
+  "documentation_preview_page_indicator": "Page {current} of {total}",
+  "@documentation_preview_page_indicator": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "documentation_unsupported_preview": "Preview not supported for this format. Tap the icon in the top right to open in default app.",
 
   "setting_preview": "PREVIEW",
   "setting_play_preview": "Play preview",
@@ -274,7 +296,7 @@
   "no_internet_connection": "No internet connection",
   "something_went_wrong": "Something went wrong. Please try again.",
   "document_pro_dialog_title": "Unlock Document Translation",
-  "document_pro_dialog_description": "Document translation is available exclusively for Pro members. Upgrade now to translate PDF and DOCX documents effortlessly.",
+  "document_pro_dialog_description": "Document translation is available exclusively for Pro members. Upgrade now to translate PDF, DOCX and TXT documents effortlessly.",
   "document_pro_dialog_upgrade": "Upgrade to Pro",
   "document_pro_dialog_cancel": "Maybe Later",
   "conversation_coming_soon_dialog_title": "Coming Soon",
