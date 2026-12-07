@@ -3,16 +3,21 @@ import 'package:ai_language_translator/domain/repository/auth_repository.dart';
 import 'package:ai_language_translator/network/utility/constant/network_constant.dart';
 import 'package:ai_language_translator/presentation/common/base/base_view_model.dart';
 import 'package:ai_language_translator/presentation/screen/onboarding/view_model/onboarding_state.dart';
+import 'package:ai_language_translator/service/permission/permission_service.dart';
 import 'package:ai_language_translator/utility/helper/nullable.dart';
 import 'package:injectable/injectable.dart';
 
 @injectable
 class OnboardingViewModel extends BaseCubit<OnboardingState> {
-  OnboardingViewModel(this._authRepository, @Named('deviceID') this._deviceId)
-    : super(const OnboardingState()) {
+  OnboardingViewModel(
+    this._authRepository,
+    @Named('deviceID') this._deviceId,
+    this._permissionService,
+  ) : super(const OnboardingState()) {
     authenticate();
   }
 
+  final PermissionService _permissionService;
   final AuthRepository _authRepository;
   final String _deviceId;
 
@@ -43,5 +48,10 @@ class OnboardingViewModel extends BaseCubit<OnboardingState> {
         emitError(errorMessage ?? error.toString());
       },
     );
+  }
+
+  /// Request all permissions.
+  Future<void> requestAllPermissions() async {
+    await _permissionService.requestAllPermissions();
   }
 }

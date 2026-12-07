@@ -9,6 +9,7 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+
 import 'package:ai_language_translator/application/dependency_injection/dependency_injection.dart'
     as _i1061;
 import 'package:ai_language_translator/application/lifecycle/app_lifecycle_observer.dart'
@@ -19,6 +20,8 @@ import 'package:ai_language_translator/application/view_model/translation_view_m
     as _i1015;
 import 'package:ai_language_translator/domain/repository/ad_repository.dart'
     as _i332;
+import 'package:ai_language_translator/domain/repository/app_tracking_repository.dart'
+    as _i752;
 import 'package:ai_language_translator/domain/repository/auth_repository.dart'
     as _i14;
 import 'package:ai_language_translator/domain/repository/feedback_repository.dart'
@@ -35,6 +38,8 @@ import 'package:ai_language_translator/network/configuration/dio_configuration.d
     as _i855;
 import 'package:ai_language_translator/network/data_source/ad_remote_data_source.dart'
     as _i441;
+import 'package:ai_language_translator/network/data_source/app_tracking_data_source.dart'
+    as _i109;
 import 'package:ai_language_translator/network/data_source/auth_data_source.dart'
     as _i467;
 import 'package:ai_language_translator/network/data_source/feedback_data_source.dart'
@@ -43,6 +48,8 @@ import 'package:ai_language_translator/network/data_source/translation_data_sour
     as _i1039;
 import 'package:ai_language_translator/network/repository_implementation/ad_repository_impl.dart'
     as _i613;
+import 'package:ai_language_translator/network/repository_implementation/app_tracking_repository_impl.dart'
+    as _i667;
 import 'package:ai_language_translator/network/repository_implementation/auth_repository_impl.dart'
     as _i899;
 import 'package:ai_language_translator/network/repository_implementation/feedback_repository_impl.dart'
@@ -120,6 +127,8 @@ import 'package:ai_language_translator/service/connectivity_service/connectivity
 import 'package:ai_language_translator/service/iap/iap_service.dart' as _i849;
 import 'package:ai_language_translator/service/notification/fcm_service.dart'
     as _i441;
+import 'package:ai_language_translator/service/permission/permission_service.dart'
+    as _i631;
 import 'package:ai_language_translator/service/tts_service/tts_service.dart'
     as _i676;
 import 'package:ai_language_translator/utility/enumeration/translation_language.dart'
@@ -173,6 +182,7 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i192.ConnectivityService(),
     );
     gh.lazySingleton<_i441.FcmService>(() => _i441.FcmService());
+    gh.lazySingleton<_i631.PermissionService>(() => _i631.PermissionService());
     await gh.factoryAsync<String>(
       () => globalDependencyInjectionModule.deviceID,
       instanceName: 'deviceID',
@@ -270,10 +280,18 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i441.AdRemoteDataSource>(
       () => _i441.AdRemoteDataSource(gh<_i361.Dio>(instanceName: 'hubDio')),
     );
+    gh.lazySingleton<_i109.AppTrackingDataSource>(
+      () => _i109.AppTrackingDataSource(gh<_i361.Dio>(instanceName: 'hubDio')),
+    );
     gh.singleton<_i361.Dio>(
       () =>
           globalDependencyInjectionModule.appDio(gh<_i855.DioConfiguration>()),
       instanceName: 'appDio',
+    );
+    gh.lazySingleton<_i752.AppTrackingRepository>(
+      () => _i667.AppTrackingRepositoryImpl(
+        remoteDataSource: gh<_i109.AppTrackingDataSource>(),
+      ),
     );
     gh.lazySingleton<_i676.TtsService>(
       () => _i676.TtsService(
@@ -329,8 +347,10 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i461.AppLifecycleObserver>(),
         gh<_i192.ConnectivityService>(),
         gh<_i787.AdmobService>(),
-        gh<_i51.SettingsRepository>(),
+        gh<_i441.FcmService>(),
+        gh<_i752.AppTrackingRepository>(),
         gh<_i332.AdRepository>(),
+        gh<_i51.SettingsRepository>(),
       ),
     );
     gh.lazySingleton<_i14.AuthRepository>(
@@ -356,14 +376,15 @@ extension GetItInjectableX on _i174.GetIt {
             targetLanguage,
           ),
     );
+    gh.factory<_i786.FeedbackViewModel>(
+      () => _i786.FeedbackViewModel(gh<_i976.FeedbackRepository>()),
+    );
     gh.factory<_i971.OnboardingViewModel>(
       () => _i971.OnboardingViewModel(
         gh<_i14.AuthRepository>(),
         gh<String>(instanceName: 'deviceID'),
+        gh<_i631.PermissionService>(),
       ),
-    );
-    gh.factory<_i786.FeedbackViewModel>(
-      () => _i786.FeedbackViewModel(gh<_i976.FeedbackRepository>()),
     );
     return this;
   }
