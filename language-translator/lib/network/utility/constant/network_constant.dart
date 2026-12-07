@@ -27,8 +27,8 @@ final class NetworkConstant {
   static const refreshKey = 'refresh';
 
   // Platform values
-  static const platformIOS = 'ios';
-  static const platformAndroid = 'android';
+  static const platformIOS = 'IOS';
+  static const platformAndroid = 'ANDROID';
 
   // SharedPreferences keys
   static const accessTokenKey = 'access_token';

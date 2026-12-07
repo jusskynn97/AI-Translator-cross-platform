@@ -9,7 +9,6 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-
 import 'package:ai_language_translator/application/dependency_injection/dependency_injection.dart'
     as _i1061;
 import 'package:ai_language_translator/application/lifecycle/app_lifecycle_observer.dart'
@@ -18,6 +17,8 @@ import 'package:ai_language_translator/application/view_model/global_view_model.
     as _i712;
 import 'package:ai_language_translator/application/view_model/translation_view_model.dart'
     as _i1015;
+import 'package:ai_language_translator/domain/repository/ad_repository.dart'
+    as _i332;
 import 'package:ai_language_translator/domain/repository/auth_repository.dart'
     as _i14;
 import 'package:ai_language_translator/domain/repository/feedback_repository.dart'
@@ -32,12 +33,16 @@ import 'package:ai_language_translator/local/repository_implementation/settings_
     as _i856;
 import 'package:ai_language_translator/network/configuration/dio_configuration.dart'
     as _i855;
+import 'package:ai_language_translator/network/data_source/ad_remote_data_source.dart'
+    as _i441;
 import 'package:ai_language_translator/network/data_source/auth_data_source.dart'
     as _i467;
 import 'package:ai_language_translator/network/data_source/feedback_data_source.dart'
     as _i781;
 import 'package:ai_language_translator/network/data_source/translation_data_source.dart'
     as _i1039;
+import 'package:ai_language_translator/network/repository_implementation/ad_repository_impl.dart'
+    as _i613;
 import 'package:ai_language_translator/network/repository_implementation/auth_repository_impl.dart'
     as _i899;
 import 'package:ai_language_translator/network/repository_implementation/feedback_repository_impl.dart'
@@ -262,13 +267,8 @@ extension GetItInjectableX on _i174.GetIt {
           globalDependencyInjectionModule.hubDio(gh<_i855.DioConfiguration>()),
       instanceName: 'hubDio',
     );
-    gh.lazySingleton<_i712.GlobalViewModel>(
-      () => _i712.GlobalViewModel(
-        gh<_i461.AppLifecycleObserver>(),
-        gh<_i192.ConnectivityService>(),
-        gh<_i787.AdmobService>(),
-        gh<_i51.SettingsRepository>(),
-      ),
+    gh.lazySingleton<_i441.AdRemoteDataSource>(
+      () => _i441.AdRemoteDataSource(gh<_i361.Dio>(instanceName: 'hubDio')),
     );
     gh.singleton<_i361.Dio>(
       () =>
@@ -311,12 +311,26 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i1051.TranslationRepository>(
       () => _i426.TranslationRepositoryImpl(gh<_i1039.TranslationDataSource>()),
     );
+    gh.lazySingleton<_i332.AdRepository>(
+      () => _i613.AdRepositoryImpl(
+        remoteDataSource: gh<_i441.AdRemoteDataSource>(),
+      ),
+    );
     gh.lazySingleton<_i1015.TranslationViewModel>(
       () => _i1015.TranslationViewModel(
         gh<_i1051.TranslationRepository>(),
         gh<_i51.SettingsRepository>(),
         gh<_i676.TtsService>(),
         gh<_i192.ConnectivityService>(),
+      ),
+    );
+    gh.lazySingleton<_i712.GlobalViewModel>(
+      () => _i712.GlobalViewModel(
+        gh<_i461.AppLifecycleObserver>(),
+        gh<_i192.ConnectivityService>(),
+        gh<_i787.AdmobService>(),
+        gh<_i51.SettingsRepository>(),
+        gh<_i332.AdRepository>(),
       ),
     );
     gh.lazySingleton<_i14.AuthRepository>(

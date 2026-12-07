@@ -279,5 +279,8 @@
   "document_pro_dialog_cancel": "Maybe Later",
   "conversation_coming_soon_dialog_title": "Coming Soon",
   "conversation_coming_soon_dialog_description": "Real-time conversation mode is currently under development. Stay tuned for future updates!",
-  "conversation_coming_soon_dialog_button": "Got It"
+  "conversation_coming_soon_dialog_button": "Got It",
+  "dialog_advertisement_title": "Featured App",
+  "dialog_advertisement_download": "Install Now",
+  "dialog_advertisement_sponsored": "Must Try"
 }

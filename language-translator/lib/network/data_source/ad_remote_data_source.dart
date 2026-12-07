@@ -1,0 +1,23 @@
+import 'package:dio/dio.dart';
+import 'package:injectable/injectable.dart';
+import 'package:retrofit/retrofit.dart';
+import 'package:ai_language_translator/domain/model/advertisement.dart';
+import 'package:ai_language_translator/network/configuration/api_endpoint.dart';
+import 'package:ai_language_translator/network/configuration/retrofit_annotation.dart';
+
+part 'ad_remote_data_source.g.dart';
+
+@lazySingleton
+@RestApi()
+abstract class AdRemoteDataSource {
+  @factoryMethod
+  factory AdRemoteDataSource(@Named('hubDio') Dio dio) = _AdRemoteDataSource;
+
+  @InjectHubQuery
+  @GET(HubEndpoint.ads)
+  Future<Advertisement> getCrossPromotionAd();
+
+  @InjectHubBodyHostAppId
+  @POST(HubEndpoint.adsEvent)
+  Future<void> sendAdsEvent(@Body() Map<String, dynamic> requestBody);
+}

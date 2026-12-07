@@ -1293,6 +1293,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Got It'**
   String get conversation_coming_soon_dialog_button;
+
+  /// No description provided for @dialog_advertisement_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Featured App'**
+  String get dialog_advertisement_title;
+
+  /// No description provided for @dialog_advertisement_download.
+  ///
+  /// In en, this message translates to:
+  /// **'Install Now'**
+  String get dialog_advertisement_download;
+
+  /// No description provided for @dialog_advertisement_sponsored.
+  ///
+  /// In en, this message translates to:
+  /// **'Must Try'**
+  String get dialog_advertisement_sponsored;
 }
 
 class _AppLocalizationsDelegate
