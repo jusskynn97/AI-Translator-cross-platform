@@ -134,6 +134,8 @@
   "setting_offline_text_translation_pack": "Text translation pack",
   "setting_offline_for_voice_recognition": "For offline voice recognition",
   "setting_offline_note": "Offline mode supports basic text translation and short voice translation only.",
+  "setting_offline_downloading": "Downloading...",
+  "setting_offline_deleting": "Deleting...",
 
 
   "conversation_how_it_work": "HOW IT WORKS",

@@ -337,6 +337,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Offline mode supports basic text translation and short voice translation only.';
 
   @override
+  String get setting_offline_downloading => 'Downloading...';
+
+  @override
+  String get setting_offline_deleting => 'Deleting...';
+
+  @override
   String get conversation_how_it_work => 'HOW IT WORKS';
 
   @override
