@@ -1,4 +1,5 @@
 // ignore_for_file: use_build_context_synchronously
+import 'package:ai_language_translator/application/view_model/global_view_model.dart';
 import 'package:ai_language_translator/presentation/common/widget/common_button.dart';
 import 'package:ai_language_translator/presentation/screen/onboarding/onboarding_navigator.dart';
 import 'package:ai_language_translator/presentation/screen/onboarding/view_model/onboarding_view_model.dart';
@@ -76,6 +77,7 @@ class OnboardingBottomSection extends StatelessWidget {
       );
     } else {
       await context.read<OnboardingViewModel>().requestAllPermissions();
+      context.read<GlobalViewModel>().completeOnboarding();
       context.read<OnboardingNavigator>().goToPremiumUpgrade();
     }
   }

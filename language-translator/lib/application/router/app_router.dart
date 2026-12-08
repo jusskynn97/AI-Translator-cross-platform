@@ -20,6 +20,8 @@ import 'package:ai_language_translator/presentation/screen/setting_translation_v
 import 'package:ai_language_translator/presentation/screen/term/term_page.dart';
 import 'package:ai_language_translator/presentation/screen/voice/voice_page.dart';
 import 'package:ai_language_translator/presentation/screen/main/main_page.dart';
+import 'package:ai_language_translator/application/view_model/global_view_model.dart';
+import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ai_language_translator/application/router/router_endpoint.dart';
 import 'package:ai_language_translator/application/router/router_key.dart';
@@ -30,10 +32,15 @@ import 'package:ai_language_translator/presentation/screen/home/home_page.dart';
 /// The application's central router for navigation.
 /// Provides [GoRouter] configured with all main application routes.
 final class AppRouter {
+  AppRouter(this._globalViewModel);
+
+  final GlobalViewModel _globalViewModel;
+
   /// Configured [GoRouter] instance.
   late final GoRouter router = GoRouter(
     initialLocation: RouterEndpoint.splash.path,
     navigatorKey: RouterKey.rootNavigatorKey,
+    redirect: _routeRedirect,
     // List of available routes in the application.
     routes: <RouteBase>[
       _splash,
@@ -48,6 +55,38 @@ final class AppRouter {
       _documentPreview,
     ],
   );
+
+  String? _routeRedirect(BuildContext context, GoRouterState state) {
+    final isOnboardingComplete = _globalViewModel.state.isOnboardingCompleted;
+    final location = state.uri.path;
+
+    final isSplash = location == RouterEndpoint.splash.path;
+    final isOnboarding = location == RouterEndpoint.onboarding.path;
+    final isPremiumUpgrade = location == RouterEndpoint.premiumUpgrade.path;
+    final isTerm = location == RouterEndpoint.term.path;
+    final isPrivacy = location == RouterEndpoint.privacy.path;
+
+    if (isSplash) {
+      return null;
+    }
+
+    // If onboarding not completed, only allow onboarding, premium upgrade, and terms/privacy
+    if (!isOnboardingComplete &&
+        !isOnboarding &&
+        !isPremiumUpgrade &&
+        !isTerm &&
+        !isPrivacy) {
+      return RouterEndpoint.onboarding.path;
+    }
+
+    // If onboarding is completed, redirect away from onboarding screen
+    if (isOnboardingComplete && isOnboarding) {
+      return RouterEndpoint.home.path;
+    }
+
+    return null;
+  }
+
   StatefulShellRoute get _mainShell => StatefulShellRoute.indexedStack(
     builder: (context, state, navigationShell) =>
         MainPage(navigationShell: navigationShell),

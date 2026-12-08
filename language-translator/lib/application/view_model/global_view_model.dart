@@ -68,6 +68,7 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
   /// Initialize global data
   Future<void> _initialize() async {
     await _loadStatusAccount();
+    await _loadOnboardingStatus();
     await _initAdmob();
 
     if (!isPro) {
@@ -77,6 +78,12 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
 
     _trackInstallAndUpdateToken();
     _observeConnectivity();
+  }
+
+  /// Persist onboarding completion to local storage and state.
+  Future<void> completeOnboarding() async {
+    await _settingRepository.setOnboardingCompleted();
+    emit(state.copyWith(isOnboardingCompleted: true));
   }
 
   /// Sync the user's Pro status from the user profile API into global state.
@@ -292,6 +299,14 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
       }
     } else if (isPro) {
       setAccountType(.pro);
+    }
+  }
+
+  Future<void> _loadOnboardingStatus() async {
+    final onboardingResult = await _settingRepository
+        .getIsOnboardingCompleted();
+    if (onboardingResult case Success<bool> success) {
+      emit(state.copyWith(isOnboardingCompleted: success.data));
     }
   }
 }

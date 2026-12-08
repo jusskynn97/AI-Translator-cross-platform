@@ -11,6 +11,26 @@ class SettingsRepositoryImpl implements SettingsRepository {
   final SettingsLocalDataSource _localDataSource;
 
   @override
+  Future<Result<bool>> getIsOnboardingCompleted() async {
+    try {
+      final isCompleted = _localDataSource.isOnboardingCompleted;
+      return .success(isCompleted);
+    } catch (e) {
+      return .error(Exception('Failed to get onboarding completed status: $e'));
+    }
+  }
+
+  @override
+  Future<Result<void>> setOnboardingCompleted({bool completed = true}) async {
+    try {
+      await _localDataSource.setOnboardingCompleted(completed: completed);
+      return const .success(null);
+    } catch (e) {
+      return .error(Exception('Failed to set onboarding completed status: $e'));
+    }
+  }
+
+  @override
   Future<Result<String?>> getOnlineVoiceId(TranslationLanguage language) async {
     try {
       final voiceId = _localDataSource.getOnlineVoiceId(language.code);

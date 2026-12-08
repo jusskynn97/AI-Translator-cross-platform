@@ -24,7 +24,7 @@ class PremiumUpgradeHeader extends StatelessWidget
         connectStatus: false,
         onTrailingPressed: () {
           context.read<GlobalViewModel>().showInterstitialAd(
-            onDismiss: () => context.read<PremiumUpgradeNavigator>().goToHome(),
+            onDismiss: () => context.read<PremiumUpgradeNavigator>().goBack(),
           );
         },
         trailingIcon: SizedBox(

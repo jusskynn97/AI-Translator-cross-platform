@@ -15,6 +15,14 @@ class SettingsLocalDataSource {
 
   final SharedPreferences _preferences;
 
+  /// Check whether onboarding has been completed.
+  bool get isOnboardingCompleted =>
+      _preferences.getBool(SharedPreferenceKey.onboardingCompleted) ?? false;
+
+  /// Set onboarding completed status in local storage.
+  Future<void> setOnboardingCompleted({bool completed = true}) =>
+      _preferences.setBool(SharedPreferenceKey.onboardingCompleted, completed);
+
   String? getOnlineVoiceId(String languageCode) => _preferences.getString(
     '${SharedPreferenceKey.onlineVoicePrefix}$languageCode',
   );
