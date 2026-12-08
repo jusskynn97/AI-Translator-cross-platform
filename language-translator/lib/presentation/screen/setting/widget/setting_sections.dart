@@ -1,9 +1,11 @@
 import 'package:ai_language_translator/presentation/common/widget/clear_bottom_sheet_content.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_language_translator/presentation/screen/history/view_model/history_view_model.dart';
 import 'package:ai_language_translator/presentation/screen/setting/widget/setting_group_card.dart';
 import 'package:ai_language_translator/presentation/screen/setting/widget/setting_item_tile.dart';
 import 'package:ai_language_translator/utility/dialog_utility.dart';
 import 'package:ai_language_translator/utility/extension/build_context.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// Section widget for Translation settings.
 class SettingTranslationSection extends StatelessWidget {
@@ -100,7 +102,7 @@ class SettingHistorySyncSection extends StatelessWidget {
               child: ClearBottomSheetContent(
                 onConfirm: () {
                   Navigator.pop(context);
-                  // TODO: Handle clear history logic
+                  context.read<HistoryViewModel>().clearAll();
                 },
               ),
             );

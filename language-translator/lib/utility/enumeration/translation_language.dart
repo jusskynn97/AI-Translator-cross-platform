@@ -113,4 +113,15 @@ enum TranslationLanguage {
       orElse: () => .english,
     );
   }
+
+  static TranslationLanguage fromNameOrCode(String? value) {
+    if (value == null) return .english;
+    final normalized = value.trim().toLowerCase();
+    return TranslationLanguage.values.firstWhere(
+      (e) =>
+          e.code.toLowerCase() == normalized ||
+          e.displayName.toLowerCase() == normalized,
+      orElse: () => .english,
+    );
+  }
 }

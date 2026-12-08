@@ -262,6 +262,17 @@
   "history_section_today": "TODAY",
   "history_section_more": "MORE",
   "history_detail_title": "History Detail",
+  "history_empty": "No translation history yet",
+  "history_no_search_results": "No translations found for \"{query}\"",
+  "@history_no_search_results": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "history_copied_source": "Copied source text",
+  "history_copied_target": "Copied translated text",
   "delete_from_history": "Delete from history",
   "report_submitted_success": "Report submitted successfully!",
   

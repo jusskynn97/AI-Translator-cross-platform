@@ -618,6 +618,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get history_detail_title => 'History Detail';
 
   @override
+  String get history_empty => 'No translation history yet';
+
+  @override
+  String history_no_search_results(String query) {
+    return 'No translations found for \"$query\"';
+  }
+
+  @override
+  String get history_copied_source => 'Copied source text';
+
+  @override
+  String get history_copied_target => 'Copied translated text';
+
+  @override
   String get delete_from_history => 'Delete from history';
 
   @override

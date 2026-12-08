@@ -9,7 +9,6 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-
 import 'package:ai_language_translator/application/dependency_injection/dependency_injection.dart'
     as _i1061;
 import 'package:ai_language_translator/application/lifecycle/app_lifecycle_observer.dart'
@@ -26,12 +25,18 @@ import 'package:ai_language_translator/domain/repository/auth_repository.dart'
     as _i14;
 import 'package:ai_language_translator/domain/repository/feedback_repository.dart'
     as _i976;
+import 'package:ai_language_translator/domain/repository/history_repository.dart'
+    as _i960;
 import 'package:ai_language_translator/domain/repository/settings_repository.dart'
     as _i51;
 import 'package:ai_language_translator/domain/repository/translation_repository.dart'
     as _i1051;
+import 'package:ai_language_translator/local/data_source/history_local_data_source.dart'
+    as _i168;
 import 'package:ai_language_translator/local/data_source/settings_local_data_source.dart'
     as _i692;
+import 'package:ai_language_translator/local/repository_implementation/history_repository_impl.dart'
+    as _i653;
 import 'package:ai_language_translator/local/repository_implementation/settings_repository_impl.dart'
     as _i856;
 import 'package:ai_language_translator/network/configuration/dio_configuration.dart'
@@ -76,6 +81,8 @@ import 'package:ai_language_translator/presentation/screen/feedback/view_model/f
     as _i786;
 import 'package:ai_language_translator/presentation/screen/history/history_navigator.dart'
     as _i535;
+import 'package:ai_language_translator/presentation/screen/history/view_model/history_view_model.dart'
+    as _i735;
 import 'package:ai_language_translator/presentation/screen/history_detail/history_detail_navigator.dart'
     as _i605;
 import 'package:ai_language_translator/presentation/screen/home/home_navigator.dart'
@@ -195,6 +202,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i98.DocumentationViewModel>(
       () => _i98.DocumentationViewModel(gh<_i234.DocumentService>()),
     );
+    gh.lazySingleton<_i168.HistoryLocalDataSource>(
+      () => _i168.HistoryLocalDataSource(gh<_i460.SharedPreferences>()),
+    );
     gh.lazySingleton<_i692.SettingsLocalDataSource>(
       () => _i692.SettingsLocalDataSource(gh<_i460.SharedPreferences>()),
     );
@@ -270,6 +280,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<String>(instanceName: 'deviceID'),
       ),
     );
+    gh.lazySingleton<_i960.HistoryRepository>(
+      () => _i653.HistoryRepositoryImpl(gh<_i168.HistoryLocalDataSource>()),
+    );
     gh.factory<_i542.CameraViewModel>(
       () => _i542.CameraViewModel(gh<_i295.CameraService>()),
     );
@@ -302,6 +315,9 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i667.AppTrackingRepositoryImpl(
         remoteDataSource: gh<_i109.AppTrackingDataSource>(),
       ),
+    );
+    gh.lazySingleton<_i735.HistoryViewModel>(
+      () => _i735.HistoryViewModel(gh<_i960.HistoryRepository>()),
     );
     gh.lazySingleton<_i676.TtsService>(
       () => _i676.TtsService(
@@ -344,14 +360,6 @@ extension GetItInjectableX on _i174.GetIt {
         remoteDataSource: gh<_i441.AdRemoteDataSource>(),
       ),
     );
-    gh.lazySingleton<_i1015.TranslationViewModel>(
-      () => _i1015.TranslationViewModel(
-        gh<_i1051.TranslationRepository>(),
-        gh<_i51.SettingsRepository>(),
-        gh<_i676.TtsService>(),
-        gh<_i192.ConnectivityService>(),
-      ),
-    );
     gh.lazySingleton<_i712.GlobalViewModel>(
       () => _i712.GlobalViewModel(
         gh<_i461.AppLifecycleObserver>(),
@@ -371,6 +379,15 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i976.FeedbackRepository>(
       () => _i990.FeedbackRepositoryImpl(gh<_i781.FeedbackDataSource>()),
+    );
+    gh.lazySingleton<_i1015.TranslationViewModel>(
+      () => _i1015.TranslationViewModel(
+        gh<_i1051.TranslationRepository>(),
+        gh<_i51.SettingsRepository>(),
+        gh<_i960.HistoryRepository>(),
+        gh<_i676.TtsService>(),
+        gh<_i192.ConnectivityService>(),
+      ),
     );
     gh.factoryParam<
       _i880.SettingTranslationVoiceViewModel,

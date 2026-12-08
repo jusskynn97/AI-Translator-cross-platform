@@ -1,6 +1,8 @@
 import 'dart:async';
 
+import 'package:ai_language_translator/domain/model/history_item_model.dart';
 import 'package:ai_language_translator/domain/model/translation_result.dart';
+import 'package:ai_language_translator/domain/repository/history_repository.dart';
 import 'package:ai_language_translator/domain/repository/settings_repository.dart';
 import 'package:ai_language_translator/domain/repository/translation_repository.dart';
 import 'package:ai_language_translator/presentation/common/base/base_view_model.dart';
@@ -22,12 +24,14 @@ class TranslationViewModel extends BaseCubit<TranslationState> {
   TranslationViewModel(
     this._translationRepository,
     this._settingsRepository,
+    this._historyRepository,
     this._ttsService,
     this._connectivityService,
   ) : super(const TranslationState()) {
     _restoreSavedLanguages();
   }
   final TranslationRepository _translationRepository;
+  final HistoryRepository _historyRepository;
   final TtsService _ttsService;
   final SettingsRepository _settingsRepository;
   final ConnectivityService _connectivityService;
@@ -236,6 +240,12 @@ class TranslationViewModel extends BaseCubit<TranslationState> {
             translationResult: Nullable(response),
           ),
         );
+        _saveToHistory(
+          sourceLanguage: state.sourceLanguage?.displayName ?? 'Auto-Detect',
+          targetLanguage: state.targetLanguage.displayName,
+          sourceText: normalizedText,
+          targetText: response.translatedText,
+        );
       },
       onError: (error, errorMessage, errorDetail) {
         emit(
@@ -247,6 +257,26 @@ class TranslationViewModel extends BaseCubit<TranslationState> {
         );
       },
     );
+  }
+
+  Future<void> _saveToHistory({
+    required String sourceLanguage,
+    required String targetLanguage,
+    required String sourceText,
+    required String targetText,
+  }) async {
+    if (sourceText.trim().isEmpty || targetText.trim().isEmpty) return;
+    try {
+      final item = HistoryItemModel(
+        id: DateTime.now().millisecondsSinceEpoch.toString(),
+        sourceLanguage: sourceLanguage,
+        targetLanguage: targetLanguage,
+        sourceText: sourceText.trim(),
+        targetText: targetText.trim(),
+        createdAt: DateTime.now(),
+      );
+      await _historyRepository.saveHistoryItem(item);
+    } catch (_) {}
   }
 
   /// Sets action status to editing

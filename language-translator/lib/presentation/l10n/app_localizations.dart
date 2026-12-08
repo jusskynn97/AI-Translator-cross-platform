@@ -1144,6 +1144,30 @@ abstract class AppLocalizations {
   /// **'History Detail'**
   String get history_detail_title;
 
+  /// No description provided for @history_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No translation history yet'**
+  String get history_empty;
+
+  /// No description provided for @history_no_search_results.
+  ///
+  /// In en, this message translates to:
+  /// **'No translations found for \"{query}\"'**
+  String history_no_search_results(String query);
+
+  /// No description provided for @history_copied_source.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied source text'**
+  String get history_copied_source;
+
+  /// No description provided for @history_copied_target.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied translated text'**
+  String get history_copied_target;
+
   /// No description provided for @delete_from_history.
   ///
   /// In en, this message translates to:
