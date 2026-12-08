@@ -9,7 +9,6 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-
 import 'package:ai_language_translator/application/dependency_injection/dependency_injection.dart'
     as _i1061;
 import 'package:ai_language_translator/application/lifecycle/app_lifecycle_observer.dart'
@@ -167,9 +166,6 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i166.SettingOfflinePackageViewModel(),
     );
     gh.factory<_i500.VoiceViewModel>(() => _i500.VoiceViewModel());
-    gh.singleton<_i583.GoRouter>(
-      () => globalDependencyInjectionModule.router(),
-    );
     gh.singleton<_i849.IapService>(() => _i849.IapService());
     gh.lazySingleton<_i461.AppLifecycleObserver>(
       () => _i461.AppLifecycleObserver(),
@@ -197,71 +193,6 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i692.SettingsLocalDataSource>(
       () => _i692.SettingsLocalDataSource(gh<_i460.SharedPreferences>()),
-    );
-    gh.factory<_i521.CameraNavigator>(
-      () => _i521.CameraNavigator(router: gh<_i583.GoRouter>()),
-    );
-    gh.factory<_i907.ConversationNavigator>(
-      () => _i907.ConversationNavigator(router: gh<_i583.GoRouter>()),
-    );
-    gh.factory<_i744.ConversationStartingNavigator>(
-      () => _i744.ConversationStartingNavigator(router: gh<_i583.GoRouter>()),
-    );
-    gh.factory<_i980.DocumentPreviewNavigator>(
-      () => _i980.DocumentPreviewNavigator(router: gh<_i583.GoRouter>()),
-    );
-    gh.factory<_i590.DocumentationNavigator>(
-      () => _i590.DocumentationNavigator(router: gh<_i583.GoRouter>()),
-    );
-    gh.factory<_i625.FeedbackNavigator>(
-      () => _i625.FeedbackNavigator(router: gh<_i583.GoRouter>()),
-    );
-    gh.factory<_i535.HistoryNavigator>(
-      () => _i535.HistoryNavigator(router: gh<_i583.GoRouter>()),
-    );
-    gh.factory<_i605.HistoryDetailNavigator>(
-      () => _i605.HistoryDetailNavigator(router: gh<_i583.GoRouter>()),
-    );
-    gh.factory<_i145.HomeNavigator>(
-      () => _i145.HomeNavigator(router: gh<_i583.GoRouter>()),
-    );
-    gh.factory<_i932.MainNavigator>(
-      () => _i932.MainNavigator(router: gh<_i583.GoRouter>()),
-    );
-    gh.factory<_i67.OnboardingNavigator>(
-      () => _i67.OnboardingNavigator(router: gh<_i583.GoRouter>()),
-    );
-    gh.factory<_i706.PremiumUpgradeNavigator>(
-      () => _i706.PremiumUpgradeNavigator(router: gh<_i583.GoRouter>()),
-    );
-    gh.factory<_i541.PrivacyNavigator>(
-      () => _i541.PrivacyNavigator(router: gh<_i583.GoRouter>()),
-    );
-    gh.factory<_i491.ReportTranslationResultNavigator>(
-      () =>
-          _i491.ReportTranslationResultNavigator(router: gh<_i583.GoRouter>()),
-    );
-    gh.factory<_i69.SettingNavigator>(
-      () => _i69.SettingNavigator(router: gh<_i583.GoRouter>()),
-    );
-    gh.factory<_i445.SettingOfflinePackageNavigator>(
-      () => _i445.SettingOfflinePackageNavigator(router: gh<_i583.GoRouter>()),
-    );
-    gh.factory<_i382.SettingPlaybackSpeedNavigator>(
-      () => _i382.SettingPlaybackSpeedNavigator(router: gh<_i583.GoRouter>()),
-    );
-    gh.factory<_i826.SettingTranslationVoiceNavigator>(
-      () =>
-          _i826.SettingTranslationVoiceNavigator(router: gh<_i583.GoRouter>()),
-    );
-    gh.factory<_i809.SplashNavigator>(
-      () => _i809.SplashNavigator(router: gh<_i583.GoRouter>()),
-    );
-    gh.factory<_i170.TermNavigator>(
-      () => _i170.TermNavigator(router: gh<_i583.GoRouter>()),
-    );
-    gh.factory<_i863.VoiceNavigator>(
-      () => _i863.VoiceNavigator(router: gh<_i583.GoRouter>()),
     );
     gh.singleton<_i855.DioConfiguration>(
       () => _i855.DioConfiguration(
@@ -386,6 +317,9 @@ extension GetItInjectableX on _i174.GetIt {
             targetLanguage,
           ),
     );
+    gh.singleton<_i583.GoRouter>(
+      () => globalDependencyInjectionModule.router(gh<_i712.GlobalViewModel>()),
+    );
     gh.factory<_i786.FeedbackViewModel>(
       () => _i786.FeedbackViewModel(gh<_i976.FeedbackRepository>()),
     );
@@ -395,6 +329,71 @@ extension GetItInjectableX on _i174.GetIt {
         gh<String>(instanceName: 'deviceID'),
         gh<_i631.PermissionService>(),
       ),
+    );
+    gh.factory<_i521.CameraNavigator>(
+      () => _i521.CameraNavigator(router: gh<_i583.GoRouter>()),
+    );
+    gh.factory<_i907.ConversationNavigator>(
+      () => _i907.ConversationNavigator(router: gh<_i583.GoRouter>()),
+    );
+    gh.factory<_i744.ConversationStartingNavigator>(
+      () => _i744.ConversationStartingNavigator(router: gh<_i583.GoRouter>()),
+    );
+    gh.factory<_i980.DocumentPreviewNavigator>(
+      () => _i980.DocumentPreviewNavigator(router: gh<_i583.GoRouter>()),
+    );
+    gh.factory<_i590.DocumentationNavigator>(
+      () => _i590.DocumentationNavigator(router: gh<_i583.GoRouter>()),
+    );
+    gh.factory<_i625.FeedbackNavigator>(
+      () => _i625.FeedbackNavigator(router: gh<_i583.GoRouter>()),
+    );
+    gh.factory<_i535.HistoryNavigator>(
+      () => _i535.HistoryNavigator(router: gh<_i583.GoRouter>()),
+    );
+    gh.factory<_i605.HistoryDetailNavigator>(
+      () => _i605.HistoryDetailNavigator(router: gh<_i583.GoRouter>()),
+    );
+    gh.factory<_i145.HomeNavigator>(
+      () => _i145.HomeNavigator(router: gh<_i583.GoRouter>()),
+    );
+    gh.factory<_i932.MainNavigator>(
+      () => _i932.MainNavigator(router: gh<_i583.GoRouter>()),
+    );
+    gh.factory<_i67.OnboardingNavigator>(
+      () => _i67.OnboardingNavigator(router: gh<_i583.GoRouter>()),
+    );
+    gh.factory<_i706.PremiumUpgradeNavigator>(
+      () => _i706.PremiumUpgradeNavigator(router: gh<_i583.GoRouter>()),
+    );
+    gh.factory<_i541.PrivacyNavigator>(
+      () => _i541.PrivacyNavigator(router: gh<_i583.GoRouter>()),
+    );
+    gh.factory<_i491.ReportTranslationResultNavigator>(
+      () =>
+          _i491.ReportTranslationResultNavigator(router: gh<_i583.GoRouter>()),
+    );
+    gh.factory<_i69.SettingNavigator>(
+      () => _i69.SettingNavigator(router: gh<_i583.GoRouter>()),
+    );
+    gh.factory<_i445.SettingOfflinePackageNavigator>(
+      () => _i445.SettingOfflinePackageNavigator(router: gh<_i583.GoRouter>()),
+    );
+    gh.factory<_i382.SettingPlaybackSpeedNavigator>(
+      () => _i382.SettingPlaybackSpeedNavigator(router: gh<_i583.GoRouter>()),
+    );
+    gh.factory<_i826.SettingTranslationVoiceNavigator>(
+      () =>
+          _i826.SettingTranslationVoiceNavigator(router: gh<_i583.GoRouter>()),
+    );
+    gh.factory<_i809.SplashNavigator>(
+      () => _i809.SplashNavigator(router: gh<_i583.GoRouter>()),
+    );
+    gh.factory<_i170.TermNavigator>(
+      () => _i170.TermNavigator(router: gh<_i583.GoRouter>()),
+    );
+    gh.factory<_i863.VoiceNavigator>(
+      () => _i863.VoiceNavigator(router: gh<_i583.GoRouter>()),
     );
     return this;
   }

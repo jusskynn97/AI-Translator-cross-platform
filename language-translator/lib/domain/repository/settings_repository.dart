@@ -2,6 +2,12 @@ import 'package:ai_language_translator/utility/enumeration/translation_language.
 import 'package:ai_language_translator/utility/helper/result.dart';
 
 abstract class SettingsRepository {
+  /// Check whether onboarding has been completed
+  Future<Result<bool>> getIsOnboardingCompleted();
+
+  /// Set whether onboarding has been completed
+  Future<Result<void>> setOnboardingCompleted({bool completed = true});
+
   /// Get preferred online voice ID for a given language
   Future<Result<String?>> getOnlineVoiceId(TranslationLanguage language);
 

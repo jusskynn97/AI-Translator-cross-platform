@@ -1,3 +1,4 @@
+import 'package:ai_language_translator/application/view_model/global_view_model.dart';
 import 'package:ai_language_translator/presentation/animation/fade_scale_animation.dart';
 import 'package:ai_language_translator/presentation/animation/linear_progress_animation.dart';
 import 'package:ai_language_translator/presentation/screen/splash/splash_navigator.dart';
@@ -51,7 +52,18 @@ class SplashViewContent extends StatelessWidget {
                       ),
                       progressColor: AppColorsPalette.white,
                       onCompleted: () {
-                        context.read<SplashNavigator>().goToOnboarding();
+                        final globalState = context
+                            .read<GlobalViewModel>()
+                            .state;
+                        final splashNavigator = context.read<SplashNavigator>();
+
+                        if (!globalState.isOnboardingCompleted) {
+                          splashNavigator.goToOnboarding();
+                        } else if (!globalState.isPro) {
+                          splashNavigator.goToPremiumUpgrade();
+                        } else {
+                          splashNavigator.goToHome();
+                        }
                       },
                     ),
                   ),

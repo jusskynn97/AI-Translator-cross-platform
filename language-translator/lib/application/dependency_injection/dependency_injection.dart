@@ -7,6 +7,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ai_language_translator/application/dependency_injection/dependency_injection.config.dart';
 import 'package:ai_language_translator/application/router/app_router.dart';
+import 'package:ai_language_translator/application/view_model/global_view_model.dart';
 import 'package:ai_language_translator/network/configuration/dio_configuration.dart';
 
 @InjectableInit()
@@ -23,7 +24,8 @@ abstract class GlobalDependencyInjectionModule {
   Dio hubDio(DioConfiguration configuration) => configuration.getHubDio();
 
   @singleton
-  GoRouter router() => AppRouter().router;
+  GoRouter router(GlobalViewModel globalViewModel) =>
+      AppRouter(globalViewModel).router;
 
   @preResolve
   Future<SharedPreferences> get sharedPreferences =>

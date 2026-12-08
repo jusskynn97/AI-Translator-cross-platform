@@ -7,6 +7,7 @@ class OnboardingNavigator extends BaseNavigator {
   const OnboardingNavigator({required super.router});
 
   void goToPremiumUpgrade() {
-    router.goNamed(RouterEndpoint.premiumUpgrade.name);
+    router.goNamed(RouterEndpoint.home.name);
+    router.pushNamed(RouterEndpoint.premiumUpgrade.name);
   }
 }

@@ -6,7 +6,16 @@ import 'package:injectable/injectable.dart';
 class SplashNavigator extends BaseNavigator {
   const SplashNavigator({required super.router});
 
+  void goToHome() {
+    router.goNamed(RouterEndpoint.home.name);
+  }
+
   void goToOnboarding() {
     router.goNamed(RouterEndpoint.onboarding.name);
+  }
+
+  void goToPremiumUpgrade() {
+    router.goNamed(RouterEndpoint.home.name);
+    router.pushNamed(RouterEndpoint.premiumUpgrade.name);
   }
 }

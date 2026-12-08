@@ -6,6 +6,10 @@ import 'package:injectable/injectable.dart';
 class PremiumUpgradeNavigator extends BaseNavigator {
   const PremiumUpgradeNavigator({required super.router});
 
+  void goBack() {
+    router.pop();
+  }
+
   void goToHome() {
     router.goNamed(RouterEndpoint.home.name);
   }
