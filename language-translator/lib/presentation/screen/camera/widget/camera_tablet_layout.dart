@@ -1,13 +1,17 @@
+import 'dart:io';
+import 'package:ai_language_translator/domain/model/ocr_translation_result.dart';
 import 'package:ai_language_translator/presentation/common/widget/change_language_bar.dart';
 import 'package:ai_language_translator/presentation/common/widget/common_app_bar.dart';
 import 'package:ai_language_translator/presentation/screen/camera/camera_navigator.dart';
 import 'package:ai_language_translator/presentation/screen/camera/view_model/camera_view_model.dart';
 import 'package:ai_language_translator/presentation/screen/camera/widget/camera_bottom_bar.dart';
+import 'package:ai_language_translator/presentation/screen/camera/widget/camera_ocr_overlay_widget.dart';
 import 'package:ai_language_translator/presentation/screen/camera/widget/camera_preview_widget.dart';
 import 'package:ai_language_translator/presentation/screen/camera/widget/camera_scan_overlay.dart';
 import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
 import 'package:ai_language_translator/presentation/theme/app_text_palette.dart';
 import 'package:ai_language_translator/utility/constant/asset_constant.dart';
+import 'package:ai_language_translator/utility/enumeration/camera_permission_status.dart';
 import 'package:ai_language_translator/utility/extension/build_context.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -20,8 +24,51 @@ class CameraTabletLayout extends StatelessWidget {
   Widget build(BuildContext context) {
     final isLandscape = MediaQuery.orientationOf(context) == .landscape;
 
-    return BlocBuilder<CameraViewModel, CameraState>(
-      builder: (context, state) {
+    return BlocSelector<
+      CameraViewModel,
+      CameraState,
+      (
+        bool,
+        bool,
+        bool,
+        bool,
+        String?,
+        String?,
+        CameraPermissionStatus,
+        OcrTranslationResult?,
+        Size?,
+      )
+    >(
+      selector: (state) => (
+        state.isCaptured,
+        state.isCapturing,
+        state.isCameraReady,
+        state.isHolding,
+        state.capturedImagePath,
+        state.selectedImagePath,
+        state.permissionStatus,
+        state.ocrResult,
+        state.imageSize,
+      ),
+      builder: (context, data) {
+        final (
+          isCaptured,
+          isCapturing,
+          isCameraReady,
+          isHolding,
+          capturedImagePath,
+          selectedImagePath,
+          permissionStatus,
+          ocrResult,
+          imageSize,
+        ) = data;
+
+        final imageFit =
+            (isCaptured &&
+                capturedImagePath != null &&
+                selectedImagePath == null)
+            ? BoxFit.cover
+            : BoxFit.contain;
         return Scaffold(
           extendBodyBehindAppBar: true,
           appBar: CommonAppBar(
@@ -48,52 +95,99 @@ class CameraTabletLayout extends StatelessWidget {
             },
           ),
           backgroundColor: AppColorsPalette.black,
-          body: Stack(
-            fit: .expand,
-            children: [
-              // 1. Camera Preview or Loading Indicator
-              if (state.isCameraReady)
-                CameraPreviewWidget(
-                  onCameraStateReady: (cameraState) {
-                    context.read<CameraViewModel>().add(
-                      CameraAwesomeStateChanged(cameraState),
-                    );
-                  },
-                )
-              else if (state.permissionStatus.isRequesting)
-                _buildLoading(context),
+          body: GestureDetector(
+            behavior: .opaque,
+            onTapDown: (_) {
+              if (isCaptured) {
+                context.read<CameraViewModel>().add(
+                  const OcrPreviewHoldStarted(),
+                );
+              }
+            },
+            onTapUp: (_) {
+              if (isCaptured) {
+                context.read<CameraViewModel>().add(
+                  const OcrPreviewHoldReleased(),
+                );
+              }
+            },
+            onTapCancel: () {
+              if (isCaptured) {
+                context.read<CameraViewModel>().add(
+                  const OcrPreviewHoldReleased(),
+                );
+              }
+            },
+            child: Stack(
+              fit: .expand,
+              children: [
+                // Captured Photo with OCR Overlay OR Live Camera Preview OR Loading
+                if (isCaptured && capturedImagePath != null) ...[
+                  Image.file(
+                    File(capturedImagePath),
+                    fit: imageFit,
+                    width: .infinity,
+                    height: .infinity,
+                  ),
+                  CameraOcrOverlayWidget(
+                    ocrResult: ocrResult,
+                    imageSize: imageSize,
+                    fit: imageFit,
+                  ),
+                  if (isCapturing)
+                    const Center(
+                      child: CircularProgressIndicator(
+                        color: AppColorsPalette.white,
+                      ),
+                    ),
+                ] else if (isCameraReady) ...[
+                  CameraPreviewWidget(
+                    onCameraStateReady: (cameraState) {
+                      context.read<CameraViewModel>().add(
+                        CameraAwesomeStateChanged(cameraState),
+                      );
+                    },
+                  ),
+                ] else if (permissionStatus.isRequesting) ...[
+                  _buildLoading(context),
+                ],
 
-              // 2. Scan frame and gradients overlay
-              const CameraScanOverlay(),
+                // Scan frame and gradients overlay (visible during live preview)
+                if (!isCaptured) const CameraScanOverlay(),
 
-              // 3. Top Bar
-              const Positioned(
-                top: 0,
-                left: 0,
-                right: 0,
-                child: SafeArea(
-                  child: Padding(
-                    padding: .symmetric(horizontal: 16, vertical: 12),
-                    child: Center(child: ChangeLanguageBar()),
+                // Top Bar
+                Positioned(
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  child: SafeArea(
+                    child: Padding(
+                      padding: const .symmetric(horizontal: 16, vertical: 12),
+                      child: Center(
+                        child: !isHolding
+                            ? const ChangeLanguageBar()
+                            : const SizedBox.shrink(),
+                      ),
+                    ),
                   ),
                 ),
-              ),
 
-              // 4. Controls: Right column when landscape, Bottom row when portrait
-              isLandscape
-                  ? const Positioned(
-                      right: 0,
-                      top: 0,
-                      bottom: 0,
-                      child: CameraBottomBar(isLandscape: true),
-                    )
-                  : const Positioned(
-                      bottom: 0,
-                      left: 0,
-                      right: 0,
-                      child: CameraBottomBar(),
-                    ),
-            ],
+                // Controls: Right column when landscape, Bottom row when portrait
+                isLandscape
+                    ? const Positioned(
+                        right: 0,
+                        top: 0,
+                        bottom: 0,
+                        child: CameraBottomBar(isLandscape: true),
+                      )
+                    : const Positioned(
+                        bottom: 0,
+                        left: 0,
+                        right: 0,
+                        child: CameraBottomBar(),
+                      ),
+              ],
+            ),
           ),
         );
       },

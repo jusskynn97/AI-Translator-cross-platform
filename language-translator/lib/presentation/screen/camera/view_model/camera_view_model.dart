@@ -1,8 +1,13 @@
+import 'dart:async';
+
+import 'package:ai_language_translator/domain/repository/translation_repository.dart';
 import 'package:ai_language_translator/presentation/common/base/base_view_model.dart';
 import 'package:ai_language_translator/presentation/screen/camera/view_model/camera_event.dart';
 import 'package:ai_language_translator/presentation/screen/camera/view_model/camera_state.dart';
 import 'package:ai_language_translator/service/camera_service/camera_service.dart';
+import 'package:ai_language_translator/service/ocr_service/ocr_service.dart';
 import 'package:ai_language_translator/utility/helper/nullable.dart';
+import 'package:ai_language_translator/utility/helper/result.dart';
 import 'package:camerawesome/camerawesome_plugin.dart' as awesome;
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -13,7 +18,11 @@ export 'camera_state.dart';
 
 @injectable
 class CameraViewModel extends BaseBloc<CameraEvent, CameraState> {
-  CameraViewModel(this._cameraService) : super(const CameraState()) {
+  CameraViewModel(
+    this._cameraService,
+    this._ocrService,
+    this._translationRepository,
+  ) : super(const CameraState()) {
     on<CameraInitialPermissionChecked>(_onInitialPermissionChecked);
     on<CameraPermissionCheckedAndInit>(_onCheckPermissionAndInit);
     on<CameraPermissionDeclined>(_onPermissionDeclined);
@@ -26,10 +35,19 @@ class CameraViewModel extends BaseBloc<CameraEvent, CameraState> {
     on<CameraImageCaptured>(_onCaptureImage);
     on<CameraGalleryPicked>(_onPickFromGallery);
     on<CameraAwesomeStateChanged>(_onAwesomeStateChanged);
+    on<CameraRetryPressed>(_onRetryPressed);
+    on<OcrPreviewHoldStarted>(_onHoldStarted);
+    on<OcrPreviewHoldReleased>(_onHoldReleased);
   }
 
   /// Service for camera permissions and device gallery access.
   final CameraService _cameraService;
+
+  /// Service for text recognition on captured images.
+  final OcrService _ocrService;
+
+  /// Repository for block translation endpoint calls.
+  final TranslationRepository _translationRepository;
 
   /// Current Camerawesome controller state reference.
   awesome.CameraState? _awesomeCameraState;
@@ -279,7 +297,7 @@ class CameraViewModel extends BaseBloc<CameraEvent, CameraState> {
     }
   }
 
-  /// Takes photo using active Camerawesome controller.
+  /// Takes photo using active Camerawesome controller and processes OCR.
   Future<void> _onCaptureImage(
     CameraImageCaptured event,
     Emitter<CameraState> emit,
@@ -316,13 +334,13 @@ class CameraViewModel extends BaseBloc<CameraEvent, CameraState> {
         },
       );
 
-      // Emit success state with captured photo path
-      if (path != null) {
-        emit(
-          state.copyWith(
-            capturedImagePath: Nullable(path),
-            actionStatus: .success,
-          ),
+      final imagePath = path;
+      if (imagePath != null) {
+        await _processOcrImage(
+          path: imagePath,
+          emit: emit,
+          sourceLanguage: event.sourceLanguage,
+          targetLanguage: event.targetLanguage,
         );
       } else {
         emit(state.copyWith(actionStatus: .initial));
@@ -339,21 +357,118 @@ class CameraViewModel extends BaseBloc<CameraEvent, CameraState> {
     }
   }
 
-  /// Picks an image from user's photo gallery via [_cameraService].
+  /// Picks an image from user's photo gallery and processes OCR.
   Future<void> _onPickFromGallery(
     CameraGalleryPicked event,
     Emitter<CameraState> emit,
   ) async {
-    // Request image path from gallery picker
     final path = await _cameraService.pickFromGallery();
     if (path != null) {
+      await _processOcrImage(
+        path: path,
+        emit: emit,
+        sourceLanguage: event.sourceLanguage,
+        targetLanguage: event.targetLanguage,
+        isFromGallery: true,
+      );
+    }
+  }
+
+  /// Resets state and resumes live camera preview.
+  void _onRetryPressed(CameraRetryPressed event, Emitter<CameraState> emit) {
+    emit(
+      state.copyWith(
+        capturedImagePath: const Nullable(null),
+        selectedImagePath: const Nullable(null),
+        ocrResult: const Nullable(null),
+        imageSize: const Nullable(null),
+        actionStatus: .initial,
+        previewStatus: .ready,
+      ),
+    );
+  }
+
+  /// Runs OCR text recognition and block translation API request.
+  Future<void> _processOcrImage({
+    required String path,
+    required Emitter<CameraState> emit,
+    String? sourceLanguage,
+    required String targetLanguage,
+    bool isFromGallery = false,
+  }) async {
+    emit(
+      state.copyWith(
+        actionStatus: .loading,
+        capturedImagePath: Nullable(path),
+        selectedImagePath: isFromGallery
+            ? Nullable(path)
+            : const Nullable(null),
+        previewStatus: .paused,
+        ocrResult: const Nullable(null),
+      ),
+    );
+
+    try {
+      final ocrRes = await _ocrService.processImage(path);
+      if (ocrRes.blocks.isEmpty) {
+        emit(
+          state.copyWith(
+            actionStatus: .success,
+            imageSize: Nullable(ocrRes.imageSize),
+            ocrResult: const Nullable(null),
+          ),
+        );
+        return;
+      }
+
+      final result = await _translationRepository.translateOcrBlocks(
+        blocks: ocrRes.blocks,
+        sourceLanguage: sourceLanguage,
+        targetLanguage: targetLanguage,
+        provider: 'm2m100',
+      );
+
+      switch (result) {
+        case Success(:final data):
+          emit(
+            state.copyWith(
+              actionStatus: .success,
+              imageSize: Nullable(ocrRes.imageSize),
+              ocrResult: Nullable(data),
+            ),
+          );
+        case Error(:final error):
+          debugPrint('[CameraViewModel] Error translating OCR blocks: $error');
+          emit(
+            state.copyWith(
+              actionStatus: .failure,
+              imageSize: Nullable(ocrRes.imageSize),
+              errorMessage: Nullable(error.toString()),
+            ),
+          );
+      }
+    } catch (e) {
+      debugPrint('[CameraViewModel] Exception in OCR pipeline: $e');
       emit(
         state.copyWith(
-          selectedImagePath: Nullable(path),
-          actionStatus: .success,
+          actionStatus: .failure,
+          errorMessage: Nullable(e.toString()),
         ),
       );
     }
+  }
+
+  /// When start hold ChangeLanguageBar will disappeared
+  void _onHoldStarted(OcrPreviewHoldStarted event, Emitter<CameraState> emit) {
+    emit(state.copyWith(isHolding: true));
+  }
+
+  /// When release hold ChangeLanguageBar will appeared
+  void _onHoldReleased(
+    OcrPreviewHoldReleased event,
+    Emitter<CameraState> emit,
+  ) {
+    emit(state.copyWith(isHolding: false));
   }
 
   /// Updates reference to Camerawesome controller when preview state changes.

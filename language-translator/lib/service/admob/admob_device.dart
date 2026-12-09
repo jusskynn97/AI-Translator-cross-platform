@@ -7,5 +7,6 @@ class AdmobDevice {
     '6ADECCD8FC8E75E43DF750F477163A31', // Redmi
     '183ca1f06a503f1cfe21a9b40e175242', // Ipad mini 5,
     'SIMULATOR', // IOS simulator
+    '6095682df7c9bda02a572800da672fb3', // Iphone 11 prm
   ];
 }

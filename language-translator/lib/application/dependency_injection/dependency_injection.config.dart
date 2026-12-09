@@ -9,7 +9,6 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-
 import 'package:ai_language_translator/application/dependency_injection/dependency_injection.dart'
     as _i1061;
 import 'package:ai_language_translator/application/lifecycle/app_lifecycle_observer.dart'
@@ -131,6 +130,8 @@ import 'package:ai_language_translator/service/document_service/document_service
 import 'package:ai_language_translator/service/iap/iap_service.dart' as _i849;
 import 'package:ai_language_translator/service/notification/fcm_service.dart'
     as _i441;
+import 'package:ai_language_translator/service/ocr_service/ocr_service.dart'
+    as _i893;
 import 'package:ai_language_translator/service/permission/permission_service.dart'
     as _i631;
 import 'package:ai_language_translator/service/tts_service/tts_service.dart'
@@ -186,6 +187,7 @@ extension GetItInjectableX on _i174.GetIt {
       () => const _i234.DocumentService(),
     );
     gh.lazySingleton<_i441.FcmService>(() => _i441.FcmService());
+    gh.lazySingleton<_i893.OcrService>(() => _i893.OcrService());
     gh.lazySingleton<_i631.PermissionService>(() => _i631.PermissionService());
     await gh.factoryAsync<String>(
       () => globalDependencyInjectionModule.deviceID,
@@ -270,9 +272,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<String>(instanceName: 'deviceID'),
       ),
     );
-    gh.factory<_i542.CameraViewModel>(
-      () => _i542.CameraViewModel(gh<_i295.CameraService>()),
-    );
     gh.lazySingleton<_i51.SettingsRepository>(
       () => _i856.SettingsRepositoryImpl(gh<_i692.SettingsLocalDataSource>()),
     );
@@ -350,6 +349,13 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i51.SettingsRepository>(),
         gh<_i676.TtsService>(),
         gh<_i192.ConnectivityService>(),
+      ),
+    );
+    gh.factory<_i542.CameraViewModel>(
+      () => _i542.CameraViewModel(
+        gh<_i295.CameraService>(),
+        gh<_i893.OcrService>(),
+        gh<_i1051.TranslationRepository>(),
       ),
     );
     gh.lazySingleton<_i712.GlobalViewModel>(

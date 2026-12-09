@@ -9,6 +9,7 @@ final class ApiEndpoint {
   static String get baseUrl => '${NetworkConfiguration.apiUrl}/api/v1';
 
   static const String translationText = '/translations/text/';
+  static const String translationOcrBlocks = '/translations/ocr-blocks/';
   static const String authDevice = '/auth/device/';
   static const String authToken = '/auth/token/';
   static const String refreshToken = '/auth/refresh/';

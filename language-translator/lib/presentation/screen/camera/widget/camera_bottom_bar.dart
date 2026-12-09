@@ -1,3 +1,5 @@
+import 'package:ai_language_translator/application/view_model/translation_view_model.dart';
+import 'package:ai_language_translator/presentation/common/widget/banner_ad_widget.dart';
 import 'package:ai_language_translator/presentation/screen/camera/view_model/camera_view_model.dart';
 import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
 import 'package:ai_language_translator/utility/constant/asset_constant.dart';
@@ -18,11 +20,18 @@ class CameraBottomBar extends StatelessWidget {
       // 1. Album / Gallery
       _SideActionButton(
         icon: Icons.photo_library_rounded,
-        onTap: () =>
-            context.read<CameraViewModel>().add(const CameraGalleryPicked()),
+        onTap: () {
+          final tState = context.read<TranslationViewModel>().state;
+          context.read<CameraViewModel>().add(
+            CameraGalleryPicked(
+              sourceLanguage: tState.sourceLanguage?.code,
+              targetLanguage: tState.targetLanguage.code,
+            ),
+          );
+        },
       ),
 
-      // 2. Capture Button with translator_text.webp icon
+      // 2. Capture or Retry Button
       const _ShutterCaptureButton(),
 
       // 3. Flash Toggle
@@ -58,23 +67,26 @@ class CameraBottomBar extends StatelessWidget {
 
     return SafeArea(
       top: false,
-      child: Padding(
-        padding: .only(
-          left: context.w(32),
-          right: context.w(32),
-          bottom: context.h(24),
-        ),
-        child: Row(
-          mainAxisAlignment: .spaceEvenly,
-          crossAxisAlignment: .center,
-          children: children,
-        ),
+      child: Column(
+        spacing: 8,
+        children: [
+          RPadding(
+            padding: const .fromLTRB(32, 0, 32, 24),
+            child: Row(
+              mainAxisAlignment: .spaceEvenly,
+              crossAxisAlignment: .center,
+              children: children,
+            ),
+          ),
+
+          const BannerAdWidget(adSize: .banner),
+        ],
       ),
     );
   }
 }
 
-/// Animated shutter button with scale down effect on press.
+/// Animated shutter / retry button with scale down effect on press.
 class _ShutterCaptureButton extends StatefulWidget {
   /// Creates a [_ShutterCaptureButton].
   const _ShutterCaptureButton();
@@ -84,7 +96,7 @@ class _ShutterCaptureButton extends StatefulWidget {
   State<_ShutterCaptureButton> createState() => _ShutterCaptureButtonState();
 }
 
-/// State managing press animations and capture triggering for the shutter button.
+/// State managing press animations and capture/retry triggering.
 class _ShutterCaptureButtonState extends State<_ShutterCaptureButton>
     with SingleTickerProviderStateMixin {
   /// Controller animating the press feedback scale.
@@ -120,10 +132,23 @@ class _ShutterCaptureButtonState extends State<_ShutterCaptureButton>
     _animController.forward();
   }
 
-  /// Triggered when user releases shutter button, firing image capture.
+  /// Triggered when user releases shutter button, firing image capture or retry.
   void _onTapUp(TapUpDetails _) {
     _animController.reverse();
-    context.read<CameraViewModel>().add(const CameraImageCaptured());
+    final cameraViewModel = context.read<CameraViewModel>();
+    final isCaptured = cameraViewModel.state.isCaptured;
+
+    if (isCaptured) {
+      cameraViewModel.add(const CameraRetryPressed());
+    } else {
+      final tState = context.read<TranslationViewModel>().state;
+      cameraViewModel.add(
+        CameraImageCaptured(
+          sourceLanguage: tState.sourceLanguage?.code,
+          targetLanguage: tState.targetLanguage.code,
+        ),
+      );
+    }
   }
 
   /// Triggered when tap gesture is cancelled.
@@ -131,12 +156,17 @@ class _ShutterCaptureButtonState extends State<_ShutterCaptureButton>
     _animController.reverse();
   }
 
-  /// Builds the shutter capture button with active capture loading indicator.
+  /// Builds the shutter capture / retry button with active loading indicator.
   @override
   Widget build(BuildContext context) {
-    return BlocSelector<CameraViewModel, CameraState, bool>(
-      selector: (state) => state.isCapturing,
-      builder: (context, isCapturing) {
+    return BlocBuilder<CameraViewModel, CameraState>(
+      buildWhen: (previous, current) =>
+          previous.actionStatus != current.actionStatus ||
+          previous.isCaptured != current.isCaptured,
+      builder: (context, state) {
+        final isCapturing = state.isCapturing;
+        final isCaptured = state.isCaptured;
+
         return GestureDetector(
           onTapDown: isCapturing ? null : _onTapDown,
           onTapUp: isCapturing ? null : _onTapUp,
@@ -172,6 +202,12 @@ class _ShutterCaptureButtonState extends State<_ShutterCaptureButton>
                           color: AppColorsPalette.blue700,
                           strokeWidth: 3.5,
                         ),
+                      )
+                    : isCaptured
+                    ? const Icon(
+                        Icons.refresh_rounded,
+                        size: 38,
+                        color: AppColorsPalette.blue800,
                       )
                     : Image.asset(
                         AssetConstant.icon.translate,
