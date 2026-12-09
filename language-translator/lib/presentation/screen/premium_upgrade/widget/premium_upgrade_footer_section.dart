@@ -16,67 +16,64 @@ class PremiumUpgradeFooterSection extends StatelessWidget {
 
   final bool isTablet;
   final bool isLandscape;
+
   @override
   Widget build(BuildContext context) {
-    return FractionallySizedBox(
-      widthFactor: isTablet
-          ? isLandscape
-                ? 0.5
-                : 0.62
-          : 1.0,
-      child: Column(
-        children: [
-          Row(
-            mainAxisAlignment: .spaceBetween,
-            children: [
-              _actionButtonText(
-                context: context,
-                text: context.l10n.premium_upgrade_button_restore,
-                onPressed: context.read<PremiumUpgradeViewModel>().onRestore,
-                isText: true,
-              ),
-              _actionButtonText(
-                context: context,
-                text: context.l10n.premium_upgrade_dot,
-              ),
-              _actionButtonText(
-                context: context,
-                text: context.l10n.premium_upgrade_button_terms,
-                onPressed: () {
-                  context.read<PremiumUpgradeNavigator>().goToTerm();
-                },
-                isText: true,
-              ),
-              _actionButtonText(
-                context: context,
-                text: context.l10n.premium_upgrade_dot,
-              ),
-              _actionButtonText(
-                context: context,
-                text: context.l10n.premium_upgrade_button_privacy,
-                onPressed: () {
-                  context.read<PremiumUpgradeNavigator>().goToPrivacy();
-                },
-                isText: true,
-              ),
-            ],
-          ),
-          RPadding(
-            padding: const .symmetric(horizontal: 16),
-            child: RText(
-              context.l10n.premium_upgrade_desc_subscriptions,
-              style: AppTypography.regular.copyWith(
-                fontSize: 12,
-                height: 19.5 / 12,
-                letterSpacing: 0.24,
-                color: AppColorsPalette.lavender300,
-              ),
-              textAlign: .center,
+    return Column(
+      children: [
+        Wrap(
+          alignment: .center,
+          crossAxisAlignment: .center,
+          spacing: 4,
+          runSpacing: 4,
+          children: [
+            _actionButtonText(
+              context: context,
+              text: context.l10n.premium_upgrade_button_restore,
+              onPressed: context.read<PremiumUpgradeViewModel>().onRestore,
+              isText: true,
             ),
+            _actionButtonText(
+              context: context,
+              text: context.l10n.premium_upgrade_dot,
+            ),
+            _actionButtonText(
+              context: context,
+              text: context.l10n.premium_upgrade_button_terms,
+              onPressed: () {
+                context.read<PremiumUpgradeNavigator>().goToTerm();
+              },
+              isText: true,
+            ),
+            _actionButtonText(
+              context: context,
+              text: context.l10n.premium_upgrade_dot,
+            ),
+            _actionButtonText(
+              context: context,
+              text: context.l10n.premium_upgrade_button_privacy,
+              onPressed: () {
+                context.read<PremiumUpgradeNavigator>().goToPrivacy();
+              },
+              isText: true,
+            ),
+          ],
+        ),
+        RPadding(
+          padding: const .symmetric(horizontal: 16),
+          child: RText(
+            context.l10n.premium_upgrade_desc_subscriptions,
+            style: AppTypography.regular.copyWith(
+              fontSize: context.lp(12, tablet: isLandscape ? 6 : 8),
+              height: 19.5 / 12,
+              letterSpacing: 0.24,
+              color: AppColorsPalette.lavender300,
+            ),
+            textAlign: .center,
           ),
-          const RSizedBox(height: 24),
-        ],
-      ),
+        ),
+        const RSizedBox(height: 24),
+      ],
     );
   }
 
@@ -91,18 +88,15 @@ class PremiumUpgradeFooterSection extends StatelessWidget {
       behavior: .opaque,
       child: RPadding(
         padding: .symmetric(
-          horizontal: isText ? 16 : 0,
-          vertical: isText ? 24 : 0,
+          horizontal: isText ? 12 : 0,
+          vertical: isText ? 12 : 0,
         ),
-        child: FittedBox(
-          fit: .scaleDown,
-          child: RText(
-            text,
-            style: AppTypography.regular.copyWith(
-              fontSize: context.lp(14, tablet: isLandscape ? 18 : 14),
-              height: 20 / 14,
-              color: AppColorsPalette.gray500,
-            ),
+        child: RText(
+          text,
+          style: AppTypography.regular.copyWith(
+            fontSize: context.lp(14, tablet: isLandscape ? 8 : 10),
+            height: 20 / 14,
+            color: AppColorsPalette.gray500,
           ),
         ),
       ),
