@@ -177,6 +177,7 @@ class DocumentSelectionBottomSheet extends StatelessWidget {
   }) {
     return showModalBottomSheet<void>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       backgroundColor: AppColorsPalette.transparent,
       builder: (bottomSheetContext) => DocumentSelectionBottomSheet(

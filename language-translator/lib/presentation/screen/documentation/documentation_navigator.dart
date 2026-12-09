@@ -7,8 +7,11 @@ import 'package:ai_language_translator/presentation/common/base/base_navigator.d
 class DocumentationNavigator extends BaseNavigator {
   const DocumentationNavigator({required super.router});
 
-  void goToDocumentPreview(DocumentFile file) {
-    router.pushNamed(RouterEndpoint.documentPreview.name, extra: file);
+  Future<bool?> goToDocumentPreview(DocumentFile file) {
+    return router.pushNamed<bool>(
+      RouterEndpoint.documentPreview.name,
+      extra: file,
+    );
   }
 
   void goToSetting() {

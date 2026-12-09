@@ -126,10 +126,15 @@ class DocumentationUploadPanel extends StatelessWidget {
         await DocumentSelectionBottomSheet.show(
           context: context,
           file: pickedFile,
-          onPreview: () {
-            context.read<DocumentationNavigator>().goToDocumentPreview(
-              pickedFile,
-            );
+          onPreview: () async {
+            final shouldTranslate = await context
+                .read<DocumentationNavigator>()
+                .goToDocumentPreview(pickedFile);
+            if (shouldTranslate == true && context.mounted) {
+              context.read<DocumentationViewModel>().analyzingDocument(
+                pickedFile,
+              );
+            }
           },
           onTranslate: () {
             context.read<DocumentationViewModel>().analyzingDocument(

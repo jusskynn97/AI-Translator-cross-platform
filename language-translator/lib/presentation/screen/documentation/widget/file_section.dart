@@ -2,14 +2,11 @@ import 'package:ai_language_translator/domain/model/document_file.dart';
 import 'package:ai_language_translator/presentation/screen/documentation/documentation_navigator.dart';
 import 'package:ai_language_translator/presentation/screen/documentation/view_model/documentation_state.dart';
 import 'package:ai_language_translator/presentation/screen/documentation/view_model/documentation_view_model.dart';
-import 'package:ai_language_translator/presentation/screen/documentation/widget/document_selection_bottom_sheet.dart';
 import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
 import 'package:ai_language_translator/presentation/theme/app_text_palette.dart';
-import 'package:ai_language_translator/service/document_service/document_service.dart';
 import 'package:ai_language_translator/utility/constant/asset_constant.dart';
 import 'package:ai_language_translator/utility/extension/build_context.dart';
 import 'package:ai_language_translator/utility/extension/document_file.dart';
-import 'package:ai_language_translator/utility/toast_utility.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
@@ -129,7 +126,7 @@ class FileSection extends StatelessWidget {
 
                 InkWell(
                   borderRadius: .circular(12),
-                  onTap: () => _handleRePickFile(context),
+                  onTap: () {},
                   child: RSizedBox.square(
                     dimension: 42,
                     child: Container(
@@ -157,41 +154,16 @@ class FileSection extends StatelessWidget {
     );
   }
 
-  Future<void> _handleRePickFile(BuildContext context) async {
-    try {
-      final pickedFile = await context
-          .read<DocumentationViewModel>()
-          .pickDocument();
-      if (pickedFile != null && context.mounted) {
-        await DocumentSelectionBottomSheet.show(
-          context: context,
-          file: pickedFile,
-          onPreview: () {
-            context.read<DocumentationNavigator>().goToDocumentPreview(
-              pickedFile,
-            );
-          },
-          onTranslate: () {
-            context.read<DocumentationViewModel>().analyzingDocument(
-              pickedFile,
-            );
-          },
-          onChangeFile: () => _handleRePickFile(context),
-        );
-      }
-    } on FileSizeLimitExceededException {
-      if (context.mounted) {
-        ToastUtility.show(
-          context,
-          context.l10n.documentation_file_size_limit_error,
-          isErrorMessage: true,
-        );
-      }
-    }
-  }
-
-  void _handlePreviewFile(BuildContext context, DocumentFile? file) {
+  Future<void> _handlePreviewFile(
+    BuildContext context,
+    DocumentFile? file,
+  ) async {
     if (file == null) return;
-    context.read<DocumentationNavigator>().goToDocumentPreview(file);
+    final shouldTranslate = await context
+        .read<DocumentationNavigator>()
+        .goToDocumentPreview(file);
+    if (shouldTranslate == true && context.mounted) {
+      context.read<DocumentationViewModel>().analyzingDocument(file);
+    }
   }
 }
