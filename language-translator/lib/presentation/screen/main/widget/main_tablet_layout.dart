@@ -1,3 +1,4 @@
+import 'package:ai_language_translator/application/view_model/global_view_model.dart';
 import 'package:ai_language_translator/presentation/common/widget/coming_soon_dialog_content.dart';
 import 'package:ai_language_translator/presentation/common/widget/common_app_bar.dart';
 import 'package:ai_language_translator/presentation/common/widget/pro_feature_dialog_content.dart';
@@ -64,7 +65,7 @@ class MainTabletLayout extends StatelessWidget {
     final branchIndex = index - 1;
     context.read<MainNavigator>().goToBranch(navigationShell, branchIndex);
 
-    if (index == 3) {
+    if (index == 3 && !context.read<GlobalViewModel>().isPro) {
       DialogUtility.showGeneralModal(
         context: context,
         cornerRadius: 24,
@@ -80,7 +81,7 @@ class MainTabletLayout extends StatelessWidget {
           },
         ),
       );
-    } else if (index == 4) {
+    } else if (index == 4 || index == 1) {
       DialogUtility.showGeneralModal(
         context: context,
         cornerRadius: 24,
