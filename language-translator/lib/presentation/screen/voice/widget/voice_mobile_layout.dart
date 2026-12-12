@@ -1,21 +1,16 @@
-// import 'package:ai_language_translator/application/view_model/translation_view_model.dart';
+import 'package:ai_language_translator/presentation/common/widget/translation_attribution.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:ai_language_translator/presentation/common/widget/translate_input_output_section.dart';
+import 'package:ai_language_translator/presentation/screen/voice/view_model/voice_view_model.dart';
+import 'package:ai_language_translator/application/view_model/translation_view_model.dart';
 import 'package:ai_language_translator/presentation/common/widget/change_language_bar.dart';
 import 'package:ai_language_translator/presentation/common/widget/native_ad_widget.dart';
-// import 'package:ai_language_translator/presentation/common/widget/recent_activity_section.dart';
-// import 'package:ai_language_translator/presentation/common/widget/translate_input_output_section.dart';
-// import 'package:ai_language_translator/presentation/common/widget/word_detail_card.dart';
-// import 'package:ai_language_translator/presentation/screen/voice/view_model/voice_state.dart';
-// import 'package:ai_language_translator/presentation/screen/voice/view_model/voice_view_model.dart';
 import 'package:ai_language_translator/presentation/screen/voice/widget/listening_title.dart';
 import 'package:ai_language_translator/presentation/screen/voice/widget/sound_wave_section.dart';
 import 'package:ai_language_translator/presentation/screen/voice/widget/voice_footer.dart';
 import 'package:ai_language_translator/presentation/screen/voice/widget/voice_transcript_panel.dart';
 import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
-// import 'package:ai_language_translator/utility/enumeration/action_status.dart';
-// import 'package:ai_language_translator/utility/extension/build_context.dart';
-// import 'package:ai_language_translator/utility/extension/string.dart';
 import 'package:flutter/material.dart';
-// import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 class VoiceMobileLayout extends StatelessWidget {
@@ -38,43 +33,38 @@ class VoiceMobileLayout extends StatelessWidget {
         Expanded(
           child: LayoutBuilder(
             builder: (context, constraints) {
-              // Coming soon
-              return _buildInitialListening(context, constraints);
-
-              /*
-              return BlocSelector<VoiceViewModel, VoiceState, bool>(
-                selector: (state) => state.isListening,
-                builder: (context, isListening) {
-                  return BlocSelector<
-                    TranslationViewModel,
-                    TranslationState,
-                    (ActionStatus, String, String)
-                  >(
-                    selector: (state) =>
-                        (state.actionStatus, state.inputText, state.targetText),
-                    builder: (context, data) {
-                      final (actionStatus, inputText, targetText) = data;
-                      return AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 300),
-                        child: switch ((isListening, actionStatus)) {
-                          (true, _) || (_, .initial) => _buildInitialListening(
-                            context,
-                            constraints,
-                          ),
-                          (false, _) => _buildResult(
-                            context,
-                            constraints: constraints,
-                            inputText: inputText,
-                            targetText: targetText,
-                            actionStatus: actionStatus,
-                          ),
-                        },
-                      );
+              final voice = context.watch<VoiceViewModel>().state;
+              final translation = context.watch<TranslationViewModel>();
+              final state = translation.state;
+              if (voice.isListening || voice.recognizedText.isEmpty) {
+                return _buildInitialListening(context, constraints);
+              }
+              return ListView(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 96),
+                children: [
+                  TranslateInputOutputSection(
+                    sourceText: state.inputText,
+                    targetText: state.targetText,
+                    isEditing: state.actionStatus == .editing,
+                    isLoading: state.actionStatus == .loading,
+                    onTap: translation.editInputText,
+                    onChanged: translation.onInputTextChanged,
+                    onClear: () {
+                      translation.clearInputText();
+                      context.read<VoiceViewModel>().clearTranscript();
                     },
-                  );
-                },
+                  ),
+                  if (state.translationResult?.onDevice == true)
+                    const TranslationAttribution(),
+                  if (state.errorMessage case final message?)
+                    Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Text(message),
+                    ),
+                  const SizedBox(height: 24),
+                  const VoiceFooter(),
+                ],
               );
-              */
             },
           ),
         ),
@@ -111,86 +101,4 @@ class VoiceMobileLayout extends StatelessWidget {
       ),
     );
   }
-
-  /*
-  Widget _buildResult(
-    BuildContext context, {
-    required BoxConstraints constraints,
-    required String inputText,
-    required String targetText,
-    required ActionStatus actionStatus,
-  }) {
-    final translationViewModel = context.read<TranslationViewModel>();
-
-    return SingleChildScrollView(
-      key: const ValueKey('voice_result'),
-      child: ConstrainedBox(
-        constraints: BoxConstraints(minHeight: constraints.maxHeight),
-        child: Padding(
-          padding: .only(
-            left: 20,
-            right: 20,
-            bottom: MediaQuery.paddingOf(context).bottom + 24,
-          ),
-          child: Column(
-            children: [
-              TranslateInputOutputSection(
-                sourceText: inputText,
-                targetText: targetText,
-                isEditing: actionStatus == .editing,
-                isLoading: actionStatus == .loading,
-                onTap: translationViewModel.editInputText,
-                onChanged: translationViewModel.onInputTextChanged,
-                onClear: translationViewModel.clearInputText,
-              ),
-
-              // If the source text is a single word, display detail cards
-              if (inputText.isSingleWord) ...[
-                const SizedBox(height: 32),
-                _WordDetailCards(sourceText: inputText, context: context),
-              ],
-              const RSizedBox(height: 16),
-              const RecentActivitySection(isTablet: false),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-  */
 }
-
-/*
-class _WordDetailCards extends StatelessWidget {
-  const _WordDetailCards({required this.sourceText, required this.context});
-
-  final String sourceText;
-  final BuildContext context;
-
-  @override
-  Widget build(BuildContext ctx) {
-    // TODO: Replace mock data with real data
-    final cards = [
-      WordDetailCard(
-        title: context.l10n.title_definition_card,
-        content: sourceText,
-      ),
-      WordDetailCard(
-        title: context.l10n.title_example_card,
-        content: sourceText,
-      ),
-      WordDetailCard(
-        title: context.l10n.title_translation_card,
-        content: sourceText,
-      ),
-    ];
-
-    return Column(
-      mainAxisSize: .min,
-      children: [
-        for (final card in cards) ...[card, const SizedBox(height: 12)],
-      ],
-    );
-  }
-}
-*/

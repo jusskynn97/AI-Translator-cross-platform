@@ -20,8 +20,13 @@ class SettingsLocalDataSource {
       _preferences.getBool(SharedPreferenceKey.onboardingCompleted) ?? false;
 
   /// Set onboarding completed status in local storage.
-  Future<void> setOnboardingCompleted({bool completed = true}) =>
-      _preferences.setBool(SharedPreferenceKey.onboardingCompleted, completed);
+  Future<void> setOnboardingCompleted({bool completed = true}) async {
+    final saved = await _preferences.setBool(
+      SharedPreferenceKey.onboardingCompleted,
+      completed,
+    );
+    if (!saved) throw StateError('Could not persist onboarding status.');
+  }
 
   String? getOnlineVoiceId(String languageCode) => _preferences.getString(
     '${SharedPreferenceKey.onlineVoicePrefix}$languageCode',
@@ -74,7 +79,9 @@ class SettingsLocalDataSource {
 
   /// Save or update user pro status.
   Future<void> saveProStatus(bool isPro) async {
-    await _preferences.setBool(SharedPreferenceKey.isPro, isPro);
+    if (!await _preferences.setBool(SharedPreferenceKey.isPro, isPro)) {
+      throw StateError('Could not save Premium setting.');
+    }
     if (!isPro) {
       await clearPurchaseDetails();
     }

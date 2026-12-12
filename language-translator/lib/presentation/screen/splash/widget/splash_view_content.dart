@@ -51,16 +51,15 @@ class SplashViewContent extends StatelessWidget {
                         alpha: 0.25,
                       ),
                       progressColor: AppColorsPalette.white,
-                      onCompleted: () {
-                        final globalState = context
-                            .read<GlobalViewModel>()
-                            .state;
+                      onCompleted: () async {
+                        final globalViewModel = context.read<GlobalViewModel>();
+                        await globalViewModel.startupReady;
+                        if (!context.mounted) return;
+                        final globalState = globalViewModel.state;
                         final splashNavigator = context.read<SplashNavigator>();
 
                         if (!globalState.isOnboardingCompleted) {
                           splashNavigator.goToOnboarding();
-                        } else if (!globalState.isPro) {
-                          splashNavigator.goToPremiumUpgrade();
                         } else {
                           splashNavigator.goToHome();
                         }

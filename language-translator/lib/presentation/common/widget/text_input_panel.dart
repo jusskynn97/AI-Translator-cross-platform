@@ -7,6 +7,7 @@ import 'package:ai_language_translator/utility/constant/asset_constant.dart';
 import 'package:ai_language_translator/utility/enumeration/language_type.dart';
 import 'package:ai_language_translator/utility/extension/build_context.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
@@ -18,6 +19,7 @@ class TextInputPanel extends StatefulWidget {
     this.onChanged,
     this.onTap,
     this.onClear,
+    this.onReport,
     this.enabled,
     this.isLoading = false,
   });
@@ -27,6 +29,7 @@ class TextInputPanel extends StatefulWidget {
   final ValueChanged<String>? onChanged;
   final VoidCallback? onTap;
   final VoidCallback? onClear;
+  final VoidCallback? onReport;
   final bool? enabled;
   final bool isLoading;
 
@@ -194,9 +197,11 @@ class _TextInputPanelState extends State<TextInputPanel> {
                           AssetConstant.icon.copyBlue,
                           width: 14,
                         ),
-                        onPressed: () {
-                          // TODO: Handle copy action
-                        },
+                        onPressed: _controller.text.trim().isEmpty
+                            ? null
+                            : () => Clipboard.setData(
+                                ClipboardData(text: _controller.text),
+                              ),
                       ),
 
                       _SoundButton(
@@ -206,20 +211,15 @@ class _TextInputPanelState extends State<TextInputPanel> {
                         indicatorColor: AppColorsPalette.blue800,
                       ),
                       const Spacer(),
-                      CommonButton.outline(
-                        width: 30,
-                        height: 30,
-                        padding: .zero,
-                        borderColor: AppColorsPalette.transparent,
-                        borderWidth: 0,
-                        leadingIcon: Image.asset(
-                          AssetConstant.icon.threeDotBlue,
-                          width: 3,
+                      if (widget.onReport != null)
+                        IconButton(
+                          tooltip: 'Report translation',
+                          icon: Image.asset(
+                            AssetConstant.icon.threeDotBlue,
+                            width: 3,
+                          ),
+                          onPressed: widget.onReport,
                         ),
-                        onPressed: () {
-                          // TODO: Handle three dot action
-                        },
-                      ),
                     ]
                   : [
                       CommonButton.outline(
@@ -232,9 +232,11 @@ class _TextInputPanelState extends State<TextInputPanel> {
                           AssetConstant.icon.copyGray,
                           width: 14,
                         ),
-                        onPressed: () {
-                          // TODO: Handle copy action
-                        },
+                        onPressed: _controller.text.trim().isEmpty
+                            ? null
+                            : () => Clipboard.setData(
+                                ClipboardData(text: _controller.text),
+                              ),
                       ),
 
                       _SoundButton(

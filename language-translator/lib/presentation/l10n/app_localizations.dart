@@ -682,6 +682,18 @@ abstract class AppLocalizations {
   /// **'Offline mode supports basic text translation and short voice translation only.'**
   String get setting_offline_note;
 
+  /// No description provided for @setting_offline_downloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading...'**
+  String get setting_offline_downloading;
+
+  /// No description provided for @setting_offline_deleting.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting...'**
+  String get setting_offline_deleting;
+
   /// No description provided for @conversation_how_it_work.
   ///
   /// In en, this message translates to:
@@ -1143,6 +1155,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'History Detail'**
   String get history_detail_title;
+
+  /// No description provided for @history_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No translation history yet'**
+  String get history_empty;
+
+  /// No description provided for @history_no_search_results.
+  ///
+  /// In en, this message translates to:
+  /// **'No translations found for \"{query}\"'**
+  String history_no_search_results(String query);
+
+  /// No description provided for @history_copied_source.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied source text'**
+  String get history_copied_source;
+
+  /// No description provided for @history_copied_target.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied translated text'**
+  String get history_copied_target;
 
   /// No description provided for @delete_from_history.
   ///

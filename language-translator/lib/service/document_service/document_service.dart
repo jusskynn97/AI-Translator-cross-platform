@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:ai_language_translator/domain/model/document_file.dart';
 import 'package:archive/archive.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/services.dart';
+import 'package:xml/xml.dart';
 import 'package:injectable/injectable.dart';
 import 'package:open_filex/open_filex.dart';
 
@@ -15,7 +17,7 @@ class FileSizeLimitExceededException implements Exception {
 class DocumentService {
   const DocumentService();
 
-  static const List<String> supportedExtensions = ['pdf', 'docx', 'doc', 'txt'];
+  static const List<String> supportedExtensions = ['pdf', 'docx', 'txt'];
   static const int maxFileSizeBytes = 10 * 1024 * 1024; // 10MB
 
   Future<DocumentFile?> pickDocument() async {
@@ -60,85 +62,59 @@ class DocumentService {
     }
   }
 
-  /// Extracts readable text from a DOCX or TXT file.
+  /// Reads selectable PDF text, DOCX paragraphs, or a plain text file.
   Future<String> extractText(String filePath) async {
     final file = File(filePath);
-    if (!await file.exists()) {
-      return '';
+    if (await file.length() >= maxFileSizeBytes) {
+      throw const FileSizeLimitExceededException();
     }
-
-    final lowerPath = filePath.toLowerCase();
-
-    if (lowerPath.endsWith('.txt')) {
+    final path = filePath.toLowerCase();
+    if (path.endsWith('.pdf')) {
+      const channel = MethodChannel('translator/documents');
+      return (await channel.invokeMethod<String>('readPdf', filePath) ?? '')
+          .trim();
+    }
+    final bytes = await file.readAsBytes();
+    if (path.endsWith('.txt')) {
       try {
-        final bytes = await file.readAsBytes();
-        try {
-          return utf8.decode(bytes);
-        } catch (_) {
-          return latin1.decode(bytes);
-        }
-      } catch (e) {
-        return 'Unable to read text file: $e';
+        return utf8.decode(bytes).trim();
+      } on FormatException {
+        return latin1.decode(bytes).trim();
       }
     }
-
-    if (lowerPath.endsWith('.docx')) {
-      try {
-        final bytes = await file.readAsBytes();
-        final archive = ZipDecoder().decodeBytes(bytes);
-        final documentXmlFile = archive.findFile('word/document.xml');
-
-        if (documentXmlFile == null) {
-          return 'No readable document content found.';
-        }
-
-        final contentBytes = documentXmlFile.content as List<int>;
-        final xmlContent = utf8.decode(contentBytes);
-
-        return _parseDocxXmlToText(xmlContent);
-      } catch (e) {
-        return 'Unable to extract text from DOCX file: $e';
-      }
+    if (!path.endsWith('.docx')) {
+      throw const FormatException('Unsupported document format.');
     }
-
-    return '';
-  }
-
-  String _parseDocxXmlToText(String xml) {
-    final paragraphRegex = RegExp(r'<w:p[ >](.*?)</w:p>', dotAll: true);
-    final textRegex = RegExp(r'<w:t[^>]*>(.*?)</w:t>', dotAll: true);
-
-    final buffer = StringBuffer();
-    final paragraphMatches = paragraphRegex.allMatches(xml);
-
-    for (final pMatch in paragraphMatches) {
-      final pContent = pMatch.group(1) ?? '';
-      final textMatches = textRegex.allMatches(pContent);
-      final paragraphBuffer = StringBuffer();
-
-      for (final tMatch in textMatches) {
-        final text = tMatch.group(1) ?? '';
-        paragraphBuffer.write(_decodeXmlEntities(text));
-      }
-
-      final pText = paragraphBuffer.toString().trim();
-      if (pText.isNotEmpty) {
-        buffer.writeln(pText);
-        buffer.writeln();
-      }
+    final archive = ZipDecoder().decodeBytes(bytes);
+    final xml = archive.findFile('word/document.xml');
+    if (xml == null || xml.size > 5 * 1024 * 1024) {
+      throw const FormatException(
+        'The DOCX is invalid or its text is too large.',
+      );
     }
-
-    final result = buffer.toString().trim();
-    return result.isEmpty ? 'No text content found in document.' : result;
-  }
-
-  String _decodeXmlEntities(String input) {
-    return input
-        .replaceAll('&lt;', '<')
-        .replaceAll('&gt;', '>')
-        .replaceAll('&amp;', '&')
-        .replaceAll('&quot;', '"')
-        .replaceAll('&apos;', "'");
+    const word = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+    final document = XmlDocument.parse(utf8.decode(xml.content));
+    return document
+        .findAllElements('p', namespace: word)
+        .map(
+          (paragraph) => paragraph.descendants
+              .whereType<XmlElement>()
+              .where(
+                (node) =>
+                    node.name.namespaceUri == word &&
+                    const {'t', 'tab', 'br'}.contains(node.name.local),
+              )
+              .map(
+                (node) => switch (node.name.local) {
+                  'tab' => '\t',
+                  'br' => '\n',
+                  _ => node.innerText,
+                },
+              )
+              .join(),
+        )
+        .where((paragraph) => paragraph.trim().isNotEmpty)
+        .join('\n\n');
   }
 
   /// Opens the file with native system viewer (QuickLook on iOS, default viewer on Android).

@@ -6,49 +6,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 class ConversationMessagesList extends StatelessWidget {
-  const ConversationMessagesList({super.key});
+  const ConversationMessagesList({
+    super.key,
+    required this.messages,
+    required this.isListening,
+  });
+  final List<MessageBubble> messages;
+  final bool isListening;
 
   @override
   Widget build(BuildContext context) {
-    // TODO: Remove mock data
-    final messages = [
-      const MessageBubble(
-        speaker: .speakerLeft,
-        originalText:
-            'Could you tell me how to get to the nearest metro station?',
-        translatedText:
-            'Bạn có thể cho tôi biết làm thế nào để đến ga tàu điện ngầm gần nhất không?',
-      ),
-      const MessageBubble(
-        speaker: .speakerRight,
-        originalText:
-            'Tất nhiên, bạn chỉ cần đi thẳng qua hai dãy phố nữa rồi rẽ trái.',
-        translatedText:
-            'Of course, you just need to go straight for two more blocks and then turn left.',
-      ),
-      const MessageBubble(
-        speaker: .speakerRight,
-        originalText:
-            'Tất nhiên, bạn chỉ cần đi thẳng qua hai dãy phố nữa rồi rẽ trái.',
-        translatedText:
-            'Of course, you just need to go straight for two more blocks and then turn left.',
-      ),
-      const MessageBubble(
-        speaker: .speakerRight,
-        originalText:
-            'Tất nhiên, bạn chỉ cần đi thẳng qua hai dãy phố nữa rồi rẽ trái.',
-        translatedText:
-            'Of course, you just need to go straight for two more blocks and then turn left.',
-      ),
-      const MessageBubble(
-        speaker: .speakerRight,
-        originalText:
-            'Tất nhiên, bạn chỉ cần đi thẳng qua hai dãy phố nữa rồi rẽ trái.',
-        translatedText:
-            'Of course, you just need to go straight for two more blocks and then turn left.',
-      ),
-    ];
-
+    if (messages.isEmpty && !isListening) {
+      return const Expanded(
+        child: Center(child: Text('Tap a speaker to begin.')),
+      );
+    }
     return Expanded(
       child: ListView.builder(
         reverse: true,
@@ -56,13 +28,13 @@ class ConversationMessagesList extends StatelessWidget {
         physics: const AlwaysScrollableScrollPhysics(),
 
         // +1 for the last slot is [_ListeningIndicator]
-        itemCount: messages.length + 1,
+        itemCount: messages.length + (isListening ? 1 : 0),
         itemBuilder: (context, index) {
-          if (index == 0) {
+          if (isListening && index == 0) {
             return const _ListeningIndicator();
           }
           // Reverse index for the lastest message is under
-          return messages[messages.length - index];
+          return messages[messages.length - 1 - index + (isListening ? 1 : 0)];
         },
       ),
     );

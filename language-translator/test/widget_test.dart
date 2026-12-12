@@ -1,29 +1,109 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:ai_language_translator/application/app.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_language_translator/application/lifecycle/app_lifecycle_observer.dart';
+import 'package:ai_language_translator/application/view_model/global_view_model.dart';
+import 'package:ai_language_translator/domain/repository/ad_repository.dart';
+import 'package:ai_language_translator/domain/repository/app_tracking_repository.dart';
+import 'package:ai_language_translator/local/data_source/settings_local_data_source.dart';
+import 'package:ai_language_translator/local/repository_implementation/settings_repository_impl.dart';
+import 'package:ai_language_translator/network/configuration/dio_configuration.dart';
+import 'package:ai_language_translator/service/admob/admob_service.dart';
+import 'package:ai_language_translator/service/connectivity_service/connectivity_service.dart';
+import 'package:ai_language_translator/service/notification/fcm_service.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  TestWidgetsFlutterBinding.ensureInitialized();
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  late SharedPreferences preferences;
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({});
+    preferences = await SharedPreferences.getInstance();
   });
+
+  GlobalViewModel createViewModel(SettingsLocalDataSource dataSource) {
+    final viewModel = GlobalViewModel(
+      AppLifecycleObserver(),
+      _OfflineConnectivity(),
+      AdmobService(),
+      FcmService(),
+      _UnusedTracking(),
+      _UnusedAds(),
+      SettingsRepositoryImpl(dataSource),
+    );
+    addTearDown(viewModel.close);
+    return viewModel;
+  }
+
+  test('startup can create both clients without backend settings', () {
+    final configuration = DioConfiguration(
+      preferences,
+      PackageInfo(
+        appName: 'AI Language Translator',
+        packageName: 'com.hikoni.ailanguagetranslator',
+        version: '1.0.0',
+        buildNumber: '1',
+      ),
+      'test-device',
+    );
+
+    final appDio = configuration.getAppDio();
+    addTearDown(appDio.close);
+    final hubDio = configuration.getHubDio();
+    addTearDown(hubDio.close);
+    expect(appDio.options.baseUrl, isEmpty);
+    expect(hubDio.options.baseUrl, isEmpty);
+  });
+
+  test('startup restores completed onboarding from local settings', () async {
+    final dataSource = SettingsLocalDataSource(preferences);
+    final firstLaunch = createViewModel(dataSource);
+    await firstLaunch.startupReady;
+    expect(firstLaunch.state.isOnboardingCompleted, isFalse);
+
+    expect(await firstLaunch.completeOnboarding(), isTrue);
+    expect(firstLaunch.state.isOnboardingCompleted, isTrue);
+
+    final nextLaunch = createViewModel(dataSource);
+    await nextLaunch.startupReady;
+    expect(nextLaunch.state.isOnboardingCompleted, isTrue);
+  });
+
+  test('a failed save leaves onboarding incomplete for retry', () async {
+    final app = createViewModel(_FailingOnboardingStorage(preferences));
+    await app.startupReady;
+
+    expect(await app.completeOnboarding(), isFalse);
+    expect(app.state.isOnboardingCompleted, isFalse);
+  });
+}
+
+class _FailingOnboardingStorage extends SettingsLocalDataSource {
+  _FailingOnboardingStorage(super.preferences);
+
+  @override
+  Future<void> setOnboardingCompleted({bool completed = true}) async {
+    throw StateError('Write failed');
+  }
+}
+
+class _OfflineConnectivity implements ConnectivityService {
+  @override
+  Future<bool> get isOnline async => false;
+
+  @override
+  Stream<bool> get onStatusChanged => const Stream.empty();
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _UnusedTracking implements AppTrackingRepository {
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _UnusedAds implements AdRepository {
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }

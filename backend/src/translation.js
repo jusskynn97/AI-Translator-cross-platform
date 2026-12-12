@@ -1,0 +1,96 @@
+import { randomUUID } from 'node:crypto';
+import { detectAll } from 'tinyld';
+import OpenCC from 'opencc-js';
+import { ApiError, readBody } from './api-error.js';
+
+// Model language codes from Meta's M2M100 model card.
+const modelLanguages = new Set((
+  'af am ar ast az ba be bg bn br bs ca ceb cs cy da de el en es et fa ff fi fr fy ga gd gl gu ' +
+  'ha he hi hr ht hu hy id ig ilo is it ja jv ka kk km kn ko lb lg ln lo lt lv mg mk ml mn mr ' +
+  'ms my ne nl no ns oc or pa pl ps pt ro ru sd si sk sl so sq sr ss su sv sw ta th tl tn tr ' +
+  'uk ur uz vi wo xh yi yo zh zu'
+).split(' '));
+const toModelCode = (code) => ({ fil: 'tl', 'zh-TW': 'zh' }[code] ?? code);
+const simplify = OpenCC.Converter({ from: 'tw', to: 'cn' });
+const toTraditional = OpenCC.Converter({ from: 'cn', to: 'tw' });
+
+function detectSource(text) {
+  const sample = text.normalize('NFC').match(/\p{L}[\p{L}\p{M}]*/gu)?.join(' ') ?? '';
+  // Vietnamese-only letter/tone combinations remain informative in short words.
+  if (/[ăơưấầẩẫậắằẳẵặếềểễệốồổỗộớờởỡợứừửữự]/iu.test(sample)) return 'vi';
+  const [best, second] = sample.length >= 4 ? detectAll(sample) : [];
+  if (!best || best.accuracy < 0.35 || best.accuracy - (second?.accuracy ?? 0) < 0.08) {
+    throw new ApiError(422, 'language_undetected', 'Choose the source language manually.');
+  }
+  return best.lang === 'zh' && simplify(text) !== text ? 'zh-TW' : best.lang;
+}
+
+async function translateWithCloudflare(text, source, target, fetchImpl) {
+  const account = process.env.CLOUDFLARE_ACCOUNT_ID;
+  const token = process.env.CLOUDFLARE_API_TOKEN;
+  if (process.env.TRANSLATION_PROVIDER !== 'cloudflare' || !/^[a-f0-9]{32}$/i.test(account ?? '') || !token) {
+    throw new ApiError(503, 'translation_unavailable', 'Cloudflare translation is not configured.');
+  }
+
+  let response;
+  let payload;
+  try {
+    response = await fetchImpl(
+      `https://api.cloudflare.com/client/v4/accounts/${account}/ai/run/@cf/meta/m2m100-1.2b`,
+      {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text, source_lang: source, target_lang: target }),
+        redirect: 'error',
+        signal: AbortSignal.timeout(10000),
+      },
+    );
+    payload = await response.json().catch(() => null);
+  } catch (error) {
+    if (error.name === 'TimeoutError') {
+      throw new ApiError(504, 'translation_timeout', 'The translation service timed out.');
+    }
+    throw new ApiError(502, 'translation_failed', 'Cannot reach the translation service.');
+  }
+
+  if (response.status === 429) {
+    const quota = payload?.errors?.some(({ code }) => code === 3036);
+    throw new ApiError(429, quota ? 'translation_quota' : 'translation_busy',
+      quota ? 'Cloudflare free translation quota is exhausted.' : 'The translation service is busy. Try again.');
+  }
+  const translated = payload?.result?.translated_text;
+  if (!response.ok || !payload?.success || typeof translated !== 'string' || !translated.trim()) {
+    throw new ApiError(502, 'translation_failed', 'The translation service could not complete the request.');
+  }
+  return translated;
+}
+
+export async function translateText(request, fetchImpl = fetch) {
+  const { text, source_language: source = 'auto', target_language: target } = await readBody(request, 32768);
+  if (typeof text !== 'string' || !text.trim() || text.length > 5000) {
+    throw new ApiError(400, 'invalid_text', 'Provide 1 to 5000 characters to translate.');
+  }
+
+  if (typeof source !== 'string' || typeof target !== 'string') {
+    throw new ApiError(422, 'unsupported_language', 'The selected language is unavailable online.');
+  }
+
+  const detected = source === 'auto' ? detectSource(text) : source;
+  const from = toModelCode(detected);
+  const to = toModelCode(target);
+  if (!modelLanguages.has(from) || !modelLanguages.has(to)) {
+    throw new ApiError(422, 'unsupported_language', 'The selected language is unavailable online.');
+  }
+
+  const normalized = detected === 'zh-TW' ? simplify(text) : text;
+  const translated = detected === target || from === to
+    ? normalized
+    : await translateWithCloudflare(normalized, from, to, fetchImpl);
+  return {
+    request_id: randomUUID(),
+    source_language: detected,
+    target_language: target,
+    translated_text: detected === target ? text : target === 'zh-TW' ? toTraditional(translated) : translated,
+    cached: false,
+  };
+}

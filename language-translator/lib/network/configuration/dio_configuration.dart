@@ -1,3 +1,8 @@
+import 'dart:io' show Platform;
+
+import 'package:ai_language_translator/network/dto/request/auth_request_dto.dart';
+import 'package:ai_language_translator/network/dto/response/auth_response_dto.dart';
+import 'package:ai_language_translator/network/utility/constant/network_constant.dart';
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -50,19 +55,28 @@ final class DioConfiguration {
       ErrorInterceptor(
         dio: dio,
         preferences: _preferences,
-        onSessionExpired: () async {
-          // TODO: Implement if this project have authentication
-        },
+        authenticateDevice: isHub || baseUrl.isEmpty
+            ? null
+            : _authenticateDevice,
       ),
       const ResponseInterceptor(),
-      LogInterceptor(
-        error: true,
-        requestHeader: false,
-        requestBody: true,
-        responseBody: false,
-      ),
+      LogInterceptor(error: false, requestHeader: false, responseHeader: false),
     ]);
 
     return dio;
+  }
+
+  Future<AuthResponseDto> _authenticateDevice(Dio dio) async {
+    final platform = Platform.isIOS
+        ? NetworkConstant.platformIOS
+        : Platform.isAndroid
+        ? NetworkConstant.platformAndroid
+        : Platform.operatingSystem;
+    final request = AuthRequestDto(deviceId: _deviceID, platform: platform);
+    final response = await dio.post<Map<String, dynamic>>(
+      ApiEndpoint.authToken,
+      data: request.toJson(),
+    );
+    return AuthResponseDto.fromJson(response.data!);
   }
 }

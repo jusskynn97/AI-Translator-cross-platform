@@ -25,7 +25,7 @@ class WordDetailCard extends StatelessWidget {
       ),
       padding: const .all(12),
       width: .infinity,
-      height: 126,
+      constraints: const BoxConstraints(minHeight: 126),
       child: Column(
         crossAxisAlignment: .start,
         children: [

@@ -11,12 +11,18 @@ final class SettingOfflinePackageState extends BaseState {
     required this.storageTotal,
     required this.readyPackages,
     required this.availablePackages,
+    this.downloadingPackageIds = const {},
+    this.downloadProgress = const {},
+    this.deletingPackageIds = const {},
   });
 
   final double storageUsed;
   final double storageTotal;
   final List<OfflinePackage> readyPackages;
   final List<OfflinePackage> availablePackages;
+  final Set<String> downloadingPackageIds;
+  final Map<String, double> downloadProgress;
+  final Set<String> deletingPackageIds;
 
   @override
   SettingOfflinePackageState copyWith({
@@ -26,6 +32,9 @@ final class SettingOfflinePackageState extends BaseState {
     double? storageTotal,
     List<OfflinePackage>? readyPackages,
     List<OfflinePackage>? availablePackages,
+    Set<String>? downloadingPackageIds,
+    Map<String, double>? downloadProgress,
+    Set<String>? deletingPackageIds,
   }) {
     return SettingOfflinePackageState(
       status: status ?? this.status,
@@ -36,6 +45,10 @@ final class SettingOfflinePackageState extends BaseState {
       storageTotal: storageTotal ?? this.storageTotal,
       readyPackages: readyPackages ?? this.readyPackages,
       availablePackages: availablePackages ?? this.availablePackages,
+      downloadingPackageIds:
+          downloadingPackageIds ?? this.downloadingPackageIds,
+      downloadProgress: downloadProgress ?? this.downloadProgress,
+      deletingPackageIds: deletingPackageIds ?? this.deletingPackageIds,
     );
   }
 }
