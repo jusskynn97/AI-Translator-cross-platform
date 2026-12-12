@@ -1,15 +1,22 @@
+import 'package:ai_language_translator/local/data_source/history_local_data_source.dart';
+import 'package:ai_language_translator/network/configuration/network_configuration.dart';
+import 'package:flutter/services.dart';
+import 'package:get_it/get_it.dart';
 import 'package:ai_language_translator/presentation/common/widget/clear_bottom_sheet_content.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_language_translator/presentation/screen/history/view_model/history_view_model.dart';
 import 'package:ai_language_translator/presentation/screen/setting/widget/setting_group_card.dart';
 import 'package:ai_language_translator/presentation/screen/setting/widget/setting_item_tile.dart';
 import 'package:ai_language_translator/utility/dialog_utility.dart';
 import 'package:ai_language_translator/utility/extension/build_context.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// Section widget for Translation settings.
 class SettingTranslationSection extends StatelessWidget {
   const SettingTranslationSection({
     super.key,
     required this.autoDetect,
+    required this.languagePair,
     required this.askUncertain,
     required this.onAutoDetectChanged,
     required this.onAskUncertainChanged,
@@ -18,6 +25,7 @@ class SettingTranslationSection extends StatelessWidget {
   });
 
   final bool autoDetect;
+  final String languagePair;
   final bool askUncertain;
   final ValueChanged<bool> onAutoDetectChanged;
   final ValueChanged<bool> onAskUncertainChanged;
@@ -31,8 +39,7 @@ class SettingTranslationSection extends StatelessWidget {
       children: [
         SettingItemTile(
           title: context.l10n.setting_default_languages,
-          // TODO: Hardcoded text, replace with dynamic data
-          valueText: 'English \u2192 Vietnamese',
+          valueText: languagePair,
           showChevron: true,
           onTap: onDefaultLanguagesTap,
         ),
@@ -50,8 +57,6 @@ class SettingTranslationSection extends StatelessWidget {
         ),
         SettingItemTile(
           title: context.l10n.setting_languages,
-          // TODO: Hardcoded text, replace with dynamic data
-          valueText: 'English',
           showChevron: true,
           onTap: onLanguagesTap,
         ),
@@ -91,6 +96,12 @@ class SettingHistorySyncSection extends StatelessWidget {
           showChevron: true,
           onTap: onViewFullHistoryTap,
         ),
+        if (NetworkConfiguration.apiUrl.isNotEmpty)
+          SettingItemTile(
+            title: 'History recovery code',
+            showChevron: true,
+            onTap: () => _showRecovery(context),
+          ),
         SettingItemTile(
           title: context.l10n.setting_clear_history,
           isDestructive: true,
@@ -100,7 +111,7 @@ class SettingHistorySyncSection extends StatelessWidget {
               child: ClearBottomSheetContent(
                 onConfirm: () {
                   Navigator.pop(context);
-                  // TODO: Handle clear history logic
+                  context.read<HistoryViewModel>().clearAll();
                 },
               ),
             );
@@ -108,6 +119,76 @@ class SettingHistorySyncSection extends StatelessWidget {
         ),
       ],
     );
+  }
+
+  Future<void> _showRecovery(BuildContext context) async {
+    final history = GetIt.I<HistoryLocalDataSource>();
+    try {
+      final code = await history.recoveryCode;
+      if (!context.mounted) return;
+      var input = '';
+      await showDialog<void>(
+        context: context,
+        builder: (dialogContext) => AlertDialog(
+          title: const Text('History recovery code'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text(
+                'Keep this code private. It can restore your synchronized history.',
+              ),
+              SelectableText(code),
+              const SizedBox(height: 16),
+              TextField(
+                decoration: const InputDecoration(
+                  labelText: 'Enter a saved code to restore',
+                ),
+                onChanged: (value) => input = value,
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () async {
+                await Clipboard.setData(ClipboardData(text: code));
+                if (dialogContext.mounted) Navigator.pop(dialogContext);
+              },
+              child: const Text('Copy code'),
+            ),
+            TextButton(
+              onPressed: () async {
+                Navigator.pop(dialogContext);
+                try {
+                  await history.restore(input);
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('History restored.')),
+                    );
+                  }
+                } catch (_) {
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text(
+                          'Could not restore. Check your code, connection and pending history changes.',
+                        ),
+                      ),
+                    );
+                  }
+                }
+              },
+              child: const Text('Restore'),
+            ),
+          ],
+        ),
+      );
+    } catch (_) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Recovery code is unavailable.')),
+        );
+      }
+    }
   }
 }
 
@@ -168,8 +249,6 @@ class SettingOfflineSection extends StatelessWidget {
       children: [
         SettingItemTile(
           title: context.l10n.setting_manage_offline_packs,
-          // TODO: Hardcoded text, replace with dynamic data
-          valueText: 'English \u2192 Vietnamese',
           showChevron: true,
           onTap: onManageOfflinePacksTap,
         ),
@@ -178,12 +257,6 @@ class SettingOfflineSection extends StatelessWidget {
           isSwitch: true,
           switchValue: downloadWifiOnly,
           onSwitchChanged: onDownloadWifiOnlyChanged,
-        ),
-        SettingItemTile(
-          title: context.l10n.setting_storage_used,
-          // TODO: Hardcoded text, replace with dynamic data
-          valueText: '1.2 GB',
-          showChevron: false,
         ),
       ],
     );

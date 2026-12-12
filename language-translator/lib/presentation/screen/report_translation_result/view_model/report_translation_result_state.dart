@@ -1,3 +1,4 @@
+import 'package:ai_language_translator/domain/model/translation_result.dart';
 import 'package:ai_language_translator/utility/enumeration/report_issue_type.dart';
 import 'package:flutter/foundation.dart';
 import 'package:ai_language_translator/presentation/common/base/base_view_model.dart';
@@ -9,18 +10,15 @@ class ReportTranslationResultState extends BaseState {
   const ReportTranslationResultState({
     super.status = .initial,
     super.errorMessage,
-    // Todo: This will remove
-    this.originalText =
-        'The integration of artificial intelligence into daily professional workflows has fundamentally changed how we approach complex problem-solving.',
-    this.translatedText =
-        'Việc tích hợp trí tuệ nhân tạo vào quy trình làm việc chuyên nghiệp hằng ngày đã thay đổi căn bản cách chúng ta tiếp cận giải quyết các vấn đề phức tạp.',
-    this.sourceName = 'Voice translation',
+    this.report,
+    this.sourceName = 'Text translation',
     this.selectedIssue = .incorrectTranslation,
     this.additionalDetails = '',
   });
 
-  final String originalText;
-  final String translatedText;
+  final ({String originalText, TranslationResult result})? report;
+  String get originalText => report?.originalText ?? '';
+  String get translatedText => report?.result.translatedText ?? '';
   final String sourceName;
   final ReportIssueType selectedIssue;
   final String additionalDetails;
@@ -29,8 +27,7 @@ class ReportTranslationResultState extends BaseState {
   ReportTranslationResultState copyWith({
     ViewStatus? status,
     Nullable<String>? errorMessage,
-    String? originalText,
-    String? translatedText,
+    ({String originalText, TranslationResult result})? report,
     String? sourceName,
     ReportIssueType? selectedIssue,
     String? additionalDetails,
@@ -40,8 +37,7 @@ class ReportTranslationResultState extends BaseState {
       errorMessage: errorMessage != null
           ? errorMessage.value
           : this.errorMessage,
-      originalText: originalText ?? this.originalText,
-      translatedText: translatedText ?? this.translatedText,
+      report: report ?? this.report,
       sourceName: sourceName ?? this.sourceName,
       selectedIssue: selectedIssue ?? this.selectedIssue,
       additionalDetails: additionalDetails ?? this.additionalDetails,

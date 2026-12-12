@@ -1,3 +1,4 @@
+import 'package:ai_language_translator/utility/toast_utility.dart';
 import 'package:ai_language_translator/presentation/common/widget/camera_permission_dialog_content.dart';
 import 'package:ai_language_translator/presentation/screen/camera/view_model/camera_view_model.dart';
 import 'package:ai_language_translator/presentation/screen/camera/widget/camera_mobile_layout.dart';
@@ -67,9 +68,14 @@ class _CameraViewContentState extends State<CameraViewContent>
   Widget build(BuildContext context) {
     return BlocListener<CameraViewModel, CameraState>(
       listenWhen: (previous, current) =>
-          !previous.showPermissionPrompt && current.showPermissionPrompt,
+          (!previous.showPermissionPrompt && current.showPermissionPrompt) ||
+          (previous.errorMessage != current.errorMessage &&
+              current.errorMessage != null),
       listener: (context, state) {
-        _showPermissionDialog(context);
+        if (state.showPermissionPrompt) _showPermissionDialog(context);
+        if (state.errorMessage case final message?) {
+          ToastUtility.show(context, message, isErrorMessage: true);
+        }
       },
       child: ResponsiveBuilder(
         xs: (_) => const CameraMobileLayout(),

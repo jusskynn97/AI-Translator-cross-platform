@@ -1,13 +1,16 @@
-import 'package:flutter_dotenv/flutter_dotenv.dart';
-
-/// Providing access to network secret properties
+/// Build-time configuration bundled with the app. Use public values here.
 final class NetworkConfiguration {
   const NetworkConfiguration._();
 
-  // App specific keys
-  static String get apiUrl => dotenv.env['APP_BASE_URL'] ?? '';
-  static String get appApiKey => dotenv.env['APP_API_KEY'] ?? '';
+  static const apiUrl = String.fromEnvironment('APP_BASE_URL');
+  static const appApiKey = String.fromEnvironment('APP_API_KEY');
+  static const hubApiUrl = String.fromEnvironment('HUB_BASE_URL');
+  static const hubApiKey = String.fromEnvironment('HUB_API_KEY');
 
-  static String get hubApiUrl => dotenv.env['HUB_BASE_URL'] ?? '';
-  static String get hubApiKey => dotenv.env['HUB_API_KEY'] ?? '';
+  static const adsEnabled = bool.fromEnvironment('ENABLE_ADS');
+  static const messagingProjectId = String.fromEnvironment(
+    'FIREBASE_PROJECT_ID',
+    defaultValue: 'languagetranslator-68a4c',
+  );
+  static const messagingEnabled = bool.fromEnvironment('ENABLE_MESSAGING');
 }

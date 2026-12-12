@@ -1,16 +1,15 @@
 import 'package:ai_language_translator/application/app.dart';
 import 'package:ai_language_translator/application/dependency_injection/dependency_injection.dart';
-import 'package:ai_language_translator/service/firebase/firebase_options.dart';
+import 'package:ai_language_translator/network/configuration/network_configuration.dart';
+import 'dart:io';
 import 'package:ai_language_translator/utility/enumeration/device_type.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Future.wait([
-    dotenv.load(fileName: '.env'),
     configureDependencies(),
     _configureDeviceSettings(),
     _initializeFirebase(),
@@ -31,6 +30,19 @@ Future<void> _configureDeviceSettings() async {
 
 /// Initialize Firebase
 Future<void> _initializeFirebase() async {
-  // TODO: Uncomment
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  if (!NetworkConfiguration.messagingEnabled) return;
+
+  try {
+    if (!Platform.isAndroid) return;
+    final app = await Firebase.initializeApp();
+    if (app.options.projectId != NetworkConfiguration.messagingProjectId) {
+      debugPrint(
+        'Messaging is disabled because the Firebase project does not match.',
+      );
+    }
+  } on FirebaseException catch (error) {
+    debugPrint('Firebase initialization failed (${error.code}).');
+  } on UnsupportedError {
+    debugPrint('Firebase messaging is unavailable on this platform.');
+  }
 }

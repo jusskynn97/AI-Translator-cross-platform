@@ -56,13 +56,13 @@ echo "--------------------------------"
 # ===============================
 # Build
 # ===============================
-if [[ "$PLATFORM" == "android" ]]; then
-  fvm flutter build "$PACKAGE_TYPE" \
-    --build-name="$VERSION_NAME" \
-    --build-number="$VERSION_CODE"
-else
-  fvm flutter build "$PACKAGE_TYPE" \
-    --build-name="$VERSION_NAME" \
-    --build-number="$VERSION_CODE"
+BUILD_ARGS=(
+  "--build-name=$VERSION_NAME"
+  "--build-number=$VERSION_CODE"
+)
+
+if [[ -f .env ]]; then
+  BUILD_ARGS+=(--dart-define-from-file=.env)
 fi
 
+fvm flutter build "$PACKAGE_TYPE" "${BUILD_ARGS[@]}"

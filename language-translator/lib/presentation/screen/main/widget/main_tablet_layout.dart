@@ -1,5 +1,4 @@
 import 'package:ai_language_translator/application/view_model/global_view_model.dart';
-import 'package:ai_language_translator/presentation/common/widget/coming_soon_dialog_content.dart';
 import 'package:ai_language_translator/presentation/common/widget/common_app_bar.dart';
 import 'package:ai_language_translator/presentation/common/widget/pro_feature_dialog_content.dart';
 import 'package:ai_language_translator/presentation/screen/main/main_navigator.dart';
@@ -77,18 +76,6 @@ class MainTabletLayout extends StatelessWidget {
             context.read<MainNavigator>().goToPremiumUpgrade();
           },
           onCancel: () {
-            Navigator.of(context, rootNavigator: true).pop();
-          },
-        ),
-      );
-    } else if (index == 4 || index == 1) {
-      DialogUtility.showGeneralModal(
-        context: context,
-        cornerRadius: 24,
-        barrierDismissible: true,
-        transitionDuration: const Duration(milliseconds: 250),
-        child: ComingSoonDialogContent(
-          onClose: () {
             Navigator.of(context, rootNavigator: true).pop();
           },
         ),

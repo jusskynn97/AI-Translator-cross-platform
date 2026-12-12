@@ -1,3 +1,5 @@
+import 'package:get_it/get_it.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ai_language_translator/application/view_model/translation_view_model.dart';
 import 'package:ai_language_translator/presentation/common/widget/default_language_bottom_sheet.dart';
 import 'package:ai_language_translator/presentation/screen/setting/setting_navigator.dart';
@@ -16,33 +18,46 @@ class SettingTabletLayout extends StatefulWidget {
 }
 
 class _SettingTabletLayoutState extends State<SettingTabletLayout> {
-  bool _autoDetect = true;
-  bool _askUncertain = true;
-  bool _autoSaveHistory = true;
-  bool _downloadWifiOnly = true;
+  bool get _askUncertain =>
+      GetIt.I<SharedPreferences>().getBool('ask_uncertain') ?? true;
+  bool get _autoSaveHistory =>
+      GetIt.I<SharedPreferences>().getBool('history_auto_save') ?? true;
+  bool get _downloadWifiOnly =>
+      GetIt.I<SharedPreferences>().getBool('download_wifi_only') ?? true;
+
+  Future<void> _savePreference(String key, bool value) async {
+    await GetIt.I<SharedPreferences>().setBool(key, value);
+    if (mounted) setState(() {});
+  }
 
   @override
   Widget build(BuildContext context) {
     final isLandscape = MediaQuery.orientationOf(context) == .landscape;
     final navigator = context.read<SettingNavigator>();
     final settingViewModel = context.read<SettingViewModel>();
+    final translation = context.watch<TranslationViewModel>();
+    final autoDetect = translation.state.sourceLanguage == null;
+    void showLanguages() => DialogUtility.showBottomSheetModal(
+      context: context,
+      child: const DefaultLanguageBottomSheet(),
+    );
 
     final translationSection = SettingTranslationSection(
-      autoDetect: _autoDetect,
+      autoDetect: autoDetect,
+      languagePair:
+          '${translation.state.sourceLanguage?.displayName ?? "Auto-Detect"} → ${translation.state.targetLanguage.displayName}',
+      onLanguagesTap: showLanguages,
       askUncertain: _askUncertain,
-      onAutoDetectChanged: (val) => setState(() => _autoDetect = val),
-      onAskUncertainChanged: (val) => setState(() => _askUncertain = val),
-      onDefaultLanguagesTap: () {
-        DialogUtility.showBottomSheetModal(
-          context: context,
-          child: const DefaultLanguageBottomSheet(),
-        );
-      },
+      onAutoDetectChanged: (value) =>
+          translation.setSourceLanguage(value ? null : .english),
+      onAskUncertainChanged: (val) => _savePreference('ask_uncertain', val),
+      onDefaultLanguagesTap: showLanguages,
     );
 
     final historySyncSection = SettingHistorySyncSection(
       autoSaveHistory: _autoSaveHistory,
-      onAutoSaveHistoryChanged: (val) => setState(() => _autoSaveHistory = val),
+      onAutoSaveHistoryChanged: (val) =>
+          _savePreference('history_auto_save', val),
       isLandscape: isLandscape,
       onViewFullHistoryTap: () => navigator.goToHistory(),
     );
@@ -83,7 +98,7 @@ class _SettingTabletLayoutState extends State<SettingTabletLayout> {
     final offlineSection = SettingOfflineSection(
       downloadWifiOnly: _downloadWifiOnly,
       onDownloadWifiOnlyChanged: (val) =>
-          setState(() => _downloadWifiOnly = val),
+          _savePreference('download_wifi_only', val),
       onManageOfflinePacksTap: () => navigator.goToSettingOfflinePackage(),
     );
 

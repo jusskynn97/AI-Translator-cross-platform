@@ -6,7 +6,6 @@ import 'package:ai_language_translator/presentation/screen/home/widget/home_rece
 import 'package:ai_language_translator/presentation/screen/home/widget/home_result_section.dart';
 import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
 import 'package:ai_language_translator/utility/enumeration/action_status.dart';
-import 'package:ai_language_translator/utility/extension/string.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
@@ -52,7 +51,6 @@ class HomeMobileLayout extends StatelessWidget {
                         targetText: targetText,
                         isEditing: actionStatus == .editing,
                         isLoading: actionStatus == .loading,
-                        showInformationCards: inputText.isSingleWord,
                         onClearInput: translationViewModel.clearInputText,
                         onEditInput: translationViewModel.editInputText,
                         onChanged: translationViewModel.onInputTextChanged,

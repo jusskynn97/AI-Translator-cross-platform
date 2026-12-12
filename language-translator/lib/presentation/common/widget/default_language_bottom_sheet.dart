@@ -51,7 +51,10 @@ class _DefaultLanguageBottomSheetState
       onSwap: _handleSwap,
       onCancel: () => Navigator.pop(context),
       onSave: () {
-        // TODO: Set default language pair
+        context.read<TranslationViewModel>().setLanguages(
+          _sourceLanguage,
+          _targetLanguage,
+        );
         Navigator.pop(context);
       },
     );

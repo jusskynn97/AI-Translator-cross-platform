@@ -1,6 +1,7 @@
 import 'package:ai_language_translator/application/view_model/global_view_model.dart';
 import 'package:ai_language_translator/application/view_model/translation_view_model.dart';
 import 'package:ai_language_translator/presentation/l10n/app_localizations.dart';
+import 'package:ai_language_translator/presentation/screen/history/view_model/history_view_model.dart';
 import 'package:ai_language_translator/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -25,6 +26,9 @@ class MyApp extends StatelessWidget {
           ),
           BlocProvider<TranslationViewModel>(
             create: (_) => GetIt.instance<TranslationViewModel>(),
+          ),
+          BlocProvider<HistoryViewModel>(
+            create: (_) => GetIt.instance<HistoryViewModel>(),
           ),
         ],
         child: BlocBuilder<GlobalViewModel, GlobalViewModelState>(

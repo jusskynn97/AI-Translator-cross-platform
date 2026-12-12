@@ -13,5 +13,8 @@ abstract class FeedbackDataSource {
   factory FeedbackDataSource(@Named('appDio') Dio dio) = _FeedbackDataSource;
 
   @POST(ApiEndpoint.feedback)
-  Future<void> sendFeedback({@Body() required FeedbackRequestDto request});
+  Future<void> sendFeedback({
+    @Body() required FeedbackRequestDto request,
+    @Header('Idempotency-Key') required String submissionKey,
+  });
 }

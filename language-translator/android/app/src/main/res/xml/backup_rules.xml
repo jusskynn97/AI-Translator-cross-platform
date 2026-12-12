@@ -1,0 +1,3 @@
+<full-backup-content>
+    <include domain="file" path="guest_recovery_v1" requireFlags="clientSideEncryption" />
+</full-backup-content>

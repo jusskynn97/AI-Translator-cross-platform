@@ -12,6 +12,26 @@ class VoiceButton extends StatelessWidget {
   final bool isListening;
   final VoidCallback? onTap;
 
+  static Future<void> toggle(BuildContext context) async {
+    final voice = context.read<VoiceViewModel>();
+    final translation = context.read<TranslationViewModel>();
+    if (voice.state.isListening) {
+      voice.stopListening();
+      return;
+    }
+    translation.clearInputText();
+    final transcript = await voice.startListening(
+      sourceLanguage: translation.state.sourceLanguage,
+    );
+    if (!voice.isClosed && transcript != null && transcript.text.isNotEmpty) {
+      await translation.translate(
+        transcript.text,
+        sourceLanguage: transcript.language,
+        offlineOnly: transcript.offline,
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Material(
@@ -19,18 +39,7 @@ class VoiceButton extends StatelessWidget {
       shape: const CircleBorder(),
       clipBehavior: .antiAlias,
       child: InkWell(
-        onTap:
-            onTap ??
-            () {
-              if (isListening) {
-                context.read<VoiceViewModel>().stopListening();
-                context.read<TranslationViewModel>().translate(
-                  VoiceViewModel.defaultMockTranscript,
-                );
-              } else {
-                context.read<VoiceViewModel>().startListening();
-              }
-            },
+        onTap: onTap ?? () => toggle(context),
         highlightColor: AppColorsPalette.white.withValues(alpha: 0.4),
         splashColor: AppColorsPalette.white.withValues(alpha: 0.2),
         child: Ink(
@@ -47,7 +56,9 @@ class VoiceButton extends StatelessWidget {
           height: context.h(96),
           child: Padding(
             padding: context.edgeInsets(all: 32),
-            child: Image.asset(AssetConstant.icon.micWhite),
+            child: isListening
+                ? const Icon(Icons.stop_rounded, color: Colors.white)
+                : Image.asset(AssetConstant.icon.micWhite),
           ),
         ),
       ),

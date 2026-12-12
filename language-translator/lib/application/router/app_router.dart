@@ -1,3 +1,4 @@
+import 'package:ai_language_translator/domain/model/translation_result.dart';
 import 'package:ai_language_translator/presentation/screen/privacy/privacy_page.dart';
 import 'package:ai_language_translator/presentation/screen/splash/splash_page.dart';
 import 'package:ai_language_translator/presentation/screen/camera/camera_page.dart';
@@ -217,7 +218,13 @@ final class AppRouter {
   GoRoute get _reportTranslationResult => GoRoute(
     name: RouterEndpoint.reportTranslationResult.name,
     path: RouterEndpoint.reportTranslationResult.path,
-    builder: (context, state) => const ReportTranslationResultPage(),
+    redirect: (_, state) =>
+        state.extra is ({String originalText, TranslationResult result})
+        ? null
+        : RouterEndpoint.home.path,
+    builder: (context, state) => ReportTranslationResultPage(
+      report: state.extra! as ({String originalText, TranslationResult result}),
+    ),
   );
 
   /// Route for the History screen.
@@ -231,8 +238,10 @@ final class AppRouter {
   GoRoute get _historyDetail => GoRoute(
     name: RouterEndpoint.historyDetail.name,
     path: RouterEndpoint.historyDetail.path,
+    redirect: (_, state) =>
+        state.extra is HistoryItemModel ? null : RouterEndpoint.history.path,
     builder: (context, state) =>
-        HistoryDetailPage(item: state.extra as HistoryItemModel?),
+        HistoryDetailPage(item: state.extra! as HistoryItemModel),
   );
 
   GoRoute get _term => GoRoute(

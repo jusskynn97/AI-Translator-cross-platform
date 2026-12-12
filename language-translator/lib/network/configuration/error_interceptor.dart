@@ -6,45 +6,35 @@ import 'package:ai_language_translator/network/configuration/api_endpoint.dart';
 import 'package:ai_language_translator/network/dto/response/auth_response_dto.dart';
 import 'package:ai_language_translator/network/utility/constant/network_constant.dart';
 import 'package:ai_language_translator/network/utility/constant/network_error_message_constant.dart';
-import 'package:ai_language_translator/network/utility/extension/http_response_extension.dart';
 import 'package:ai_language_translator/network/utility/helper/network_response.dart';
 
 /// A Dio interceptor to handle network errors and retries.
 ///
-/// If error is 401, it does not retry.
 class ErrorInterceptor extends Interceptor {
   ErrorInterceptor({
     required Dio dio,
     required SharedPreferences preferences,
-    required this.onSessionExpired,
+    this.authenticateDevice,
   }) : _dio = dio,
        _preferences = preferences;
 
   final SharedPreferences _preferences;
   final Dio _dio;
-  final Future<void> Function() onSessionExpired;
+  final Future<AuthResponseDto> Function(Dio)? authenticateDevice;
 
-  /// Dio instance for refresh token requests
-  late final Dio _refreshDio =
-      Dio(
-          BaseOptions(
-            baseUrl: _dio.options.baseUrl,
-            connectTimeout: const Duration(
-              milliseconds: NetworkConstant.connectTimeout,
-            ),
-            receiveTimeout: const Duration(
-              milliseconds: NetworkConstant.refreshTokenReceiveTimeout,
-            ),
-          ),
-        )
-        ..interceptors.add(
-          LogInterceptor(
-            error: true,
-            requestHeader: false,
-            requestBody: true,
-            responseBody: true,
-          ),
-        );
+  /// Separate client so session failures cannot re-enter this interceptor.
+  late final Dio _sessionDio = Dio(
+    BaseOptions(
+      baseUrl: _dio.options.baseUrl,
+      contentType: Headers.jsonContentType,
+      connectTimeout: const Duration(
+        milliseconds: NetworkConstant.connectTimeout,
+      ),
+      receiveTimeout: const Duration(
+        milliseconds: NetworkConstant.refreshTokenReceiveTimeout,
+      ),
+    ),
+  );
 
   bool _isRefreshing = false;
   Completer<String?>? _refreshTokenCompleter;
@@ -67,7 +57,8 @@ class ErrorInterceptor extends Interceptor {
     }
 
     /// Handle unauthorized -> refresh token
-    if (err.response?.statusCode == HttpStatus.unauthorized) {
+    if (authenticateDevice != null &&
+        err.response?.statusCode == HttpStatus.unauthorized) {
       await _handleRefreshToken(err, handler);
       return;
     }
@@ -110,13 +101,9 @@ class ErrorInterceptor extends Interceptor {
       );
     }
 
-    // Parse backend error envelope if available.
-    if (!err.shouldSkipEnvelope) {
-      final parsedError = _parseErrorEnvelope(err);
-
-      if (parsedError != null) {
-        return handler.next(parsedError);
-      }
+    final parsedError = _parseErrorEnvelope(err);
+    if (parsedError != null) {
+      return handler.next(parsedError);
     }
 
     // Fallback to original error.
@@ -199,60 +186,39 @@ class ErrorInterceptor extends Interceptor {
     DioException err,
     ErrorInterceptorHandler handler,
   ) async {
-    // Prevent infinite loop
-    final isRefreshRequest =
-        err.requestOptions.path == ApiEndpoint.refreshToken;
-
-    // Skip if refresh token is being requested
-    if (isRefreshRequest ||
-        err.requestOptions.extra[NetworkConstant.refreshed] == true) {
-      if (isRefreshRequest) {
-        await _clearAllTokens();
-      }
+    final requestOptions = err.requestOptions;
+    if (requestOptions.path == ApiEndpoint.authToken ||
+        requestOptions.path == ApiEndpoint.refreshToken ||
+        requestOptions.extra[NetworkConstant.refreshed] == true) {
       return handler.next(err);
     }
 
+    final savedToken = _preferences.getString(NetworkConstant.accessTokenKey);
+    final rejectedHeader =
+        requestOptions.headers[NetworkConstant.authorizationHeader];
     String? newAccessToken;
-
-    if (_isRefreshing) {
-      if (_refreshTokenCompleter != null) {
-        newAccessToken = await _refreshTokenCompleter!.future;
-      }
+    if (savedToken != null && rejectedHeader != 'Bearer $savedToken') {
+      // Another request renewed the session while this request was in flight.
+      newAccessToken = savedToken;
+    } else if (_isRefreshing) {
+      newAccessToken = await _refreshTokenCompleter!.future;
     } else {
       _isRefreshing = true;
-      _refreshTokenCompleter = Completer<String?>();
-
+      final completer = _refreshTokenCompleter = Completer<String?>();
       try {
-        // Call refresh token API
-        final token = await _refreshToken();
-        newAccessToken = token;
-        _refreshTokenCompleter!.complete(token);
-      } catch (e) {
-        // Close the completer with null if refresh token fails
-        _refreshTokenCompleter!.complete(null);
+        newAccessToken = await _renewSession();
+      } catch (_) {
         newAccessToken = null;
       } finally {
+        completer.complete(newAccessToken);
         _isRefreshing = false;
         _refreshTokenCompleter = null;
       }
     }
 
-    // If cannot refresh token, return error
     if (newAccessToken == null) {
-      await _clearAllTokens();
-      // Await the asynchronous callback to handle auto-login or logout cleanly
-      await onSessionExpired();
-
-      // Check if a new access token was obtained after session expired callback
-      newAccessToken = _preferences.getString(NetworkConstant.accessTokenKey);
-
-      if (newAccessToken == null) {
-        return handler.next(err);
-      }
+      return handler.next(err);
     }
-
-    // Update request options
-    final requestOptions = err.requestOptions;
 
     requestOptions.extra[NetworkConstant.refreshed] = true;
     requestOptions.headers[NetworkConstant.authorizationHeader] =
@@ -277,51 +243,37 @@ class ErrorInterceptor extends Interceptor {
     }
   }
 
-  /// Execute refresh token request
-  Future<String?> _refreshToken() async {
-    try {
-      // Get refresh token from SharedPreferences
-      final refreshToken = _preferences.getString(
-        NetworkConstant.refreshTokenKey,
-      );
-
-      if (refreshToken == null) {
-        return null;
+  Future<String> _renewSession() async {
+    final refreshToken = _preferences.getString(
+      NetworkConstant.refreshTokenKey,
+    );
+    AuthResponseDto? session;
+    if (refreshToken != null && refreshToken.isNotEmpty) {
+      try {
+        final response = await _sessionDio.post<Map<String, dynamic>>(
+          ApiEndpoint.refreshToken,
+          data: {NetworkConstant.refreshKey: refreshToken},
+        );
+        session = AuthResponseDto.fromJson(response.data!);
+      } on DioException catch (error) {
+        if (error.response?.statusCode != HttpStatus.unauthorized) rethrow;
       }
-
-      // Call refresh token API
-      final response = await _refreshDio.post(
-        ApiEndpoint.refreshToken,
-        data: {NetworkConstant.refreshKey: refreshToken},
-      );
-
-      // Parse response
-      final authResponse = AuthResponseDto.fromJson(
-        response.data as Map<String, dynamic>,
-      );
-
-      // Save new access token and refresh token
-      await Future.wait([
-        _preferences.setString(
-          NetworkConstant.accessTokenKey,
-          authResponse.accessToken,
-        ),
-        _preferences.setString(
-          NetworkConstant.refreshTokenKey,
-          authResponse.refreshToken,
-        ),
-      ]);
-
-      return authResponse.accessToken;
-    } catch (_) {
-      return null;
     }
-  }
 
-  Future<void> _clearAllTokens() async {
-    await Future.wait([
-      _preferences.remove(NetworkConstant.accessTokenKey),
-      _preferences.remove(NetworkConstant.refreshTokenKey),
+    session ??= await authenticateDevice!(_sessionDio);
+    final saved = await Future.wait([
+      _preferences.setString(
+        NetworkConstant.accessTokenKey,
+        session.accessToken,
+      ),
+      _preferences.setString(
+        NetworkConstant.refreshTokenKey,
+        session.refreshToken,
+      ),
     ]);
+    if (saved.contains(false)) {
+      throw StateError('Unable to save the device session.');
+    }
+    return session.accessToken;
   }
 }

@@ -6,6 +6,9 @@ import 'package:ai_language_translator/utility/extension/build_context.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
+// PopupMenuButton reserves a null route result for dismissal.
+typedef _LanguageChoice = ({TranslationLanguage? language});
+
 class LanguagePickerDropdown extends StatelessWidget {
   const LanguagePickerDropdown({
     super.key,
@@ -39,9 +42,9 @@ class LanguagePickerDropdown extends StatelessWidget {
         hoverColor: AppColorsPalette.transparent,
         splashFactory: NoSplash.splashFactory,
       ),
-      child: PopupMenuButton<TranslationLanguage?>(
-        initialValue: selectedLanguage,
-        onSelected: onLanguageSelected,
+      child: PopupMenuButton<_LanguageChoice>(
+        initialValue: (language: selectedLanguage),
+        onSelected: (choice) => onLanguageSelected(choice.language),
         offset: Offset(0, buttonHeight),
         constraints: BoxConstraints(
           minWidth: barWidth / 2,
@@ -52,12 +55,12 @@ class LanguagePickerDropdown extends StatelessWidget {
         elevation: 8,
         shape: RoundedRectangleBorder(borderRadius: .circular(12)),
         itemBuilder: (context) {
-          final items = <PopupMenuEntry<TranslationLanguage?>>[];
+          final items = <PopupMenuEntry<_LanguageChoice>>[];
 
           if (showAutoDetect) {
             items.add(
-              PopupMenuItem<TranslationLanguage?>(
-                value: null,
+              PopupMenuItem<_LanguageChoice>(
+                value: (language: null),
                 child: _LanguageMenuItem(
                   label: context.l10n.auto_detect,
                   isSelected: isSourceLanguage && selectedLanguage == null,
@@ -68,8 +71,8 @@ class LanguagePickerDropdown extends StatelessWidget {
 
           for (final language in listLanguage) {
             items.add(
-              PopupMenuItem<TranslationLanguage?>(
-                value: language,
+              PopupMenuItem<_LanguageChoice>(
+                value: (language: language),
                 child: _LanguageMenuItem(
                   label: language.displayName,
                   isSelected: language == selectedLanguage,

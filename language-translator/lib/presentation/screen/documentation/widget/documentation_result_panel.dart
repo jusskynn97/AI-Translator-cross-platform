@@ -1,16 +1,15 @@
+import 'package:ai_language_translator/presentation/common/widget/translation_attribution.dart';
+import 'package:ai_language_translator/service/tts_service/tts_service.dart';
+import 'package:ai_language_translator/utility/enumeration/translation_language.dart';
+import 'package:flutter/services.dart';
 import 'package:ai_language_translator/domain/model/document_file.dart';
 import 'package:ai_language_translator/presentation/common/widget/common_button.dart';
-import 'package:ai_language_translator/presentation/screen/document_preview/widget/document_preview_fallback_section.dart';
-import 'package:ai_language_translator/presentation/screen/document_preview/widget/document_preview_pdf_section.dart';
-import 'package:ai_language_translator/presentation/screen/document_preview/widget/document_preview_text_section.dart';
-import 'package:ai_language_translator/presentation/screen/documentation/view_model/documentation_view_model.dart';
 import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
 import 'package:ai_language_translator/presentation/theme/app_text_palette.dart';
 import 'package:ai_language_translator/service/document_service/document_service.dart';
 import 'package:ai_language_translator/utility/constant/asset_constant.dart';
 import 'package:ai_language_translator/utility/extension/build_context.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 
 class DocumentationResultPanel extends StatelessWidget {
@@ -19,6 +18,7 @@ class DocumentationResultPanel extends StatelessWidget {
     required this.language,
     required this.translatedText,
     this.file,
+    this.onDevice = false,
   });
 
   /// The language of the translated text
@@ -29,6 +29,7 @@ class DocumentationResultPanel extends StatelessWidget {
 
   /// The document file to preview
   final DocumentFile? file;
+  final bool onDevice;
 
   @override
   Widget build(BuildContext context) {
@@ -70,24 +71,33 @@ class DocumentationResultPanel extends StatelessWidget {
                         AssetConstant.icon.soundGray,
                         width: 15,
                       ),
-                      onPressed: () {
-                        // TODO: Handle play sound action
+                      onPressed: () async {
+                        try {
+                          final tts = GetIt.I<TtsService>();
+                          final lang = TranslationLanguage.fromNameOrCode(
+                            language,
+                          );
+                          await tts.speak(translatedText, language: lang);
+                        } catch (_) {
+                          if (context.mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text(
+                                  'Could not play this translation.',
+                                ),
+                              ),
+                            );
+                          }
+                        }
                       },
                     ),
-                    CommonButton.outline(
-                      width: 30,
-                      height: 30,
-                      padding: .zero,
-                      borderColor: AppColorsPalette.transparent,
-                      borderWidth: 0,
-                      leadingIcon: Image.asset(
-                        AssetConstant.icon.threeDotGray,
-                        width: 3,
+                    if (file case final selected?)
+                      IconButton(
+                        icon: const Icon(Icons.open_in_new),
+                        tooltip: 'Open original file',
+                        onPressed: () => GetIt.I<DocumentService>()
+                            .openWithSystemViewer(selected.path),
                       ),
-                      onPressed: () {
-                        // TODO: Handle three dot action
-                      },
-                    ),
                   ],
                 ),
               ],
@@ -102,7 +112,8 @@ class DocumentationResultPanel extends StatelessWidget {
               mainAxisAlignment: .center,
               spacing: 20,
               children: [
-                _buildPreviewContent(context),
+                SelectableText(translatedText),
+                if (onDevice) const TranslationAttribution(),
                 // Copy button to copy the translated text to clipboard
                 CommonButton.outline(
                   text: context.l10n.copy,
@@ -115,9 +126,8 @@ class DocumentationResultPanel extends StatelessWidget {
                   padding: const .symmetric(vertical: 6, horizontal: 16),
                   height: 34,
                   borderColor: AppColorsPalette.blue800,
-                  onPressed: () {
-                    // TODO: Implement copy to clipboard functionality
-                  },
+                  onPressed: () =>
+                      Clipboard.setData(ClipboardData(text: translatedText)),
                   cornerRadius: 9999,
                   leadingIcon: Image.asset(
                     AssetConstant.icon.copyBlue,
@@ -130,55 +140,5 @@ class DocumentationResultPanel extends StatelessWidget {
         ],
       ),
     );
-  }
-
-  Widget _buildPreviewContent(BuildContext context) {
-    DocumentFile? effectiveFile = file;
-    try {
-      effectiveFile ??= context.select<DocumentationViewModel, DocumentFile?>(
-        (vm) => vm.state.selectedFile,
-      );
-    } catch (_) {
-      effectiveFile = file;
-    }
-
-    if (effectiveFile == null) {
-      return DocumentPreviewTextSection(
-        initialText: translatedText,
-        showContainer: false,
-        onOpenSystemViewer: () {},
-      );
-    }
-
-    if (effectiveFile.isPdf) {
-      return SizedBox(
-        height: context.lp(480, tablet: 620),
-        child: ClipRRect(
-          borderRadius: .circular(12),
-          child: DocumentPreviewPdfSection(
-            file: effectiveFile,
-            swipeHorizontal: false,
-            showPaginationBar: true,
-            onOpenSystemViewer: () => GetIt.I<DocumentService>()
-                .openWithSystemViewer(effectiveFile!.path),
-          ),
-        ),
-      );
-    } else if (effectiveFile.isDocx || effectiveFile.isText) {
-      return DocumentPreviewTextSection(
-        textExtractionFuture: GetIt.I<DocumentService>().extractText(
-          effectiveFile.path,
-        ),
-        showContainer: false,
-        onOpenSystemViewer: () => GetIt.I<DocumentService>()
-            .openWithSystemViewer(effectiveFile!.path),
-      );
-    } else {
-      return DocumentPreviewFallbackSection(
-        file: effectiveFile,
-        onOpenSystemViewer: () => GetIt.I<DocumentService>()
-            .openWithSystemViewer(effectiveFile!.path),
-      );
-    }
   }
 }
