@@ -2,7 +2,10 @@
 final class NetworkConfiguration {
   const NetworkConfiguration._();
 
-  static const apiUrl = String.fromEnvironment('APP_BASE_URL');
+  static const apiUrl = String.fromEnvironment(
+    'APP_BASE_URL',
+    defaultValue: 'http://10.0.2.2:8000',
+  );
   static const appApiKey = String.fromEnvironment('APP_API_KEY');
   static const hubApiUrl = String.fromEnvironment('HUB_BASE_URL');
   static const hubApiKey = String.fromEnvironment('HUB_API_KEY');

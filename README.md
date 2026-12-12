@@ -24,13 +24,11 @@ Flutter 3.41.9, JDK 17, Android SDK 36, Platform-Tools (`adb`), NDK 28.2.1367635
    flutter pub get
    adb devices
    adb reverse tcp:8000 tcp:8000
-   flutter run --dart-define=APP_BASE_URL=http://127.0.0.1:8000
+   flutter run
    ```
 
-   If several devices are connected, use `adb -s <serial>` and `flutter run -d <serial>`. Run `adb reverse` again after reconnecting if online features cannot reach the backend.
+   The mobile app uses `http://10.0.2.2:8000` by default for the local backend. `adb reverse` forwards that address from the Android device to the computer. When online, translations use this API; if it is unreachable, the app reports an error instead of silently switching to on-device translation. On-device translation remains available while offline. If several devices are connected, use `adb -s <serial>` and `flutter run -d <serial>`. Run `adb reverse` again after reconnecting if online features cannot reach the backend. Override the URL when needed with `--dart-define=APP_BASE_URL=http://<host>:<port>`.
 
 ## Offline and Premium
 
 In **Settings → Manage offline packs**, download the translation packs for your languages and the **Offline speech** model (~161 MB) for Voice and Conversation. Once installed, these features work without USB or the backend. Turn on **Settings → Premium demo** to try document translation.
-
-Original project by [SOARIG VIETNAM Co., Ltd](https://soarig.vn).

@@ -27,7 +27,6 @@ class VoiceButton extends StatelessWidget {
       await translation.translate(
         transcript.text,
         sourceLanguage: transcript.language,
-        offlineOnly: transcript.offline,
       );
     }
   }

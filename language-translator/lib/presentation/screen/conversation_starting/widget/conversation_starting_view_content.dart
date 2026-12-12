@@ -88,7 +88,6 @@ class _ConversationStartingViewContentState
         text: text,
         sourceLanguage: source.code,
         targetLanguage: target.code,
-        offlineOnly: transcript.offline,
       );
       if (!mounted) return;
       switch (result) {

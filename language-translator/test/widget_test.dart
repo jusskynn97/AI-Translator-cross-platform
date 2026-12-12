@@ -35,7 +35,7 @@ void main() {
     return viewModel;
   }
 
-  test('startup can create both clients without backend settings', () {
+  test('startup configures the local backend and optional hub clients', () {
     final configuration = DioConfiguration(
       preferences,
       PackageInfo(
@@ -51,7 +51,7 @@ void main() {
     addTearDown(appDio.close);
     final hubDio = configuration.getHubDio();
     addTearDown(hubDio.close);
-    expect(appDio.options.baseUrl, isEmpty);
+    expect(appDio.options.baseUrl, 'http://127.0.0.1:8000/api/v1');
     expect(hubDio.options.baseUrl, isEmpty);
   });
 

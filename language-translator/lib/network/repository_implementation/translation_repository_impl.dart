@@ -36,55 +36,50 @@ class TranslationRepositoryImpl implements TranslationRepository {
   }) async {
     final isOnline = !offlineOnly && await _connectivityService.isOnline;
 
-    if (isOnline && NetworkConfiguration.apiUrl.isNotEmpty) {
-      try {
-        final request = TranslationTextRequestDto(
-          text: text,
-          sourceLanguage: sourceLanguage ?? 'auto',
-          targetLanguage: targetLanguage,
-        );
-        final response = await _translationDataSource.translateText(
-          request: request,
-        );
-        return .success(response);
-      } on DioException catch (e) {
-        final payload = e.response?.data;
-        final failure = payload is Map ? payload['error'] : null;
-        if ((sourceLanguage == null || sourceLanguage == 'auto') &&
-            failure is Map &&
-            failure['type'] == 'language_undetected') {
-          final detected = await _mlKitTranslationService.identifyLanguage(
-            text,
-          );
-          final fallback =
-              detected ??
-              (_preferences.getBool('ask_uncertain') == false ? 'en' : null);
-          if (fallback != null && fallback != 'auto') {
-            return translateText(
-              text: text,
-              sourceLanguage: fallback,
-              targetLanguage: targetLanguage,
-            );
-          }
-        }
-        if (!{
-          DioExceptionType.connectionError,
-          DioExceptionType.connectionTimeout,
-          DioExceptionType.receiveTimeout,
-          DioExceptionType.sendTimeout,
-        }.contains(e.type)) {
-          return .error(e);
-        }
-      } catch (e) {
-        return .error(e);
-      }
+    if (!isOnline) {
+      return _translateOffline(
+        text: text,
+        sourceLanguage: sourceLanguage,
+        targetLanguage: targetLanguage,
+      );
     }
 
-    return _translateOffline(
-      text: text,
-      sourceLanguage: sourceLanguage,
-      targetLanguage: targetLanguage,
-    );
+    if (NetworkConfiguration.apiUrl.isEmpty) {
+      return .error(StateError('Online translation API is not configured.'));
+    }
+
+    try {
+      final request = TranslationTextRequestDto(
+        text: text,
+        sourceLanguage: sourceLanguage ?? 'auto',
+        targetLanguage: targetLanguage,
+      );
+      final response = await _translationDataSource.translateText(
+        request: request,
+      );
+      return .success(response);
+    } on DioException catch (e) {
+      final payload = e.response?.data;
+      final failure = payload is Map ? payload['error'] : null;
+      if ((sourceLanguage == null || sourceLanguage == 'auto') &&
+          failure is Map &&
+          failure['type'] == 'language_undetected') {
+        final detected = await _mlKitTranslationService.identifyLanguage(text);
+        final fallback =
+            detected ??
+            (_preferences.getBool('ask_uncertain') == false ? 'en' : null);
+        if (fallback != null && fallback != 'auto') {
+          return translateText(
+            text: text,
+            sourceLanguage: fallback,
+            targetLanguage: targetLanguage,
+          );
+        }
+      }
+      return .error(e);
+    } catch (e) {
+      return .error(e);
+    }
   }
 
   Future<Result<TranslationResult>> _translateOffline({
