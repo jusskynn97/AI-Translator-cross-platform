@@ -22,9 +22,11 @@ Chạy `npm run test:guest` từ thư mục backend để kiểm tra hợp đồ
 
 `POST /api/v1/translations/text/` yêu cầu Bearer access token của phiên khách. Request nhận `text`, `source_language` và `target_language`. Dùng `auto` để backend nhận diện nguồn bằng TinyLD. Khi kết quả nhận diện thiếu chắc chắn, API yêu cầu chọn ngôn ngữ nguồn thủ công.
 
+`POST /api/v1/translations/ocr/` nhận `blocks` (mỗi phần tử gồm `id`, `text`, `bbox`), `source_language` và `target_language`; trả lại các khối đã dịch theo đúng thứ tự và bbox. API nhận tối đa 50 khối, nhận diện nguồn một lần cho cả lô và dịch tối đa ba khối đồng thời.
+
 Giữ `TRANSLATION_PROVIDER=cloudflare` và cấu hình `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` phía backend. Cloudflare Workers AI chạy M2M100. Mã `fil` dùng mã model `tl`, còn `zh-TW` dùng mã model `zh` kết hợp chuyển đổi chữ viết OpenCC. Kết quả trả về theo DTO Flutter, với `cached: false`.
 
-Chạy `node test/translation.test.js` để kiểm tra nhận diện nguồn, danh mục ngôn ngữ, chuyển chữ phồn thể và lỗi quota mô phỏng. Để thử Home trên Android, chạy `adb reverse tcp:8000 tcp:8000`, rồi chạy lệnh sau từ thư mục Flutter với backend đang hoạt động.
+Chạy `node test/translation.test.js` để kiểm tra nhận diện nguồn, danh mục ngôn ngữ, chuyển chữ phồn thể, lỗi quota mô phỏng và dịch OCR theo lô. Để thử Home trên Android, chạy `adb reverse tcp:8000 tcp:8000`, rồi chạy lệnh sau từ thư mục Flutter với backend đang hoạt động.
 
 ```sh
 flutter drive --debug --keep-app-running -d DEVICE_ID \

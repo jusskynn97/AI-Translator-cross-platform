@@ -2,7 +2,7 @@ import { createServer } from 'node:http';
 import { pool } from './database.js';
 import { guestSession, requireGuestAccess } from './guest-session.js';
 import { ApiError, readBody } from './api-error.js';
-import { translateText } from './translation.js';
+import { translateOcrBlocks, translateText } from './translation.js';
 import { transcribeSpeech } from './speech.js';
 import { saveFeedback } from './feedback.js';
 import { lookupWord, saveTranslationReport } from './translation-details.js';
@@ -20,13 +20,14 @@ function respond(response, status, body) {
 const server = createServer(async (request, response) => {
   const path = request.url?.split('?', 1)[0];
   const translation = path === '/api/v1/translations/text/';
+  const ocrTranslation = path === '/api/v1/translations/ocr/';
   const feedback = path === '/api/v1/feedbacks/';
   const report = path === '/api/v1/translations/reports/';
   const dictionary = path === '/api/v1/dictionary/lookup/';
   const history = path === '/api/v1/history/sync/';
   const speech = path === '/api/v1/speech/transcriptions/';
   const notifications = path === '/api/v1/notifications/installations/';
-  if (speech || notifications || history || translation || feedback || report || dictionary || path === '/api/v1/auth/token/' || path === '/api/v1/auth/refresh/') {
+  if (speech || notifications || history || translation || ocrTranslation || feedback || report || dictionary || path === '/api/v1/auth/token/' || path === '/api/v1/auth/refresh/') {
     if (request.method !== 'POST') {
       response.setHeader('Allow', 'POST');
       respond(response, 405, { error: { type: 'method_not_allowed', message: 'Use POST.' } });
@@ -56,6 +57,9 @@ const server = createServer(async (request, response) => {
       } else if (translation) {
         await requireGuestAccess(pool, request.headers.authorization);
         respond(response, 200, await translateText(request));
+      } else if (ocrTranslation) {
+        await requireGuestAccess(pool, request.headers.authorization);
+        respond(response, 200, await translateOcrBlocks(request));
       } else if (report || dictionary) {
         await requireGuestAccess(pool, request.headers.authorization);
         if (report) {

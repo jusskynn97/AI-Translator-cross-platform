@@ -185,4 +185,71 @@ class MlKitTranslationService {
       await translator.close();
     }
   }
+
+  /// Translates multiple OCR blocks with one translator instance.
+  Future<List<MlKitTranslationOutput>> translateMany({
+    required List<String> texts,
+    required String sourceLanguage,
+    required String targetLanguage,
+  }) async {
+    if (texts.isEmpty) return const [];
+
+    final source = mapToTranslateLanguage(sourceLanguage);
+    final target = mapToTranslateLanguage(targetLanguage);
+    if (source == null) {
+      throw UnsupportedError(
+        'Source language "$sourceLanguage" is not supported for offline translation.',
+      );
+    }
+    if (target == null) {
+      throw UnsupportedError(
+        'Target language "$targetLanguage" is not supported for offline translation.',
+      );
+    }
+
+    if (source == target) {
+      return texts
+          .map(
+            (text) => MlKitTranslationOutput(
+              translatedText: text,
+              sourceLanguageCode: sourceLanguage,
+              targetLanguageCode: targetLanguage,
+            ),
+          )
+          .toList();
+    }
+
+    final downloaded = await Future.wait([
+      isModelDownloaded(source),
+      isModelDownloaded(target),
+    ]);
+    if (!downloaded[0] || !downloaded[1]) {
+      final missing = <String>[];
+      if (!downloaded[0]) missing.add(source.name);
+      if (!downloaded[1]) missing.add(target.name);
+      throw StateError(
+        'Offline translation package for [${missing.join(', ')}] is not downloaded. Download the language pack in Settings while online.',
+      );
+    }
+
+    final translator = OnDeviceTranslator(
+      sourceLanguage: source,
+      targetLanguage: target,
+    );
+    try {
+      final outputs = <MlKitTranslationOutput>[];
+      for (final text in texts) {
+        outputs.add(
+          MlKitTranslationOutput(
+            translatedText: await translator.translateText(text),
+            sourceLanguageCode: sourceLanguage,
+            targetLanguageCode: targetLanguage,
+          ),
+        );
+      }
+      return outputs;
+    } finally {
+      await translator.close();
+    }
+  }
 }
