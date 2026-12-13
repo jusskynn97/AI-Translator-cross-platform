@@ -12,6 +12,10 @@ const modelLanguages = new Set((
 ).split(' '));
 const maxOcrBlocks = 50;
 const ocrTranslationConcurrency = 3;
+const documentTranslationConcurrency = 3;
+const maxDocumentTranslationChunkLength = 4500;
+const maxParagraphsPerDocumentBatch = 25;
+const documentParagraphBoundary = '[[[DOC_PARAGRAPH_BOUNDARY]]]';
 const toModelCode = (code) => ({ fil: 'tl', 'zh-TW': 'zh' }[code] ?? code);
 const simplify = OpenCC.Converter({ from: 'tw', to: 'cn' });
 const toTraditional = OpenCC.Converter({ from: 'cn', to: 'tw' });
@@ -88,6 +92,164 @@ async function translateTextValue(text, source, target, fetchImpl) {
   return {
     source_language: detected,
     translated_text: detected === target ? text : target === 'zh-TW' ? toTraditional(translated) : translated,
+  };
+}
+
+function splitDocumentParagraph(text) {
+  const chunks = [];
+  let remaining = text.trim();
+  while (remaining.length > maxDocumentTranslationChunkLength) {
+    let boundary = remaining.lastIndexOf(' ', maxDocumentTranslationChunkLength);
+    if (boundary < maxDocumentTranslationChunkLength / 2) {
+      boundary = maxDocumentTranslationChunkLength;
+    }
+    if (
+      remaining.charCodeAt(boundary - 1) >= 0xd800 &&
+      remaining.charCodeAt(boundary - 1) <= 0xdbff
+    ) {
+      boundary--;
+    }
+    chunks.push(remaining.slice(0, boundary));
+    remaining = remaining.slice(boundary).trimStart();
+  }
+  if (remaining) chunks.push(remaining);
+  return chunks;
+}
+
+function makeDocumentTranslationBatches(paragraphs) {
+  const batches = [];
+  let current = [];
+  let currentLength = 0;
+  const flush = () => {
+    if (current.length) batches.push(current);
+    current = [];
+    currentLength = 0;
+  };
+
+  for (let index = 0; index < paragraphs.length; index++) {
+    const text = paragraphs[index].replace(/\s+/gu, ' ').trim();
+    if (!text) continue;
+    if (text.length > maxDocumentTranslationChunkLength) {
+      flush();
+      batches.push([{ index, text }]);
+      continue;
+    }
+    const separatorLength = current.length ? 1 : 0;
+    if (
+      current.length &&
+      (currentLength + separatorLength + text.length >
+        maxDocumentTranslationChunkLength ||
+        current.length >= maxParagraphsPerDocumentBatch)
+    ) {
+      flush();
+    }
+    currentLength += (current.length ? 1 : 0) + text.length;
+    current.push({ index, text });
+  }
+  flush();
+  return batches;
+}
+
+async function translateDocumentParagraph(text, source, target, fetchImpl) {
+  const translatedChunks = [];
+  for (const chunk of splitDocumentParagraph(text)) {
+    const result = await translateTextValue(chunk, source, target, fetchImpl);
+    translatedChunks.push(result.translated_text);
+  }
+  const chunkSeparator = ['ja', 'th', 'zh', 'zh-TW'].includes(target) ? '' : ' ';
+  return translatedChunks.join(chunkSeparator);
+}
+
+export async function translateDocumentParagraphs(
+  paragraphs,
+  source = 'auto',
+  target,
+  fetchImpl = fetch,
+) {
+  validateLanguages(source, target);
+  if (
+    !Array.isArray(paragraphs) ||
+    paragraphs.length === 0 ||
+    paragraphs.some((paragraph) => typeof paragraph !== 'string')
+  ) {
+    throw new ApiError(400, 'invalid_document', 'The document contains no translatable text.');
+  }
+
+  const sourceText = paragraphs.join('\n');
+  if (!sourceText.trim() || sourceText.length > 50000) {
+    throw new ApiError(400, 'invalid_document', 'Provide 1 to 50000 characters to translate.');
+  }
+  const detected = source === 'auto' ? detectSource(sourceText) : source;
+  const translatedParagraphs = paragraphs.map((paragraph) =>
+    paragraph.trim() ? undefined : '',
+  );
+  const batches = makeDocumentTranslationBatches(paragraphs);
+  let nextIndex = 0;
+  let hasFailed = false;
+  let firstFailure;
+  const workers = Array.from(
+    { length: Math.min(documentTranslationConcurrency, batches.length) },
+    async () => {
+      while (!hasFailed && nextIndex < batches.length) {
+        const index = nextIndex++;
+        const batch = batches[index];
+        try {
+          if (batch.length === 1) {
+            const { index: paragraphIndex, text } = batch[0];
+            translatedParagraphs[paragraphIndex] = await translateDocumentParagraph(
+              text,
+              detected,
+              target,
+              fetchImpl,
+            );
+            continue;
+          }
+
+          const batchText = batch
+            .map(({ text }) => text)
+            .join(`\n${documentParagraphBoundary}\n`);
+          const result = await translateTextValue(
+            batchText,
+            detected,
+            target,
+            fetchImpl,
+          );
+          const translatedParts = result.translated_text
+            .split(documentParagraphBoundary)
+            .map((part) => part.trim());
+          if (
+            translatedParts.length === batch.length &&
+            translatedParts.every((part) => part.trim())
+          ) {
+            batch.forEach(({ index: paragraphIndex }, partIndex) => {
+              translatedParagraphs[paragraphIndex] = translatedParts[partIndex].trim();
+            });
+          } else {
+            const translations = [];
+            for (const { text } of batch) {
+              translations.push(
+                await translateDocumentParagraph(text, detected, target, fetchImpl),
+              );
+            }
+            batch.forEach(({ index: paragraphIndex }, partIndex) => {
+              translatedParagraphs[paragraphIndex] = translations[partIndex];
+            });
+          }
+        } catch (error) {
+          if (!hasFailed) {
+            hasFailed = true;
+            firstFailure = error;
+          }
+        }
+      }
+    },
+  );
+  await Promise.all(workers);
+  if (hasFailed) throw firstFailure;
+
+  return {
+    source_language: detected,
+    translated_paragraphs: translatedParagraphs,
   };
 }
 

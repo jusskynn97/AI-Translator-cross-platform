@@ -1,12 +1,15 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:ai_language_translator/domain/model/document_file.dart';
+import 'package:ai_language_translator/domain/model/document_translation_output.dart';
 import 'package:archive/archive.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/services.dart';
 import 'package:xml/xml.dart';
 import 'package:injectable/injectable.dart';
 import 'package:open_filex/open_filex.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:uuid/uuid.dart';
 
 class FileSizeLimitExceededException implements Exception {
   const FileSizeLimitExceededException([this.message]);
@@ -115,6 +118,96 @@ class DocumentService {
         )
         .where((paragraph) => paragraph.trim().isNotEmpty)
         .join('\n\n');
+  }
+
+  /// Unpacks a translated document bundle returned by the backend and caches
+  /// the generated file so the in-app preview can open it.
+  Future<DocumentTranslationOutput> saveTranslatedBundle({
+    required DocumentFile sourceFile,
+    required List<int> bundleBytes,
+  }) async {
+    late final Archive bundle;
+    try {
+      bundle = ZipDecoder().decodeBytes(bundleBytes);
+    } on Object {
+      throw const FormatException('The translated document bundle is invalid.');
+    }
+
+    final manifestEntry = bundle.findFile('translation.json');
+    final outputEntries = bundle.files
+        .where(
+          (entry) =>
+              !entry.isDirectory &&
+              entry.name.toLowerCase().endsWith(
+                '.${sourceFile.normalizedExtension}',
+              ),
+        )
+        .toList();
+    if (manifestEntry == null || outputEntries.length != 1) {
+      throw const FormatException(
+        'The translated document bundle is incomplete.',
+      );
+    }
+
+    late final Map<String, dynamic> manifest;
+    try {
+      final decoded = jsonDecode(utf8.decode(manifestEntry.content));
+      if (decoded is! Map<String, dynamic>) {
+        throw const FormatException();
+      }
+      manifest = decoded;
+    } on Object {
+      throw const FormatException(
+        'The translated document metadata is invalid.',
+      );
+    }
+
+    final sourceText = manifest['sourceText'];
+    final translatedText = manifest['translatedText'];
+    final sourceLanguage = manifest['sourceLanguage'];
+    final targetLanguage = manifest['targetLanguage'];
+    if (sourceText is! String ||
+        translatedText is! String ||
+        sourceLanguage is! String ||
+        targetLanguage is! String ||
+        translatedText.trim().isEmpty) {
+      throw const FormatException(
+        'The translated document metadata is incomplete.',
+      );
+    }
+
+    final outputBytes = outputEntries.single.content;
+    if (outputBytes.length >= maxFileSizeBytes) {
+      throw const FileSizeLimitExceededException(
+        'The translated document is too large to preview.',
+      );
+    }
+    final directory = await getTemporaryDirectory();
+    final baseName = sourceFile.name
+        .replaceAll('\\', '/')
+        .split('/')
+        .last
+        .replaceFirst(RegExp(r'\.[^.]+$'), '')
+        .replaceAll(RegExp(r'[^a-zA-Z0-9._-]'), '_');
+    final outputName =
+        '${baseName}_translated.${sourceFile.normalizedExtension}';
+    final outputPath =
+        '${directory.path}${Platform.pathSeparator}${const Uuid().v4()}_$outputName';
+    final outputFile = File(outputPath);
+    await outputFile.writeAsBytes(outputBytes, flush: true);
+
+    return DocumentTranslationOutput(
+      file: DocumentFile(
+        name: outputName,
+        path: outputPath,
+        sizeInBytes: outputBytes.length,
+        extension: sourceFile.normalizedExtension,
+      ),
+      sourceText: sourceText,
+      translatedText: translatedText,
+      sourceLanguage: sourceLanguage,
+      targetLanguage: targetLanguage,
+    );
   }
 
   /// Opens the file with native system viewer (QuickLook on iOS, default viewer on Android).

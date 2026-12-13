@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:ai_language_translator/domain/model/document_file.dart';
 import 'package:ai_language_translator/domain/model/translation_result.dart';
 import 'package:ai_language_translator/domain/model/ocr_translation_result.dart';
 import 'package:ai_language_translator/network/data_source/translation_data_source.dart';
@@ -10,6 +13,7 @@ import 'package:ai_language_translator/service/mlkit_translation_service/mlkit_t
 import 'package:ai_language_translator/utility/helper/result.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:retrofit/retrofit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -151,6 +155,40 @@ void main() {
     expect(mlKit.translationCalls, 0);
     expect((result as Success<OcrTranslationResult>).data.provider, 'mlkit');
   });
+
+  test('uploads a document to the online translation endpoint', () async {
+    final directory = await Directory.systemTemp.createTemp(
+      'document-upload-test',
+    );
+    addTearDown(() => directory.delete(recursive: true));
+    final file = File('${directory.path}${Platform.pathSeparator}sample.pdf');
+    await file.writeAsBytes([1, 2, 3]);
+    final dataSource = _FakeTranslationDataSource();
+    final repository = _repository(
+      dataSource: dataSource,
+      mlKit: _FakeMlKitTranslationService(),
+      isOnline: true,
+      preferences: preferences,
+    );
+
+    final result = await repository.translateDocumentFile(
+      file: DocumentFile(
+        name: 'sample.pdf',
+        path: file.path,
+        sizeInBytes: 3,
+        extension: 'pdf',
+      ),
+      sourceLanguage: 'en',
+      targetLanguage: 'vi',
+    );
+
+    expect(result, isA<Success<List<int>>>());
+    expect((result as Success<List<int>>).data, [1, 2, 3]);
+    expect(dataSource.documentRequests, 1);
+    expect(dataSource.documentSourceLanguage, 'en');
+    expect(dataSource.documentTargetLanguage, 'vi');
+    expect(dataSource.documentOptions?.responseType, ResponseType.bytes);
+  });
 }
 
 OcrBlockRequestDto _ocrBlock(String id, String text) => OcrBlockRequestDto(
@@ -180,6 +218,10 @@ class _FakeTranslationDataSource implements TranslationDataSource {
   final requests = <TranslationTextRequestDto>[];
   final ocrRequests = <OcrTranslationRequestDto>[];
   final ocrOptions = <Options>[];
+  int documentRequests = 0;
+  String? documentSourceLanguage;
+  String? documentTargetLanguage;
+  Options? documentOptions;
 
   @override
   Future<TranslationResult> translateText({
@@ -218,6 +260,23 @@ class _FakeTranslationDataSource implements TranslationDataSource {
             ),
           )
           .toList(),
+    );
+  }
+
+  @override
+  Future<HttpResponse<List<int>>> translateDocument({
+    required MultipartFile file,
+    required String sourceLanguage,
+    required String targetLanguage,
+    required Options options,
+  }) async {
+    documentRequests++;
+    documentSourceLanguage = sourceLanguage;
+    documentTargetLanguage = targetLanguage;
+    documentOptions = options;
+    return HttpResponse(
+      [1, 2, 3],
+      Response(requestOptions: RequestOptions(path: '/translations/document/')),
     );
   }
 

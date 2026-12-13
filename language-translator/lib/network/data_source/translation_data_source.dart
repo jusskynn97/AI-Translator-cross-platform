@@ -29,4 +29,14 @@ abstract class TranslationDataSource {
     @Body() required OcrTranslationRequestDto request,
     @DioOptions() required Options options,
   });
+
+  @MultiPart()
+  @POST(ApiEndpoint.translationDocument)
+  @SkipEnvelope
+  Future<HttpResponse<List<int>>> translateDocument({
+    @Part(name: 'file') required MultipartFile file,
+    @Part(name: 'source_language') required String sourceLanguage,
+    @Part(name: 'target_language') required String targetLanguage,
+    @DioOptions() required Options options,
+  });
 }

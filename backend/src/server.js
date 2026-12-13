@@ -3,6 +3,7 @@ import { pool } from './database.js';
 import { guestSession, requireGuestAccess } from './guest-session.js';
 import { ApiError, readBody } from './api-error.js';
 import { translateOcrBlocks, translateText } from './translation.js';
+import { translateDocumentUpload } from './document-translation.js';
 import { transcribeSpeech } from './speech.js';
 import { saveFeedback } from './feedback.js';
 import { lookupWord, saveTranslationReport } from './translation-details.js';
@@ -21,13 +22,14 @@ const server = createServer(async (request, response) => {
   const path = request.url?.split('?', 1)[0];
   const translation = path === '/api/v1/translations/text/';
   const ocrTranslation = path === '/api/v1/translations/ocr/';
+  const documentTranslation = path === '/api/v1/translations/document/';
   const feedback = path === '/api/v1/feedbacks/';
   const report = path === '/api/v1/translations/reports/';
   const dictionary = path === '/api/v1/dictionary/lookup/';
   const history = path === '/api/v1/history/sync/';
   const speech = path === '/api/v1/speech/transcriptions/';
   const notifications = path === '/api/v1/notifications/installations/';
-  if (speech || notifications || history || translation || ocrTranslation || feedback || report || dictionary || path === '/api/v1/auth/token/' || path === '/api/v1/auth/refresh/') {
+  if (speech || notifications || history || translation || ocrTranslation || documentTranslation || feedback || report || dictionary || path === '/api/v1/auth/token/' || path === '/api/v1/auth/refresh/') {
     if (request.method !== 'POST') {
       response.setHeader('Allow', 'POST');
       respond(response, 405, { error: { type: 'method_not_allowed', message: 'Use POST.' } });
@@ -60,6 +62,16 @@ const server = createServer(async (request, response) => {
       } else if (ocrTranslation) {
         await requireGuestAccess(pool, request.headers.authorization);
         respond(response, 200, await translateOcrBlocks(request));
+      } else if (documentTranslation) {
+        await requireGuestAccess(pool, request.headers.authorization);
+        const result = await translateDocumentUpload(request);
+        response.writeHead(200, {
+          'Content-Type': 'application/zip',
+          'Content-Disposition': `attachment; filename="${result.fileName}.zip"`,
+          'X-Source-Language': result.sourceLanguage,
+          'Cache-Control': 'no-store',
+        });
+        response.end(result.bytes);
       } else if (report || dictionary) {
         await requireGuestAccess(pool, request.headers.authorization);
         if (report) {
@@ -77,14 +89,27 @@ const server = createServer(async (request, response) => {
       if (error instanceof ApiError) {
         respond(response, error.status, { error: { type: error.type, message: error.message } });
       } else {
-        console.error('API database operation failed.');
-        respond(response, 503, {
-          error: history
-            ? { type: 'history_unavailable', message: 'History could not be synchronized. Try again.' }
+        console.error(documentTranslation ? 'Document translation failed.' : 'API database operation failed.');
+        const fallbackError = documentTranslation
+          ? {
+              type: 'document_translation_unavailable',
+              message: 'The document could not be translated. Try again.',
+            }
+          : history
+            ? {
+                type: 'history_unavailable',
+                message: 'History could not be synchronized. Try again.',
+              }
             : feedback
-            ? { type: 'feedback_unavailable', message: 'Feedback could not be saved. Try again.' }
-            : { type: 'session_unavailable', message: 'Session service is unavailable.' },
-        });
+              ? {
+                  type: 'feedback_unavailable',
+                  message: 'Feedback could not be saved. Try again.',
+                }
+              : {
+                  type: 'session_unavailable',
+                  message: 'Session service is unavailable.',
+                };
+        respond(response, 503, { error: fallbackError });
       }
     }
     return;

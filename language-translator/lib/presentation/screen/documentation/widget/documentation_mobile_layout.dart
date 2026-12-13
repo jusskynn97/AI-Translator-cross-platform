@@ -152,6 +152,7 @@ class DocumentationMobileLayout extends StatelessWidget {
                           ).displayName,
                           translatedText: state.translatedText,
                           file: state.selectedFile,
+                          translatedFile: state.translatedFile,
                           onDevice: state.onDevice,
                         ),
                       ],

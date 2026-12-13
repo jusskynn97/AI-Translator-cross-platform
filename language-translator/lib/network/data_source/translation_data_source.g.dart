@@ -8,6 +8,7 @@ part of 'translation_data_source.dart';
 // RetrofitGenerator
 // **************************************************************************
 
+// ignore_for_file: type=lint
 // ignore_for_file: unnecessary_brace_in_string_interps,no_leading_underscores_for_local_identifiers,unused_element,unnecessary_string_interpolations,unused_element_parameter,avoid_unused_constructor_parameters,unreachable_from_main,avoid_redundant_argument_values
 
 class _TranslationDataSource implements TranslationDataSource {
@@ -63,14 +64,12 @@ class _TranslationDataSource implements TranslationDataSource {
     newOptions.extra.addAll(_extra);
     newOptions.headers.addAll(_dio.options.headers);
     newOptions.headers.addAll(_headers);
-    final _options = _setStreamType<OcrTranslationResult>(
-      newOptions.copyWith(
-        method: 'POST',
-        baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl),
-        queryParameters: queryParameters,
-        path: '/translations/ocr/',
-      )..data = _data,
-    );
+    final _options = newOptions.copyWith(
+      method: 'POST',
+      baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl),
+      queryParameters: queryParameters,
+      path: '/translations/ocr/',
+    )..data = _data;
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
     late OcrTranslationResult _value;
     try {
@@ -80,6 +79,43 @@ class _TranslationDataSource implements TranslationDataSource {
       rethrow;
     }
     return _value;
+  }
+
+  @override
+  Future<HttpResponse<List<int>>> translateDocument({
+    required MultipartFile file,
+    required String sourceLanguage,
+    required String targetLanguage,
+    required Options options,
+  }) async {
+    final _extra = <String, dynamic>{'skipEnvelopeKey': true};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = FormData();
+    _data.files.add(MapEntry('file', file));
+    _data.fields.add(MapEntry('source_language', sourceLanguage));
+    _data.fields.add(MapEntry('target_language', targetLanguage));
+    final newOptions = newRequestOptions(options);
+    newOptions.extra.addAll(_extra);
+    newOptions.headers.addAll(_dio.options.headers);
+    newOptions.headers.addAll(_headers);
+    final _options = newOptions.copyWith(
+      method: 'POST',
+      contentType: 'multipart/form-data',
+      baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl),
+      queryParameters: queryParameters,
+      path: '/translations/document/',
+    )..data = _data;
+    final _result = await _dio.fetch<List<dynamic>>(_options);
+    late List<int> _value;
+    try {
+      _value = _result.data!.cast<int>();
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    final httpResponse = HttpResponse(_value, _result);
+    return httpResponse;
   }
 
   RequestOptions newRequestOptions(Object? options) {
@@ -94,7 +130,7 @@ class _TranslationDataSource implements TranslationDataSource {
         extra: options.extra,
         headers: options.headers,
         responseType: options.responseType,
-        contentType: options.contentType.toString(),
+        contentType: options.contentType?.toString(),
         validateStatus: options.validateStatus,
         receiveDataWhenStatusError: options.receiveDataWhenStatusError,
         followRedirects: options.followRedirects,

@@ -5,6 +5,7 @@ final class NetworkConfiguration {
   static const apiUrl = String.fromEnvironment(
     'APP_BASE_URL',
     defaultValue: 'https://ai-translator-cross-platform.vercel.app/',
+    // defaultValue: 'http://10.0.2.2:8000/',
   );
   static const appApiKey = String.fromEnvironment('APP_API_KEY');
   static const hubApiUrl = String.fromEnvironment('HUB_BASE_URL');
