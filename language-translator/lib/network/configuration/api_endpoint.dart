@@ -9,6 +9,7 @@ final class ApiEndpoint {
   static String get baseUrl => rawUrl.isEmpty ? '' : '$rawUrl/api/v1';
 
   static const String translationText = '/translations/text/';
+  static const String translationOcr = '/translations/ocr/';
   static const String authDevice = '/auth/device/';
   static const String authToken = '/auth/token/';
   static const String refreshToken = '/auth/refresh/';

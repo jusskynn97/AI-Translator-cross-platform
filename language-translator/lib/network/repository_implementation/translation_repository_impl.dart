@@ -2,6 +2,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 import 'package:ai_language_translator/domain/model/ocr_translation_result.dart';
 import 'package:ai_language_translator/network/dto/request/ocr_block_request_dto.dart';
+import 'package:ai_language_translator/network/dto/request/ocr_translation_request_dto.dart';
 import 'package:ai_language_translator/network/configuration/network_configuration.dart';
 import 'package:dio/dio.dart';
 import 'package:ai_language_translator/domain/model/translation_result.dart';
@@ -114,15 +115,92 @@ class TranslationRepositoryImpl implements TranslationRepository {
     required String targetLanguage,
   }) async {
     var source = sourceLanguage;
+    final combinedText = blocks.map((block) => block.text).join(' ');
     if (source == null || source == 'auto') {
-      source = await _mlKitTranslationService.identifyLanguage(
-        blocks.map((block) => block.text).join(' '),
-      );
+      source = await _mlKitTranslationService.identifyLanguage(combinedText);
     }
+
+    if (await _connectivityService.isOnline) {
+      if (NetworkConfiguration.apiUrl.isEmpty) {
+        return .error(StateError('Online translation API is not configured.'));
+      }
+
+      try {
+        final response = await _translationDataSource.translateOcrBlocks(
+          request: OcrTranslationRequestDto(
+            blocks: blocks,
+            sourceLanguage: source ?? 'auto',
+            targetLanguage: targetLanguage,
+          ),
+          options: Options(receiveTimeout: const Duration(minutes: 3)),
+        );
+        return .success(response);
+      } on DioException catch (e) {
+        final payload = e.response?.data;
+        final failure = payload is Map ? payload['error'] : null;
+        if ((sourceLanguage == null || sourceLanguage == 'auto') &&
+            failure is Map &&
+            failure['type'] == 'language_undetected') {
+          final detected = await _mlKitTranslationService.identifyLanguage(
+            combinedText,
+          );
+          final fallback =
+              detected ??
+              (_preferences.getBool('ask_uncertain') == false ? 'en' : null);
+          if (fallback != null && fallback != 'auto') {
+            try {
+              final response = await _translationDataSource.translateOcrBlocks(
+                request: OcrTranslationRequestDto(
+                  blocks: blocks,
+                  sourceLanguage: fallback,
+                  targetLanguage: targetLanguage,
+                ),
+                options: Options(receiveTimeout: const Duration(minutes: 3)),
+              );
+              return .success(response);
+            } catch (retryError) {
+              return .error(retryError);
+            }
+          }
+        }
+        return .error(e);
+      } catch (e) {
+        return .error(e);
+      }
+    }
+
+    if (source != null) {
+      try {
+        final outputs = await _mlKitTranslationService.translateMany(
+          texts: blocks.map((block) => block.text).toList(),
+          sourceLanguage: source,
+          targetLanguage: targetLanguage,
+        );
+        final translated = [
+          for (var i = 0; i < blocks.length; i++)
+            OcrTranslatedBlock.fromBboxMap(
+              id: blocks[i].id,
+              sourceText: blocks[i].text,
+              translatedText: outputs[i].translatedText,
+              bboxMap: blocks[i].bbox,
+            ),
+        ];
+        return .success(
+          OcrTranslationResult(
+            sourceLanguage: source,
+            targetLanguage: targetLanguage,
+            provider: 'mlkit',
+            blocks: translated,
+          ),
+        );
+      } catch (e) {
+        return .error(e);
+      }
+    }
+
     final translated = <OcrTranslatedBlock>[];
-    var usedOffline = false;
     for (final block in blocks) {
-      final result = await translateText(
+      final result = await _translateOffline(
         text: block.text,
         sourceLanguage: source,
         targetLanguage: targetLanguage,
@@ -130,7 +208,6 @@ class TranslationRepositoryImpl implements TranslationRepository {
       switch (result) {
         case Success(data: final value):
           source ??= value.sourceLanguage;
-          usedOffline = usedOffline || value.onDevice;
           translated.add(
             OcrTranslatedBlock.fromBboxMap(
               id: block.id,
@@ -147,7 +224,7 @@ class TranslationRepositoryImpl implements TranslationRepository {
       OcrTranslationResult(
         sourceLanguage: source,
         targetLanguage: targetLanguage,
-        provider: usedOffline ? 'mlkit' : 'cloudflare',
+        provider: 'mlkit',
         blocks: translated,
       ),
     );

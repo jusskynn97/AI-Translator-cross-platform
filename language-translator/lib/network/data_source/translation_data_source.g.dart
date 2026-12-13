@@ -49,6 +49,64 @@ class _TranslationDataSource implements TranslationDataSource {
     return _value;
   }
 
+  @override
+  Future<OcrTranslationResult> translateOcrBlocks({
+    required OcrTranslationRequestDto request,
+    required Options options,
+  }) async {
+    final _extra = <String, dynamic>{'skipEnvelopeKey': true};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(request.toJson());
+    final newOptions = newRequestOptions(options);
+    newOptions.extra.addAll(_extra);
+    newOptions.headers.addAll(_dio.options.headers);
+    newOptions.headers.addAll(_headers);
+    final _options = _setStreamType<OcrTranslationResult>(
+      newOptions.copyWith(
+        method: 'POST',
+        baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl),
+        queryParameters: queryParameters,
+        path: '/translations/ocr/',
+      )..data = _data,
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late OcrTranslationResult _value;
+    try {
+      _value = OcrTranslationResult.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
+  RequestOptions newRequestOptions(Object? options) {
+    if (options is RequestOptions) {
+      return options;
+    }
+    if (options is Options) {
+      return RequestOptions(
+        method: options.method,
+        sendTimeout: options.sendTimeout,
+        receiveTimeout: options.receiveTimeout,
+        extra: options.extra,
+        headers: options.headers,
+        responseType: options.responseType,
+        contentType: options.contentType.toString(),
+        validateStatus: options.validateStatus,
+        receiveDataWhenStatusError: options.receiveDataWhenStatusError,
+        followRedirects: options.followRedirects,
+        maxRedirects: options.maxRedirects,
+        requestEncoder: options.requestEncoder,
+        responseDecoder: options.responseDecoder,
+        path: '',
+      );
+    }
+    return RequestOptions(path: '');
+  }
+
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {
     if (T != dynamic &&
         !(requestOptions.responseType == ResponseType.bytes ||

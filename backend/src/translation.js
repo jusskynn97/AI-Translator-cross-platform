@@ -10,6 +10,8 @@ const modelLanguages = new Set((
   'ms my ne nl no ns oc or pa pl ps pt ro ru sd si sk sl so sq sr ss su sv sw ta th tl tn tr ' +
   'uk ur uz vi wo xh yi yo zh zu'
 ).split(' '));
+const maxOcrBlocks = 50;
+const ocrTranslationConcurrency = 3;
 const toModelCode = (code) => ({ fil: 'tl', 'zh-TW': 'zh' }[code] ?? code);
 const simplify = OpenCC.Converter({ from: 'tw', to: 'cn' });
 const toTraditional = OpenCC.Converter({ from: 'cn', to: 'tw' });
@@ -65,16 +67,13 @@ async function translateWithCloudflare(text, source, target, fetchImpl) {
   return translated;
 }
 
-export async function translateText(request, fetchImpl = fetch) {
-  const { text, source_language: source = 'auto', target_language: target } = await readBody(request, 32768);
-  if (typeof text !== 'string' || !text.trim() || text.length > 5000) {
-    throw new ApiError(400, 'invalid_text', 'Provide 1 to 5000 characters to translate.');
-  }
-
+function validateLanguages(source, target) {
   if (typeof source !== 'string' || typeof target !== 'string') {
     throw new ApiError(422, 'unsupported_language', 'The selected language is unavailable online.');
   }
+}
 
+async function translateTextValue(text, source, target, fetchImpl) {
   const detected = source === 'auto' ? detectSource(text) : source;
   const from = toModelCode(detected);
   const to = toModelCode(target);
@@ -87,10 +86,94 @@ export async function translateText(request, fetchImpl = fetch) {
     ? normalized
     : await translateWithCloudflare(normalized, from, to, fetchImpl);
   return {
+    source_language: detected,
+    translated_text: detected === target ? text : target === 'zh-TW' ? toTraditional(translated) : translated,
+  };
+}
+
+export async function translateText(request, fetchImpl = fetch) {
+  const { text, source_language: source = 'auto', target_language: target } = await readBody(request, 32768);
+  if (typeof text !== 'string' || !text.trim() || text.length > 5000) {
+    throw new ApiError(400, 'invalid_text', 'Provide 1 to 5000 characters to translate.');
+  }
+
+  validateLanguages(source, target);
+  const result = await translateTextValue(text, source, target, fetchImpl);
+  return {
+    request_id: randomUUID(),
+    source_language: result.source_language,
+    target_language: target,
+    translated_text: result.translated_text,
+    cached: false,
+  };
+}
+
+export async function translateOcrBlocks(request, fetchImpl = fetch) {
+  const {
+    blocks,
+    source_language: source = 'auto',
+    target_language: target,
+  } = await readBody(request, 512 * 1024);
+
+  validateLanguages(source, target);
+  if (!Array.isArray(blocks) || blocks.length === 0 || blocks.length > maxOcrBlocks) {
+    throw new ApiError(400, 'invalid_ocr_blocks', `Provide 1 to ${maxOcrBlocks} OCR blocks.`);
+  }
+
+  const ids = new Set();
+  for (const block of blocks) {
+    if (
+      !block ||
+      typeof block.id !== 'string' ||
+      !block.id.trim() ||
+      ids.has(block.id) ||
+      typeof block.text !== 'string' ||
+      !block.text.trim() ||
+      block.text.length > 5000 ||
+      !block.bbox ||
+      typeof block.bbox !== 'object' ||
+      Array.isArray(block.bbox)
+    ) {
+      throw new ApiError(400, 'invalid_ocr_blocks', 'Each OCR block needs a unique id, text, and bounding box.');
+    }
+    ids.add(block.id);
+  }
+
+  const combinedText = blocks.map(({ text }) => text).join(' ');
+  const detected = source === 'auto' ? detectSource(combinedText) : source;
+  const translatedBlocks = new Array(blocks.length);
+  let nextIndex = 0;
+  let hasFailed = false;
+  let firstFailure;
+  const workerCount = Math.min(ocrTranslationConcurrency, blocks.length);
+  const workers = Array.from({ length: workerCount }, async () => {
+    while (!hasFailed && nextIndex < blocks.length) {
+      const index = nextIndex++;
+      const block = blocks[index];
+      try {
+        const result = await translateTextValue(block.text, detected, target, fetchImpl);
+        translatedBlocks[index] = {
+          id: block.id,
+          source_text: block.text,
+          translated_text: result.translated_text,
+          bbox: block.bbox,
+        };
+      } catch (error) {
+        if (!hasFailed) {
+          hasFailed = true;
+          firstFailure = error;
+        }
+      }
+    }
+  });
+  await Promise.all(workers);
+  if (hasFailed) throw firstFailure;
+
+  return {
     request_id: randomUUID(),
     source_language: detected,
     target_language: target,
-    translated_text: detected === target ? text : target === 'zh-TW' ? toTraditional(translated) : translated,
-    cached: false,
+    provider: 'cloudflare',
+    blocks: translatedBlocks,
   };
 }
