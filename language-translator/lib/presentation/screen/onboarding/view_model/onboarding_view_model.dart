@@ -1,5 +1,6 @@
 import 'dart:io' show Platform;
 import 'package:ai_language_translator/domain/repository/auth_repository.dart';
+import 'package:ai_language_translator/network/configuration/network_configuration.dart';
 import 'package:ai_language_translator/network/utility/constant/network_constant.dart';
 import 'package:ai_language_translator/presentation/common/base/base_view_model.dart';
 import 'package:ai_language_translator/presentation/screen/onboarding/view_model/onboarding_state.dart';
@@ -14,7 +15,9 @@ class OnboardingViewModel extends BaseCubit<OnboardingState> {
     @Named('deviceID') this._deviceId,
     this._permissionService,
   ) : super(const OnboardingState()) {
-    authenticate();
+    if (NetworkConfiguration.apiUrl.isNotEmpty) {
+      authenticate();
+    }
   }
 
   final PermissionService _permissionService;
@@ -36,6 +39,7 @@ class OnboardingViewModel extends BaseCubit<OnboardingState> {
       ),
       showLoading: false,
       onSuccess: (authentication) {
+        if (isClosed) return;
         emit(
           state.copyWith(
             status: .success,
@@ -45,6 +49,7 @@ class OnboardingViewModel extends BaseCubit<OnboardingState> {
         );
       },
       onError: (error, errorMessage, errorDetail) {
+        if (isClosed) return;
         emitError(errorMessage ?? error.toString());
       },
     );

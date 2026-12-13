@@ -6,9 +6,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 
 class HistoryDetailPage extends StatelessWidget {
-  const HistoryDetailPage({super.key, this.item});
+  const HistoryDetailPage({super.key, required this.item});
 
-  final HistoryItemModel? item;
+  final HistoryItemModel item;
 
   @override
   Widget build(BuildContext context) {
@@ -18,9 +18,7 @@ class HistoryDetailPage extends StatelessWidget {
           create: (_) => GetIt.instance<HistoryDetailNavigator>(),
         ),
       ],
-      child: HistoryDetailViewContent(
-        item: item ?? HistoryItemModel.defaultItem,
-      ),
+      child: HistoryDetailViewContent(item: item),
     );
   }
 }

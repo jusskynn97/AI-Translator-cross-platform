@@ -1,3 +1,4 @@
+import 'package:ai_language_translator/presentation/common/widget/translation_attribution.dart';
 import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
 import 'package:ai_language_translator/presentation/theme/app_text_palette.dart';
 import 'package:ai_language_translator/utility/constant/asset_constant.dart';
@@ -6,15 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 class OfflineStorageCard extends StatelessWidget {
-  const OfflineStorageCard({
-    super.key,
-    required this.storageUsed,
-    required this.storageTotal,
-  });
+  const OfflineStorageCard({super.key, required this.storageUsed});
 
-  // TODO: Replace with real sotrage usage data when available
   final double storageUsed;
-  final double storageTotal;
 
   @override
   Widget build(BuildContext context) {
@@ -50,28 +45,11 @@ class OfflineStorageCard extends StatelessWidget {
               ),
             ],
           ),
+          const TranslationAttribution(),
           SizedBox(height: context.h(16)),
 
-          // Storage Usage Progress Bar
-          ClipRRect(
-            borderRadius: .circular(9999),
-            child: LinearProgressIndicator(
-              value: storageUsed / storageTotal,
-              backgroundColor: AppColorsPalette.lavender100,
-              valueColor: const AlwaysStoppedAnimation<Color>(
-                AppColorsPalette.blue700,
-              ),
-              minHeight: 8,
-            ),
-          ),
-          SizedBox(height: context.h(12)),
-
-          // Storage Usage Text
           Text(
-            context.l10n.setting_offline_storage_using(
-              '$storageUsed GB',
-              '$storageTotal GB',
-            ),
+            '${(storageUsed * 1024).round()} MB estimated for downloaded translation models',
             style: AppTypography.regular.copyWith(
               fontSize: context.lp(14, tablet: 15),
               height: 20 / 14,

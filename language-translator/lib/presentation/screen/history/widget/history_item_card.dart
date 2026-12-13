@@ -4,6 +4,7 @@ import 'package:ai_language_translator/presentation/theme/app_colors_palette.dar
 import 'package:ai_language_translator/presentation/theme/app_text_palette.dart';
 import 'package:ai_language_translator/utility/constant/asset_constant.dart';
 import 'package:ai_language_translator/utility/extension/build_context.dart';
+import 'package:ai_language_translator/utility/extension/history_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
@@ -63,7 +64,7 @@ class HistoryItemCard extends StatelessWidget {
                       ),
                     ),
                     CommonButton.outline(
-                      onPressed: () {},
+                      onPressed: onTogglePin,
                       width: 30,
                       height: 30,
                       padding: .zero,
@@ -113,7 +114,7 @@ class HistoryItemCard extends StatelessWidget {
                   mainAxisAlignment: .spaceBetween,
                   children: [
                     Text(
-                      item.timeAgo,
+                      item.timeAgoDisplay,
                       style: AppTypography.regular.copyWith(
                         fontSize: context.lp(12, tablet: 14),
                         color: AppColorsPalette.lavender300,

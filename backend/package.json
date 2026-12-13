@@ -1,0 +1,21 @@
+{
+  "name": "translator-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env.local src/server.js",
+    "test:guest": "node --env-file-if-exists=.env.local --test test/guest-session.test.js",
+    "test:feedback": "node --env-file-if-exists=.env.local --test test/feedback.test.js",
+    "test:details": "node --env-file-if-exists=.env.local --test test/translation-details.test.js"
+  },
+  "dependencies": {
+    "html-to-text": "10.0.1",
+    "opencc-js": "1.4.2",
+    "pg": "8.23.1",
+    "tinyld": "1.3.4"
+  }
+}

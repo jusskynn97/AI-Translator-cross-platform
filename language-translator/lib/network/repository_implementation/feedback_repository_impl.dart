@@ -14,10 +14,12 @@ class FeedbackRepositoryImpl implements FeedbackRepository {
   Future<Result<void>> sendFeedback({
     required String content,
     required String email,
+    required String submissionKey,
   }) async {
     try {
       await _feedbackDataSource.sendFeedback(
         request: FeedbackRequestDto(content: content, email: email),
+        submissionKey: submissionKey,
       );
       return const .success(null);
     } catch (e) {

@@ -109,19 +109,26 @@ class _ListeningContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const .symmetric(horizontal: 10),
-      child: Text(
-        // TODO: Remove mock data
-        '"Where is the nearest train station..."',
-        textAlign: .center,
-        style: AppTypography.regular.copyWith(
-          fontSize: context.lp(16, tablet: 20, smallMobile: 14),
-          height: 24 / 16,
-          fontStyle: .italic,
-          color: AppColorsPalette.gray850,
-        ),
-      ),
+    return BlocSelector<VoiceViewModel, VoiceState, String>(
+      selector: (state) => state.recognizedText,
+      builder: (context, recognizedText) {
+        final hasText = recognizedText.trim().isNotEmpty;
+        return Padding(
+          padding: const .symmetric(horizontal: 10),
+          child: Text(
+            hasText ? '"$recognizedText"' : context.l10n.voice_listening,
+            textAlign: .center,
+            style: AppTypography.regular.copyWith(
+              fontSize: context.lp(16, tablet: 20, smallMobile: 14),
+              height: 24 / 16,
+              fontStyle: hasText ? .normal : .italic,
+              color: hasText
+                  ? AppColorsPalette.slate900
+                  : AppColorsPalette.gray850,
+            ),
+          ),
+        );
+      },
     );
   }
 }

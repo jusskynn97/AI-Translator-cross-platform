@@ -20,10 +20,14 @@ class _FeedbackDataSource implements FeedbackDataSource {
   final ParseErrorLogger? errorLogger;
 
   @override
-  Future<void> sendFeedback({required FeedbackRequestDto request}) async {
+  Future<void> sendFeedback({
+    required FeedbackRequestDto request,
+    required String submissionKey,
+  }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{};
+    final _headers = <String, dynamic>{r'Idempotency-Key': submissionKey};
+    _headers.removeWhere((k, v) => v == null);
     final _data = <String, dynamic>{};
     _data.addAll(request.toJson());
     final _options = _setStreamType<void>(

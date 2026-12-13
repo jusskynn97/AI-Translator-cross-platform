@@ -14,14 +14,19 @@ class ActivityItem extends StatelessWidget {
     required this.targetText,
     required this.languagePair,
     required this.timeAgo,
+    this.onTap,
+    this.onPlaySound,
+    this.onToggleFavorite,
   });
 
-  // TODO: Replace with actual favorite status
   final bool isFavorite;
   final String sourceText;
   final String targetText;
   final String languagePair;
   final String timeAgo;
+  final VoidCallback? onTap;
+  final VoidCallback? onPlaySound;
+  final VoidCallback? onToggleFavorite;
 
   @override
   Widget build(BuildContext context) {
@@ -31,9 +36,7 @@ class ActivityItem extends StatelessWidget {
       child: InkWell(
         splashColor: AppColorsPalette.blue50,
         highlightColor: AppColorsPalette.blue50,
-        onTap: () {
-          // TODO: Handle item tap action
-        },
+        onTap: onTap,
         child: Ink(
           padding: context.edgeInsets(all: 16),
           decoration: BoxDecoration(
@@ -74,9 +77,7 @@ class ActivityItem extends StatelessWidget {
                           AssetConstant.icon.soundGray,
                           width: 15,
                         ),
-                        onPressed: () {
-                          // TODO: Handle play sound action
-                        },
+                        onPressed: onPlaySound,
                       ),
 
                       CommonButton.outline(
@@ -91,9 +92,7 @@ class ActivityItem extends StatelessWidget {
                               : AssetConstant.icon.starGray,
                           width: 15,
                         ),
-                        onPressed: () {
-                          // TODO: Handle favorite action
-                        },
+                        onPressed: onToggleFavorite,
                       ),
                     ],
                   ),

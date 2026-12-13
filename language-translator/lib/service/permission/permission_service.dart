@@ -1,6 +1,8 @@
 import 'dart:developer';
 import 'dart:io';
 
+import 'package:ai_language_translator/network/configuration/network_configuration.dart';
+import 'package:ai_language_translator/service/notification/fcm_service.dart';
 import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/services.dart';
@@ -33,12 +35,19 @@ class PermissionService {
 
   /// Orchestrate permissions sequentially
   Future<void> requestAllPermissions() async {
-    await requestNotification();
+    if (FcmService.isAvailable) {
+      try {
+        await requestNotification();
+      } catch (error) {
+        log('Notification permission request failed', error: error);
+      }
+    }
 
-    // Adding a slight buffer for the UI to settle
-    await Future.delayed(const Duration(milliseconds: 500));
-
-    if (Platform.isIOS) {
+    if (Platform.isIOS && NetworkConfiguration.adsEnabled) {
+      if (FcmService.isAvailable) {
+        // Wait for iOS to dismiss the notification prompt before asking for ATT.
+        await Future.delayed(const Duration(milliseconds: 500));
+      }
       await requestATT();
     }
   }

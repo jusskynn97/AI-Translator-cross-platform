@@ -18,6 +18,7 @@ class ReportTranslationResultViewContent extends StatelessWidget {
       ReportTranslationResultViewModel,
       ReportTranslationResultState
     >(
+      listenWhen: (previous, current) => previous.status != current.status,
       listener: _onStateListener,
       child: Scaffold(
         resizeToAvoidBottomInset: true,
@@ -47,6 +48,10 @@ class ReportTranslationResultViewContent extends StatelessWidget {
         ),
       );
       context.read<ReportTranslationResultNavigator>().pop();
+    } else if (state.isFailure) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.l10n.something_went_wrong)),
+      );
     }
   }
 }

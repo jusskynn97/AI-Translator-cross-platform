@@ -126,7 +126,7 @@ class FileSection extends StatelessWidget {
 
                 InkWell(
                   borderRadius: .circular(12),
-                  onTap: () {},
+                  onTap: () => _handlePreviewFile(context, selectedFile),
                   child: RSizedBox.square(
                     dimension: 42,
                     child: Container(

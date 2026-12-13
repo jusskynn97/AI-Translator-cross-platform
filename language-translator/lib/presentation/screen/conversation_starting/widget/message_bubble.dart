@@ -1,3 +1,8 @@
+import 'package:ai_language_translator/presentation/common/widget/translation_attribution.dart';
+import 'package:ai_language_translator/service/tts_service/tts_service.dart';
+import 'package:ai_language_translator/utility/enumeration/translation_language.dart';
+import 'package:flutter/services.dart';
+import 'package:get_it/get_it.dart';
 import 'package:ai_language_translator/presentation/common/widget/common_button.dart';
 import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
 import 'package:ai_language_translator/presentation/theme/app_text_palette.dart';
@@ -13,6 +18,8 @@ class MessageBubble extends StatelessWidget {
     required this.speaker,
     required this.originalText,
     required this.translatedText,
+    required this.targetLanguage,
+    required this.onDevice,
   });
 
   /// The type of speaker (left or right) for the message bubble
@@ -23,6 +30,8 @@ class MessageBubble extends StatelessWidget {
 
   /// The translated text message to be displayed in the bubble
   final String translatedText;
+  final TranslationLanguage targetLanguage;
+  final bool onDevice;
 
   /// Returns true if the speaker is of type SpeakerType.speakerLeft, indicating that the message bubble is for speaker A.
   bool get _isSpeakerA => speaker == .speakerLeft;
@@ -121,6 +130,7 @@ class MessageBubble extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
 
+                if (onDevice) const TranslationAttribution(),
                 const Divider(height: 1, color: AppColorsPalette.gray250),
                 const SizedBox(height: 8),
                 // Action buttons (Listen and Copy) displayed at the bottom of the message bubble
@@ -129,7 +139,24 @@ class MessageBubble extends StatelessWidget {
                   mainAxisAlignment: _isSpeakerA ? .start : .end,
                   children: [
                     CommonButton.outline(
-                      onPressed: () {},
+                      onPressed: () async {
+                        try {
+                          await GetIt.I<TtsService>().speak(
+                            translatedText,
+                            language: targetLanguage,
+                          );
+                        } catch (_) {
+                          if (context.mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text(
+                                  'Could not play this translation.',
+                                ),
+                              ),
+                            );
+                          }
+                        }
+                      },
                       height: 32,
                       padding: const .symmetric(horizontal: 8),
                       borderColor: AppColorsPalette.transparent,
@@ -148,9 +175,9 @@ class MessageBubble extends StatelessWidget {
                       ),
                     ),
                     CommonButton.outline(
-                      onPressed: () {
-                        // TODO: Handle copy action
-                      },
+                      onPressed: () => Clipboard.setData(
+                        ClipboardData(text: translatedText),
+                      ),
                       height: 32,
                       padding: const .symmetric(horizontal: 8),
                       borderColor: AppColorsPalette.transparent,

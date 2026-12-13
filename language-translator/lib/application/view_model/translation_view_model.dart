@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:ai_language_translator/domain/repository/history_repository.dart';
+
 import 'package:ai_language_translator/domain/model/translation_result.dart';
 import 'package:ai_language_translator/domain/repository/settings_repository.dart';
 import 'package:ai_language_translator/domain/repository/translation_repository.dart';
@@ -22,15 +24,19 @@ class TranslationViewModel extends BaseCubit<TranslationState> {
   TranslationViewModel(
     this._translationRepository,
     this._settingsRepository,
+    this._historyRepository,
     this._ttsService,
     this._connectivityService,
   ) : super(const TranslationState()) {
     _restoreSavedLanguages();
   }
+  final HistoryRepository _historyRepository;
   final TranslationRepository _translationRepository;
   final TtsService _ttsService;
   final SettingsRepository _settingsRepository;
   final ConnectivityService _connectivityService;
+  int _translationRevision = 0;
+  int _speechRevision = 0;
   final Debouncer _debouncer = Debouncer(duration: const Duration(seconds: 1));
 
   /// Restore the last-used source/target language pair from local storage
@@ -47,7 +53,7 @@ class TranslationViewModel extends BaseCubit<TranslationState> {
         ? targetResult.data
         : null;
 
-    if (savedSource == null && savedTarget == null) return;
+    if (isClosed || (savedSource == null && savedTarget == null)) return;
 
     emit(
       state.copyWith(
@@ -85,6 +91,21 @@ class TranslationViewModel extends BaseCubit<TranslationState> {
     }
   }
 
+  void setLanguages(TranslationLanguage? source, TranslationLanguage target) {
+    unawaited(_settingsRepository.saveSourceLanguage(source));
+    unawaited(_settingsRepository.saveTargetLanguage(target));
+    emit(
+      state.copyWith(
+        sourceLanguage: source,
+        clearSourceLanguage: source == null,
+        targetLanguage: target,
+      ),
+    );
+    if (state.inputText.trim().isNotEmpty) {
+      unawaited(translate(state.inputText));
+    }
+  }
+
   /// Set target language for translation.
   void setTargetLanguage(TranslationLanguage language) {
     _settingsRepository.saveTargetLanguage(language);
@@ -104,7 +125,9 @@ class TranslationViewModel extends BaseCubit<TranslationState> {
     final newInputText = hasTarget ? state.targetText.trim() : state.inputText;
 
     final newSource = currentTarget;
-    final newTarget = currentSource ?? .english;
+    final detectedSource = state.translationResult?.sourceLanguage;
+    final newTarget =
+        currentSource ?? TranslationLanguage.fromCode(detectedSource);
 
     _settingsRepository.saveSourceLanguage(newSource);
     _settingsRepository.saveTargetLanguage(newTarget);
@@ -129,38 +152,69 @@ class TranslationViewModel extends BaseCubit<TranslationState> {
   /// Speaks [text] using the voice configured for [languageType], or stops
   /// playback if that panel is already speaking.
   Future<void> toggleSpeak(String? text, LanguageType languageType) async {
+    final revision = ++_speechRevision;
     if (state.isSpeaking(languageType)) {
       await _ttsService.stop();
-      emit(state.copyWith(speakingLanguageType: const Nullable(null)));
+      if (!isClosed && revision == _speechRevision) {
+        emit(state.copyWith(speakingLanguageType: const Nullable(null)));
+      }
       return;
     }
 
     final trimmedText = text?.trim() ?? '';
     if (trimmedText.isEmpty) return;
 
-    final isSource = languageType == .source;
-    final language = isSource
-        ? state.sourceLanguage ?? state.targetLanguage
+    final detected = state.translationResult?.sourceLanguage;
+    final language = languageType == .source
+        ? state.sourceLanguage ??
+              TranslationLanguage.values
+                  .where((item) => item.code == detected)
+                  .firstOrNull
         : state.targetLanguage;
+    if (language == null) {
+      emit(
+        state.copyWith(
+          status: .failure,
+          errorMessage: const Nullable(
+            'Choose the input language before playing audio.',
+          ),
+        ),
+      );
+      return;
+    }
 
-    emit(state.copyWith(speakingLanguageType: Nullable(languageType)));
+    emit(
+      state.copyWith(
+        speakingLanguageType: Nullable(languageType),
+        errorMessage: const Nullable(null),
+      ),
+    );
     try {
       await _ttsService.speak(trimmedText, language: language);
+    } catch (_) {
+      if (!isClosed && revision == _speechRevision) {
+        emit(
+          state.copyWith(
+            status: .failure,
+            errorMessage: Nullable(
+              'No speech voice could play ${language.displayName}.',
+            ),
+          ),
+        );
+      }
     } finally {
-      emit(state.copyWith(speakingLanguageType: const Nullable(null)));
+      if (!isClosed && revision == _speechRevision) {
+        emit(state.copyWith(speakingLanguageType: const Nullable(null)));
+      }
     }
-  }
-
-  /// Stop any TTS playback currently in progress.
-  Future<void> stopSpeaking() async {
-    if (state.speakingLanguageType == null) return;
-    await _ttsService.stop();
-    emit(state.copyWith(speakingLanguageType: const Nullable(null)));
   }
 
   /// Called when input text changes in UI (with debounce)
   void onInputTextChanged(String text) {
-    emit(state.copyWith(inputText: text));
+    _translationRevision++;
+    emit(
+      state.copyWith(inputText: text, translationResult: const Nullable(null)),
+    );
 
     _debouncer.cancel();
     _debouncer.run(() {
@@ -192,7 +246,10 @@ class TranslationViewModel extends BaseCubit<TranslationState> {
     String text, {
     String? sourceLanguage,
     String? targetLanguage,
+    bool offlineOnly = false,
   }) async {
+    _debouncer.cancel();
+    final revision = ++_translationRevision;
     final normalizedText = text.trim();
     if (normalizedText.isEmpty) {
       emit(
@@ -213,6 +270,7 @@ class TranslationViewModel extends BaseCubit<TranslationState> {
         actionStatus: .loading,
         errorMessage: const Nullable(null),
         inputText: normalizedText,
+        translationResult: const Nullable(null),
       ),
     );
 
@@ -224,9 +282,11 @@ class TranslationViewModel extends BaseCubit<TranslationState> {
         text: normalizedText,
         sourceLanguage: srcLang,
         targetLanguage: tgtLang,
+        offlineOnly: offlineOnly,
       ),
       showLoading: false,
       onSuccess: (response) {
+        if (isClosed || revision != _translationRevision) return;
         emit(
           state.copyWith(
             status: .success,
@@ -236,13 +296,33 @@ class TranslationViewModel extends BaseCubit<TranslationState> {
             translationResult: Nullable(response),
           ),
         );
+        unawaited(
+          _historyRepository.recordTranslation(
+            source: response.sourceLanguage,
+            target: response.targetLanguage,
+            original: normalizedText,
+            translated: response.translatedText,
+            onDevice: response.onDevice,
+          ),
+        );
       },
       onError: (error, errorMessage, errorDetail) {
+        if (isClosed || revision != _translationRevision) return;
         emit(
           state.copyWith(
             status: .failure,
             actionStatus: .failure,
-            errorMessage: Nullable(errorMessage),
+            targetText: '',
+            translationResult: const Nullable(null),
+            errorMessage: Nullable(
+              errorMessage ??
+                  error.toString().replaceFirst(
+                    RegExp(
+                      r'^(Exception: )?(Bad state: |Unsupported operation: )?',
+                    ),
+                    '',
+                  ),
+            ),
           ),
         );
       },
@@ -256,6 +336,7 @@ class TranslationViewModel extends BaseCubit<TranslationState> {
 
   /// Clears input and target texts and resets translation state
   void clearInputText() {
+    _translationRevision++;
     _debouncer.cancel();
     emit(
       state.copyWith(

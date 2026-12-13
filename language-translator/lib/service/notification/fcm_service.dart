@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'dart:developer' show log;
+import 'package:ai_language_translator/network/configuration/network_configuration.dart';
 import 'package:ai_language_translator/service/notification/fcm_helper.dart';
 import 'package:ai_language_translator/service/notification/local_notification_service.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -7,31 +7,18 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 
-/// Top-level handler for message Background / Terminated
-@pragma('vm:entry-point')
-Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  log('Handling a background message: ${message.messageId}');
-
-  await Firebase.initializeApp();
-
-  final notificationData = message.notification;
-  if (notificationData != null) {
-    final localNotificationsService = LocalNotificationsService.instance();
-
-    await localNotificationsService.init();
-
-    await localNotificationsService.showNotification(
-      notificationData.title,
-      notificationData.body,
-      jsonEncode(message.data),
-    );
-  }
-}
-
 @lazySingleton
 /// Service for handling Firebase Cloud Messaging
 class FcmService {
   FcmService();
+
+  static bool get isAvailable =>
+      NetworkConfiguration.messagingEnabled &&
+      Firebase.apps.any(
+        (app) =>
+            app.name == '[DEFAULT]' &&
+            app.options.projectId == NetworkConfiguration.messagingProjectId,
+      );
 
   /// Stream of FCM token refreshes
   Stream<String> get onTokenRefresh =>
@@ -51,6 +38,9 @@ class FcmService {
 
   /// Initialize Firebase Messaging and sets up all message listeners
   Future<void> init() async {
+    await FirebaseMessaging.instance.setAutoInitEnabled(true);
+    await FirebaseMessaging.instance.requestPermission();
+
     // Init local notifications service
     _localNotificationsService = LocalNotificationsService.instance();
     await _localNotificationsService?.init();
@@ -61,8 +51,6 @@ class FcmService {
           badge: true,
           sound: true,
         );
-
-    FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
     // Listen for messages when the app is in foreground
     FirebaseMessaging.onMessage.listen(_onForegroundMessage);
@@ -79,10 +67,6 @@ class FcmService {
 
   /// Handles messages received while the app is in the foreground
   void _onForegroundMessage(RemoteMessage message) {
-    log(
-      'Foreground message received: ${message.data} ${message.notification?.apple} ${message.notification?.title}',
-    );
-
     if (defaultTargetPlatform == .android) {
       final notificationData = message.notification;
       if (notificationData != null) {
@@ -98,7 +82,6 @@ class FcmService {
 
   /// Handles notification taps when app is opened from the background or terminated state
   void _onMessageOpenedApp(RemoteMessage message) {
-    log('Notification caused the app to open: ${message.data}');
     FcmHelper.handleNotificationData(message.data);
   }
 }

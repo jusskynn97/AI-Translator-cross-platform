@@ -10,9 +10,16 @@ class DocumentationState extends BaseState {
     super.errorMessage,
     this.actionStatus = .initial,
     this.selectedFile,
+    this.translatedText = '',
+    this.targetCode = '',
+    this.progress = 0,
+    this.onDevice = false,
   });
 
   final ActionStatus actionStatus;
+  final String translatedText, targetCode;
+  final double progress;
+  final bool onDevice;
   final DocumentFile? selectedFile;
 
   @override
@@ -20,6 +27,10 @@ class DocumentationState extends BaseState {
     ViewStatus? status,
     Nullable<String>? errorMessage,
     ActionStatus? actionStatus,
+    String? translatedText,
+    String? targetCode,
+    double? progress,
+    bool? onDevice,
     Nullable<DocumentFile>? selectedFile,
   }) {
     return DocumentationState(
@@ -28,6 +39,10 @@ class DocumentationState extends BaseState {
           ? errorMessage.value
           : this.errorMessage,
       actionStatus: actionStatus ?? this.actionStatus,
+      translatedText: translatedText ?? this.translatedText,
+      targetCode: targetCode ?? this.targetCode,
+      progress: progress ?? this.progress,
+      onDevice: onDevice ?? this.onDevice,
       selectedFile: selectedFile != null
           ? selectedFile.value
           : this.selectedFile,

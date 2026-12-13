@@ -13,4 +13,6 @@ final class SharedPreferenceKey {
   static const String purchaseTime = 'purchase_time';
   static const String purchasedPackage = 'purchased_package';
   static const String expiryTime = 'expiry_time';
+  static const String translationHistory = 'translation_history';
+  static const String autoSaveHistory = 'auto_save_history';
 }

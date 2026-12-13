@@ -1,3 +1,4 @@
+import 'package:ai_language_translator/utility/enumeration/translation_language.dart';
 import 'package:ai_language_translator/presentation/animation/analyzing_loading_animation.dart';
 import 'package:ai_language_translator/presentation/common/widget/change_language_bar.dart';
 import 'package:ai_language_translator/presentation/common/widget/common_floating_action_button.dart';
@@ -60,7 +61,27 @@ class DocumentationTabletLayout extends StatelessWidget {
     bool isLandscape,
     BuildContext context,
   ) {
+    final state = context.watch<DocumentationViewModel>().state;
     switch (status) {
+      case .failure:
+        return ListView(
+          key: const ValueKey('failure'),
+          padding: const EdgeInsets.all(20),
+          children: [
+            const FileSection(),
+            const SizedBox(height: 16),
+            Text(state.errorMessage ?? 'Could not translate this file.'),
+            TextButton(
+              onPressed: () =>
+                  context.read<DocumentationViewModel>().analyzingDocument(),
+              child: const Text('Try again'),
+            ),
+            TextButton(
+              onPressed: context.read<DocumentationViewModel>().resetState,
+              child: const Text('Choose another file'),
+            ),
+          ],
+        );
       // The content displayed when the action status is loading
       case .loading:
         return Padding(
@@ -69,6 +90,13 @@ class DocumentationTabletLayout extends StatelessWidget {
             key: const ValueKey('loading'),
             children: [
               const FileSection(),
+              LinearProgressIndicator(
+                value: state.progress == 0 ? null : state.progress,
+              ),
+              TextButton(
+                onPressed: context.read<DocumentationViewModel>().resetState,
+                child: const Text('Cancel'),
+              ),
               const SizedBox(height: 32),
 
               // The analyzing loading animation displayed while the document is being processed
@@ -123,17 +151,19 @@ class DocumentationTabletLayout extends StatelessWidget {
                     constraints: BoxConstraints(
                       minHeight: constraints.maxHeight,
                     ),
-                    child: const Column(
+                    child: Column(
                       children: [
-                        FileSection(isSuccess: true),
+                        const FileSection(isSuccess: true),
 
-                        SizedBox(height: 32),
+                        const SizedBox(height: 32),
 
-                        // TODO: Remove mock data
                         DocumentationResultPanel(
-                          language: 'ENGLISH',
-                          translatedText:
-                              'Tôi muốn đặt bàn cho hai người vào tối nay, khoảng lúc 7 giờ rưỡi. Chúng tôi muốn một vị trí yên tĩnh, nếu có thể là ở góc phòng hoặc gần cửa sổ nhìn ra phố. Đây là một dịp kỷ niệm đặc biệt nên tôi rất mong có được không gian thoải mái nhất. Ngoài ra, tôi muốn hỏi liệu nhà hàng có thực đơn thuần chay hoặc các món ăn không chứa gluten hay không? Một người trong chúng tôi có chế độ ăn kiêng khá nghiêm ngặt. Nếu có thể chuẩn bị một chút bất ngờ nhỏ như nến hoặc hoa trên bàn, tôi sẽ rất trân trọng điều đó. Vui lòng xác nhận lại yêu cầu đặt chỗ này qua số điện thoại của tôi. Tôi cũng muốn biết liệu có...',
+                          language: TranslationLanguage.fromCode(
+                            state.targetCode,
+                          ).displayName,
+                          translatedText: state.translatedText,
+                          file: state.selectedFile,
+                          onDevice: state.onDevice,
                         ),
                       ],
                     ),

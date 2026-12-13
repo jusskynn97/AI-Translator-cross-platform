@@ -1,3 +1,6 @@
+import 'package:ai_language_translator/application/router/router_endpoint.dart';
+import 'package:go_router/go_router.dart';
+import 'package:flutter/services.dart';
 import 'package:ai_language_translator/application/view_model/translation_view_model.dart';
 import 'package:ai_language_translator/presentation/common/widget/common_button.dart';
 import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
@@ -122,8 +125,7 @@ class _HomeInputSectionState extends State<HomeInputSection> {
                   width: 14,
                   height: 18,
                 ),
-                // TODO: Handle voice/mic input
-                onPressed: () {},
+                onPressed: () => context.goNamed(RouterEndpoint.voice.name),
               ),
               const Spacer(),
               CommonButton.outline(
@@ -137,8 +139,12 @@ class _HomeInputSectionState extends State<HomeInputSection> {
                   width: 14,
                   height: 18,
                 ),
-                // TODO: Handle copy action
-                onPressed: () {},
+                onPressed: () {
+                  final text = _textEditingController.text;
+                  if (text.trim().isNotEmpty) {
+                    Clipboard.setData(ClipboardData(text: text));
+                  }
+                },
               ),
             ],
           ),

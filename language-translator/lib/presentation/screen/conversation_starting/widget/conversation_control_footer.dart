@@ -9,7 +9,20 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 class ConversationControlFooter extends StatelessWidget {
-  const ConversationControlFooter({super.key});
+  const ConversationControlFooter({
+    super.key,
+    required this.leftLanguage,
+    required this.rightLanguage,
+    required this.active,
+    this.onLeft,
+    this.onRight,
+    this.onPause,
+    this.onMic,
+  });
+
+  final String leftLanguage, rightLanguage;
+  final bool active;
+  final VoidCallback? onLeft, onRight, onPause, onMic;
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +58,9 @@ class ConversationControlFooter extends StatelessWidget {
   /// Builds the hint text displayed above the control bar.
   Widget _buildHintText(BuildContext context) {
     return Text(
-      context.l10n.conversation_speak_naturally_hint,
+      active
+          ? 'Tap stop to finish your turn.'
+          : 'Tap a speaker to start. Online audio is sent for transcription.',
       textAlign: .center,
       style: AppTypography.regular.copyWith(
         fontSize: 12,
@@ -66,7 +81,7 @@ class ConversationControlFooter extends StatelessWidget {
           _buildIconButton(
             context,
             iconAsset: AssetConstant.icon.pause,
-            onTap: () {},
+            onTap: onPause,
           ),
           const SizedBox(width: 12),
           _buildMicButton(context),
@@ -88,34 +103,34 @@ class ConversationControlFooter extends StatelessWidget {
 
   /// Builds the speaker label widget displaying the speaker's name and language.
   Widget _buildSpeakerLabel(BuildContext context, {required bool isSpeakerA}) {
-    // TODO: Remove mock data
-    const language = ['English', 'Vietnamese'];
-
-    return Column(
-      crossAxisAlignment: .center,
-      mainAxisSize: .min,
-      spacing: 4,
-      children: [
-        Text(
-          isSpeakerA ? context.l10n.speaker_a : context.l10n.speaker_b,
-          style: AppTypography.medium.copyWith(
-            fontSize: context.lp(12, tablet: 14),
-            letterSpacing: 0.4,
-            height: 16 / 12,
-            color: AppColorsPalette.gray600,
+    return InkWell(
+      onTap: isSpeakerA ? onLeft : onRight,
+      child: Column(
+        crossAxisAlignment: .center,
+        mainAxisSize: .min,
+        spacing: 4,
+        children: [
+          Text(
+            isSpeakerA ? context.l10n.speaker_a : context.l10n.speaker_b,
+            style: AppTypography.medium.copyWith(
+              fontSize: context.lp(12, tablet: 14),
+              letterSpacing: 0.4,
+              height: 16 / 12,
+              color: AppColorsPalette.gray600,
+            ),
+            overflow: .ellipsis,
           ),
-          overflow: .ellipsis,
-        ),
-        Text(
-          isSpeakerA ? language.first : language.last,
-          style: AppTypography.semiBold.copyWith(
-            fontSize: context.lp(16, tablet: 18, smallMobile: 14),
-            height: 24 / 16,
-            color: AppColorsPalette.slate900,
+          Text(
+            isSpeakerA ? leftLanguage : rightLanguage,
+            style: AppTypography.semiBold.copyWith(
+              fontSize: context.lp(16, tablet: 18, smallMobile: 14),
+              height: 24 / 16,
+              color: AppColorsPalette.slate900,
+            ),
+            overflow: .ellipsis,
           ),
-          overflow: .ellipsis,
-        ),
-      ],
+        ],
+      ),
     );
   }
 
@@ -123,7 +138,7 @@ class ConversationControlFooter extends StatelessWidget {
   Widget _buildIconButton(
     BuildContext context, {
     required String iconAsset,
-    required VoidCallback onTap,
+    required VoidCallback? onTap,
   }) {
     return CommonButton.outline(
       onPressed: onTap,
@@ -145,9 +160,7 @@ class ConversationControlFooter extends StatelessWidget {
       shape: const CircleBorder(),
       clipBehavior: .antiAlias,
       child: InkWell(
-        onTap: () {
-          // TODO: Handle voice button
-        },
+        onTap: onMic,
         highlightColor: AppColorsPalette.white.withValues(alpha: 0.4),
         splashColor: AppColorsPalette.white.withValues(alpha: 0.2),
         child: Ink(
@@ -164,7 +177,9 @@ class ConversationControlFooter extends StatelessWidget {
           height: context.r(60),
           child: Padding(
             padding: const .all(14),
-            child: Image.asset(AssetConstant.icon.micWhite),
+            child: active
+                ? const Icon(Icons.stop_rounded, color: Colors.white)
+                : Image.asset(AssetConstant.icon.micWhite),
           ),
         ),
       ),

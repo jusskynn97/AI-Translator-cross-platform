@@ -1,11 +1,10 @@
+import 'package:ai_language_translator/utility/enumeration/action_status.dart';
 import 'package:ai_language_translator/presentation/animation/ripple_animation.dart';
-import 'package:ai_language_translator/presentation/common/widget/coming_soon_dialog_content.dart';
 import 'package:ai_language_translator/presentation/screen/voice/view_model/voice_state.dart';
 import 'package:ai_language_translator/presentation/screen/voice/view_model/voice_view_model.dart';
 import 'package:ai_language_translator/presentation/screen/voice/widget/voice_button.dart';
 import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
 import 'package:ai_language_translator/presentation/theme/app_text_palette.dart';
-import 'package:ai_language_translator/utility/dialog_utility.dart';
 import 'package:ai_language_translator/utility/extension/build_context.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -15,13 +14,21 @@ class VoiceFooter extends StatelessWidget {
   const VoiceFooter({super.key});
   @override
   Widget build(BuildContext context) {
-    return BlocSelector<VoiceViewModel, VoiceState, bool>(
-      selector: (state) => state.actionStatus == .listening,
-      builder: (context, isListening) {
+    return BlocSelector<VoiceViewModel, VoiceState, (ActionStatus, bool)>(
+      selector: (state) => (state.actionStatus, state.isTranscribing),
+      builder: (context, data) {
+        final (status, transcribing) = data;
+        final active = status != .initial;
+        final label = switch (data) {
+          (_, true) => 'Cancel transcription',
+          (.loading, _) => 'Cancel starting',
+          (.listening, _) => context.l10n.voice_finish,
+          _ => context.l10n.voice_start,
+        };
         return Column(
           children: [
             // Ripple animation around the voice button when listening, otherwise just the button
-            if (isListening)
+            if (status == .listening)
               RippleAnimation(
                 repeat: true,
                 maxRadius: 100,
@@ -29,23 +36,17 @@ class VoiceFooter extends StatelessWidget {
                 delay: const Duration(milliseconds: 300),
                 ripplesCount: 3,
                 color: AppColorsPalette.blue700,
-                child: VoiceButton(
-                  isListening: isListening,
-                  onTap: () => _showComingSoonDialog(context),
-                ),
+                child: VoiceButton(isListening: active),
               )
             else
-              VoiceButton(
-                isListening: isListening,
-                onTap: () => _showComingSoonDialog(context),
-              ),
+              VoiceButton(isListening: active),
 
             SizedBox(height: context.h(40)),
 
             // Text indicating the current state
             InkWell(
+              onTap: () => VoiceButton.toggle(context),
               borderRadius: .circular(9999),
-              onTap: () => _showComingSoonDialog(context),
               child: Container(
                 width: context.lp(150, tablet: 200, smallMobile: 120),
                 height: context.lp(40, tablet: 48, smallMobile: 36),
@@ -68,10 +69,9 @@ class VoiceFooter extends StatelessWidget {
                     return FadeTransition(opacity: animation, child: child);
                   },
                   child: Text(
-                    isListening
-                        ? context.l10n.voice_finish
-                        : context.l10n.voice_start,
-                    key: ValueKey<bool>(isListening),
+                    label,
+                    key: ValueKey(label),
+                    textAlign: .center,
                     style: AppTypography.medium.copyWith(
                       fontSize: context.lp(16, tablet: 18, smallMobile: 14),
                       height: 24 / 16,
@@ -81,23 +81,20 @@ class VoiceFooter extends StatelessWidget {
                 ),
               ),
             ),
+            if (transcribing) ...[
+              const SizedBox(height: 12),
+              const Text('Transcribing recording…'),
+            ],
+            if (status == .initial) ...[
+              const SizedBox(height: 12),
+              const Text(
+                'Online audio is sent for transcription.',
+                textAlign: .center,
+              ),
+            ],
           ],
         );
       },
-    );
-  }
-
-  void _showComingSoonDialog(BuildContext context) {
-    DialogUtility.showGeneralModal(
-      context: context,
-      cornerRadius: 24,
-      barrierDismissible: true,
-      transitionDuration: const Duration(milliseconds: 250),
-      child: ComingSoonDialogContent(
-        onClose: () {
-          Navigator.of(context, rootNavigator: true).pop();
-        },
-      ),
     );
   }
 }

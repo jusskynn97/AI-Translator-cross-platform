@@ -1,10 +1,11 @@
+import 'package:ai_language_translator/presentation/screen/setting_offline_package/widget/offline_speech_models.dart';
 import 'package:ai_language_translator/domain/model/offline_package.dart';
+import 'package:ai_language_translator/presentation/common/widget/common_button.dart';
 import 'package:ai_language_translator/presentation/screen/setting_offline_package/setting_offline_package_navigator.dart';
 import 'package:ai_language_translator/presentation/screen/setting_offline_package/view_model/setting_offline_package_state.dart';
 import 'package:ai_language_translator/presentation/screen/setting_offline_package/view_model/setting_offline_package_view_model.dart';
 import 'package:ai_language_translator/presentation/screen/setting_offline_package/widget/offline_storage_card.dart';
 import 'package:ai_language_translator/presentation/screen/setting_offline_package/widget/package_list_item.dart';
-import 'package:ai_language_translator/presentation/common/widget/common_button.dart';
 import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
 import 'package:ai_language_translator/presentation/theme/app_text_palette.dart';
 import 'package:ai_language_translator/utility/extension/build_context.dart';
@@ -21,6 +22,8 @@ class SettingOfflinePackageMobileLayout extends StatelessWidget {
       child: Column(
         spacing: 32,
         children: [
+          const OfflineSpeechModels(),
+
           // Storage Usage Card
           BlocSelector<
             SettingOfflinePackageViewModel,
@@ -30,10 +33,7 @@ class SettingOfflinePackageMobileLayout extends StatelessWidget {
             selector: (state) =>
                 (used: state.storageUsed, total: state.storageTotal),
             builder: (context, storage) {
-              return OfflineStorageCard(
-                storageUsed: storage.used,
-                storageTotal: storage.total,
-              );
+              return OfflineStorageCard(storageUsed: storage.used);
             },
           ),
 
@@ -41,13 +41,17 @@ class SettingOfflinePackageMobileLayout extends StatelessWidget {
           BlocSelector<
             SettingOfflinePackageViewModel,
             SettingOfflinePackageState,
-            List<OfflinePackage>
+            ({List<OfflinePackage> packages, bool isLoading})
           >(
-            selector: (state) => state.readyPackages,
-            builder: (context, readyPackages) {
+            selector: (state) => (
+              packages: state.readyPackages,
+              isLoading: state.status == .loading,
+            ),
+            builder: (context, data) {
               return _PackageSection(
                 title: context.l10n.setting_offline_ready,
-                packages: readyPackages,
+                packages: data.packages,
+                isLoading: data.isLoading,
               );
             },
           ),
@@ -56,13 +60,17 @@ class SettingOfflinePackageMobileLayout extends StatelessWidget {
           BlocSelector<
             SettingOfflinePackageViewModel,
             SettingOfflinePackageState,
-            List<OfflinePackage>
+            ({List<OfflinePackage> packages, bool isLoading})
           >(
-            selector: (state) => state.availablePackages,
-            builder: (context, availablePackages) {
+            selector: (state) => (
+              packages: state.availablePackages,
+              isLoading: state.status == .loading,
+            ),
+            builder: (context, data) {
               return _PackageSection(
                 title: context.l10n.setting_offline_available,
-                packages: availablePackages,
+                packages: data.packages,
+                isLoading: data.isLoading,
               );
             },
           ),
@@ -86,10 +94,15 @@ class SettingOfflinePackageMobileLayout extends StatelessWidget {
 }
 
 class _PackageSection extends StatelessWidget {
-  const _PackageSection({required this.title, required this.packages});
+  const _PackageSection({
+    required this.title,
+    required this.packages,
+    this.isLoading = false,
+  });
 
   final String title;
   final List<OfflinePackage> packages;
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) {
@@ -109,7 +122,23 @@ class _PackageSection extends StatelessWidget {
           ),
         ),
         SizedBox(height: context.h(16)),
-        if (packages.isEmpty)
+        if (isLoading && packages.isEmpty)
+          const Center(
+            child: Padding(
+              padding: .symmetric(vertical: 24),
+              child: SizedBox(
+                width: 24,
+                height: 24,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2.5,
+                  valueColor: AlwaysStoppedAnimation<Color>(
+                    AppColorsPalette.indigo700,
+                  ),
+                ),
+              ),
+            ),
+          )
+        else if (packages.isEmpty)
           Center(
             child: Text(
               context.l10n.setting_offline_no_items,

@@ -1,3 +1,4 @@
+import 'package:ai_language_translator/domain/model/translation_result.dart';
 import 'package:injectable/injectable.dart';
 import 'package:ai_language_translator/application/router/router_endpoint.dart';
 import 'package:ai_language_translator/presentation/common/base/base_navigator.dart';
@@ -11,8 +12,11 @@ class HomeNavigator extends BaseNavigator {
     router.pushNamed(RouterEndpoint.setting.name);
   }
 
-  void goToReportTranslation() {
-    router.pushNamed(RouterEndpoint.reportTranslationResult.name);
+  void goToReportTranslation(String originalText, TranslationResult result) {
+    router.pushNamed(
+      RouterEndpoint.reportTranslationResult.name,
+      extra: (originalText: originalText, result: result),
+    );
   }
 
   void goToSettingTranslationVoice() {

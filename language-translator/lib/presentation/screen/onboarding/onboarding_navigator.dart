@@ -6,8 +6,7 @@ import 'package:ai_language_translator/presentation/common/base/base_navigator.d
 class OnboardingNavigator extends BaseNavigator {
   const OnboardingNavigator({required super.router});
 
-  void goToPremiumUpgrade() {
+  void goToHome() {
     router.goNamed(RouterEndpoint.home.name);
-    router.pushNamed(RouterEndpoint.premiumUpgrade.name);
   }
 }

@@ -1,3 +1,5 @@
+import 'dart:ui';
+import 'package:ai_language_translator/domain/model/ocr_translation_result.dart';
 import 'package:ai_language_translator/presentation/common/base/base_view_model.dart';
 import 'package:ai_language_translator/utility/enumeration/action_status.dart';
 import 'package:ai_language_translator/utility/enumeration/camera_permission_status.dart';
@@ -16,6 +18,9 @@ final class CameraState extends BaseState {
     this.showPermissionPrompt = false,
     this.capturedImagePath,
     this.selectedImagePath,
+    this.ocrResult,
+    this.imageSize,
+    this.isHolding = false,
   });
 
   /// Camera permission status (initial, requesting, granted, denied, permanentlyDenied).
@@ -39,14 +44,29 @@ final class CameraState extends BaseState {
   /// File path of the image selected from gallery.
   final String? selectedImagePath;
 
+  /// Result of OCR text recognition and translation.
+  final OcrTranslationResult? ocrResult;
+
+  /// Dimensions of the captured photo.
+  final Size? imageSize;
+
+  /// Checkk if user hold on screen will hide [ChangeLanguageBar]
+  final bool isHolding;
+
   /// Whether camera preview is ready to stream.
   bool get isCameraReady =>
       permissionStatus.isGranted &&
       previewStatus.isReady &&
       !previewStatus.isPaused;
 
-  /// Whether an image capture operation is in progress.
+  /// Whether an image capture or OCR operation is in progress.
   bool get isCapturing => actionStatus == .loading;
+
+  /// Whether photo is captured and displayed replacing live preview.
+  bool get isCaptured => capturedImagePath != null;
+
+  /// Whether the currently displayed image was picked from the gallery rather than captured by camera.
+  bool get isFromGallery => selectedImagePath != null;
 
   @override
   CameraState copyWith({
@@ -59,6 +79,9 @@ final class CameraState extends BaseState {
     bool? showPermissionPrompt,
     Nullable<String>? capturedImagePath,
     Nullable<String>? selectedImagePath,
+    Nullable<OcrTranslationResult>? ocrResult,
+    Nullable<Size>? imageSize,
+    bool? isHolding,
   }) {
     return CameraState(
       status: status ?? this.status,
@@ -76,6 +99,9 @@ final class CameraState extends BaseState {
       selectedImagePath: selectedImagePath == null
           ? this.selectedImagePath
           : selectedImagePath.value,
+      ocrResult: ocrResult == null ? this.ocrResult : ocrResult.value,
+      imageSize: imageSize == null ? this.imageSize : imageSize.value,
+      isHolding: isHolding ?? this.isHolding,
     );
   }
 }

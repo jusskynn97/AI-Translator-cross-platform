@@ -1,19 +1,15 @@
-// ignore_for_file: use_build_context_synchronously
-
-import 'package:ai_language_translator/application/view_model/global_view_model.dart';
-import 'package:ai_language_translator/presentation/screen/onboarding/onboarding_navigator.dart';
-import 'package:ai_language_translator/presentation/screen/onboarding/view_model/onboarding_view_model.dart';
 import 'package:ai_language_translator/presentation/screen/onboarding/widget/orbit_illustration.dart';
 import 'package:ai_language_translator/presentation/screen/onboarding/widget/offline_support_badge.dart';
 import 'package:ai_language_translator/presentation/theme/app_colors_palette.dart';
 import 'package:ai_language_translator/presentation/theme/app_text_palette.dart';
 import 'package:ai_language_translator/utility/extension/build_context.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 class OnboardingFirst extends StatelessWidget {
-  const OnboardingFirst({super.key});
+  const OnboardingFirst({super.key, required this.onSkip});
+
+  final VoidCallback onSkip;
 
   @override
   Widget build(BuildContext context) {
@@ -29,13 +25,7 @@ class OnboardingFirst extends StatelessWidget {
           child: Padding(
             padding: const .only(right: 20),
             child: TextButton(
-              onPressed: () async {
-                await context
-                    .read<OnboardingViewModel>()
-                    .requestAllPermissions();
-                context.read<GlobalViewModel>().completeOnboarding();
-                context.read<OnboardingNavigator>().goToPremiumUpgrade();
-              },
+              onPressed: onSkip,
               child: Text(
                 context.l10n.onboarding_skip,
                 style: AppTypography.semiBold.copyWith(

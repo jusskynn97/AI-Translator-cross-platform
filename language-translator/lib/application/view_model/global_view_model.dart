@@ -1,9 +1,14 @@
+import 'package:dio/dio.dart';
+import 'package:get_it/get_it.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:uuid/uuid.dart';
 import 'dart:developer';
 import 'dart:ui';
 import 'package:ai_language_translator/domain/repository/ad_repository.dart';
 import 'package:ai_language_translator/domain/repository/app_tracking_repository.dart';
 import 'package:ai_language_translator/domain/repository/settings_repository.dart';
 import 'package:ai_language_translator/domain/model/advertisement.dart';
+import 'package:ai_language_translator/network/configuration/network_configuration.dart';
 import 'package:ai_language_translator/service/admob/admob_service.dart';
 import 'package:ai_language_translator/service/connectivity_service/connectivity_service.dart';
 import 'package:ai_language_translator/service/notification/fcm_service.dart';
@@ -32,7 +37,8 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
     this._adRepository,
     this._settingRepository,
   ) : super(const GlobalViewModelState()) {
-    _initialize();
+    startupReady = _loadStartupState();
+    unawaited(_initializeServices());
   }
 
   final AppLifecycleObserver _lifecycleObserver;
@@ -42,6 +48,8 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
   final AppTrackingRepository _appTrackingRepository;
   final AdRepository _adRepository;
   final SettingsRepository _settingRepository;
+
+  late final Future<void> startupReady;
 
   bool get isPro => state.isPro;
 
@@ -53,7 +61,9 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
   /// Checks the connection once immediately, then keeps [state.isOnline] in
   /// sync with the device's real connectivity for as long as the app runs.
   Future<void> _observeConnectivity() async {
-    emit(state.copyWith(isOnline: await _connectivityService.isOnline));
+    final isOnline = await _connectivityService.isOnline;
+    if (isClosed) return;
+    emit(state.copyWith(isOnline: isOnline));
 
     _connectivitySubscription?.cancel();
     _connectivitySubscription = _connectivityService.onStatusChanged.listen((
@@ -65,25 +75,53 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
     });
   }
 
-  /// Initialize global data
-  Future<void> _initialize() async {
-    await _loadStatusAccount();
+  Future<void> _loadStartupState() async {
     await _loadOnboardingStatus();
-    await _initAdmob();
-
-    if (!isPro) {
-      _loadFullscreenAdFrequency();
-      _startAppOpenAdLifecycle();
+    if (isClosed) return;
+    try {
+      await _loadStatusAccount();
+    } catch (error) {
+      log('Could not restore access level', error: error);
     }
+  }
 
-    _trackInstallAndUpdateToken();
-    _observeConnectivity();
+  Future<void> _initializeServices() async {
+    await startupReady;
+    if (isClosed) return;
+    unawaited(_observeConnectivity());
+    unawaited(_trackInstallAndUpdateToken());
+    if (!NetworkConfiguration.adsEnabled) return;
+
+    try {
+      await _initAdmob();
+      if (!isClosed && !isPro) {
+        if (NetworkConfiguration.hubApiUrl.isNotEmpty) {
+          unawaited(_loadFullscreenAdFrequency());
+        }
+        _startAppOpenAdLifecycle();
+      }
+    } catch (error) {
+      log('AdMob initialization failed', error: error);
+    }
   }
 
   /// Persist onboarding completion to local storage and state.
-  Future<void> completeOnboarding() async {
-    await _settingRepository.setOnboardingCompleted();
+  Future<bool> completeOnboarding() async {
+    final result = await _settingRepository.setOnboardingCompleted();
+    if (result is! Success<void> || isClosed) return false;
     emit(state.copyWith(isOnboardingCompleted: true));
+    return true;
+  }
+
+  Future<bool> setDemoPremium(bool enabled) async {
+    try {
+      await _settingRepository.setProStatus(enabled);
+    } catch (_) {
+      return false;
+    }
+    if (isClosed) return false;
+    updateAccountType(enabled ? .pro : .free);
+    return true;
   }
 
   /// Sync the user's Pro status from the user profile API into global state.
@@ -91,8 +129,9 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
     final isPro = accessLevel == .pro;
 
     if (state.accountType != accessLevel) {
-      _admobService.updateProStatus(isPro);
       emit(state.copyWith(accountType: accessLevel));
+      if (!NetworkConfiguration.adsEnabled) return;
+      _admobService.updateProStatus(isPro);
       // If user just became Pro, stop observing lifecycle for app-open ads.
       if (isPro) {
         _lifecycleSubscription?.cancel();
@@ -127,6 +166,7 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
   Future<void> close() {
     _lifecycleSubscription?.cancel();
     _connectivitySubscription?.cancel();
+    _fcmTokenSubscription?.cancel();
     _lifecycleObserver.dispose();
     return super.close();
   }
@@ -207,7 +247,11 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
 
   /// Fetches a cross-promotion advertisement from the Central Hub.
   Future<void> loadCrossPromotionAd() async {
-    if (state.isPro) return;
+    if (!NetworkConfiguration.adsEnabled ||
+        NetworkConfiguration.hubApiUrl.isEmpty ||
+        state.isPro) {
+      return;
+    }
 
     final result = await _adRepository.getCrossPromotionAd();
     if (state.isPro) return;
@@ -233,6 +277,7 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
   /// Initialize admob once on app start
   Future<void> _initAdmob() async {
     await _admobService.init(isPro);
+    if (isClosed) return;
     // Signal that AdmobService is ready so banner ads can load safely
     emit(state.copyWith(isAdmobReady: !isPro));
   }
@@ -260,18 +305,41 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
 
   /// Track install/open event with FCM token
   Future<void> _trackInstallAndUpdateToken() async {
-    _fcmService.init();
+    final hasHub = NetworkConfiguration.hubApiUrl.isNotEmpty;
+    if (FcmService.isAvailable) {
+      try {
+        await _fcmService.init();
+        if (isClosed) return;
+        final token = await _fcmService.getToken();
+        _fcmTokenSubscription = _fcmService.onTokenRefresh.listen((token) {
+          unawaited(_registerNotificationToken(token));
+        });
+        if (token != null) unawaited(_registerNotificationToken(token));
+        if (hasHub) {
+          await _appTrackingRepository.sendInstallEvent(fcmToken: token);
+        }
+      } catch (error) {
+        log('Messaging initialization failed', error: error);
+      }
+    } else if (hasHub) {
+      await _appTrackingRepository.sendInstallEvent();
+    }
+  }
 
-    // Get current token and send install event for first time open app
-    final token = await _fcmService.getToken();
-    log('Fcm Token: $token');
-    await _appTrackingRepository.sendInstallEvent(fcmToken: token);
-
-    // Update token if it is changed
-    _fcmTokenSubscription?.cancel();
-    _fcmTokenSubscription = _fcmService.onTokenRefresh.listen((token) {
-      _appTrackingRepository.sendInstallEvent(fcmToken: token);
-    });
+  Future<void> _registerNotificationToken(String token) async {
+    if (NetworkConfiguration.apiUrl.isEmpty) return;
+    final prefs = GetIt.I<SharedPreferences>();
+    const key = 'fcm_installation_id';
+    final installation = prefs.getString(key) ?? const Uuid().v4();
+    try {
+      if (!await prefs.setString(key, installation)) return;
+      await GetIt.I<Dio>(instanceName: 'appDio').post<void>(
+        '/notifications/installations/',
+        data: {'installation_id': installation, 'fcm_token': token},
+      );
+    } catch (_) {
+      log('Notification token registration will retry on next app start.');
+    }
   }
 
   Future<void> _loadFullscreenAdFrequency() async {
@@ -287,24 +355,13 @@ class GlobalViewModel extends Cubit<GlobalViewModelState> {
 
   Future<void> _loadStatusAccount() async {
     final isPro = _settingRepository.isPro;
-    final expiryTime = _settingRepository.expiryTime;
-
-    if (isPro && expiryTime != null) {
-      if (DateTime.now().isAfter(expiryTime)) {
-        // Subscription has expired client-side
-        await _settingRepository.setProStatus(false);
-        setAccountType(.free);
-      } else {
-        setAccountType(.pro);
-      }
-    } else if (isPro) {
-      setAccountType(.pro);
-    }
+    if (!isClosed) setAccountType(isPro ? .pro : .free);
   }
 
   Future<void> _loadOnboardingStatus() async {
     final onboardingResult = await _settingRepository
         .getIsOnboardingCompleted();
+    if (isClosed) return;
     if (onboardingResult case Success<bool> success) {
       emit(state.copyWith(isOnboardingCompleted: success.data));
     }

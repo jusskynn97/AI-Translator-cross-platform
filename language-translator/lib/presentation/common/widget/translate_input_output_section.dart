@@ -11,6 +11,7 @@ class TranslateInputOutputSection extends StatelessWidget {
     required this.onChanged,
     required this.onClear,
     this.isLoading = false,
+    this.onReport,
     this.isLandscape = false,
   });
 
@@ -22,6 +23,7 @@ class TranslateInputOutputSection extends StatelessWidget {
   final VoidCallback onTap;
   final ValueChanged<String> onChanged;
   final VoidCallback onClear;
+  final VoidCallback? onReport;
 
   @override
   Widget build(BuildContext context) {
@@ -38,6 +40,7 @@ class TranslateInputOutputSection extends StatelessWidget {
       languageType: .target,
       text: targetText,
       isLoading: isLoading,
+      onReport: onReport,
     );
 
     if (!isLandscape) {

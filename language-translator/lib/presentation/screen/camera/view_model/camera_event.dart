@@ -53,12 +53,18 @@ final class CameraFlashToggled extends CameraEvent {
 
 /// Dispatched when the shutter button is pressed to capture a photo.
 final class CameraImageCaptured extends CameraEvent {
-  const CameraImageCaptured();
+  const CameraImageCaptured({this.sourceLanguage, this.targetLanguage = 'en'});
+
+  final String? sourceLanguage;
+  final String targetLanguage;
 }
 
 /// Dispatched when picking an image from the photo gallery.
 final class CameraGalleryPicked extends CameraEvent {
-  const CameraGalleryPicked();
+  const CameraGalleryPicked({this.sourceLanguage, this.targetLanguage = 'en'});
+
+  final String? sourceLanguage;
+  final String targetLanguage;
 }
 
 /// Dispatched when Camerawesome builder yields a new CameraState.
@@ -66,4 +72,19 @@ final class CameraAwesomeStateChanged extends CameraEvent {
   const CameraAwesomeStateChanged(this.cameraState);
 
   final awesome.CameraState? cameraState;
+}
+
+/// Dispatched when user taps the retry button to clear OCR overlay and resume camera.
+final class CameraRetryPressed extends CameraEvent {
+  const CameraRetryPressed();
+}
+
+/// Dispatched when the user presses and holds the capture button.
+final class OcrPreviewHoldStarted extends CameraEvent {
+  const OcrPreviewHoldStarted();
+}
+
+/// Dispatched when the user releases the capture button.
+final class OcrPreviewHoldReleased extends CameraEvent {
+  const OcrPreviewHoldReleased();
 }

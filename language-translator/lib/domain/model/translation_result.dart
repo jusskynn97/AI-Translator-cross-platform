@@ -10,6 +10,7 @@ class TranslationResult {
     required this.targetLanguage,
     required this.translatedText,
     required this.cached,
+    this.onDevice = false,
   });
 
   @JsonKey(name: 'request_id')
@@ -23,6 +24,9 @@ class TranslationResult {
 
   @JsonKey(name: 'translated_text')
   final String translatedText;
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  final bool onDevice;
 
   @JsonKey(name: 'cached')
   final bool cached;
