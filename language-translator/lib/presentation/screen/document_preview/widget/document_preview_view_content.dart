@@ -2,6 +2,7 @@ import 'package:ai_language_translator/domain/model/document_file.dart';
 import 'package:ai_language_translator/presentation/common/widget/common_app_bar.dart';
 import 'package:ai_language_translator/presentation/screen/document_preview/document_preview_navigator.dart';
 import 'package:ai_language_translator/presentation/screen/document_preview/widget/document_preview_bottom_section.dart';
+import 'package:ai_language_translator/presentation/screen/document_preview/widget/document_preview_docx_section.dart';
 import 'package:ai_language_translator/presentation/screen/document_preview/widget/document_preview_fallback_section.dart';
 import 'package:ai_language_translator/presentation/screen/document_preview/widget/document_preview_header_section.dart';
 import 'package:ai_language_translator/presentation/screen/document_preview/widget/document_preview_pdf_section.dart';
@@ -40,7 +41,7 @@ class _DocumentPreviewViewContentState
   void initState() {
     super.initState();
     _documentService = widget.documentService ?? GetIt.I<DocumentService>();
-    if (widget.file.isDocx || widget.file.isText) {
+    if (widget.file.isText) {
       _textExtractionFuture = _documentService.extractText(widget.file.path);
     }
   }
@@ -96,7 +97,12 @@ class _DocumentPreviewViewContentState
           });
         },
       );
-    } else if (widget.file.isDocx || widget.file.isText) {
+    } else if (widget.file.isDocx) {
+      return DocumentPreviewDocxSection(
+        file: widget.file,
+        onOpenSystemViewer: _openSystemViewer,
+      );
+    } else if (widget.file.isText) {
       return DocumentPreviewTextSection(
         textExtractionFuture: _textExtractionFuture,
         onOpenSystemViewer: _openSystemViewer,

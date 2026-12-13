@@ -10,11 +10,18 @@
     "start": "node --env-file-if-exists=.env.local src/server.js",
     "test:guest": "node --env-file-if-exists=.env.local --test test/guest-session.test.js",
     "test:feedback": "node --env-file-if-exists=.env.local --test test/feedback.test.js",
-    "test:details": "node --env-file-if-exists=.env.local --test test/translation-details.test.js"
+    "test:details": "node --env-file-if-exists=.env.local --test test/translation-details.test.js",
+    "test:documents": "node --test test/document-translation.test.js"
   },
   "dependencies": {
+    "@pdf-lib/fontkit": "1.1.1",
+    "@xmldom/xmldom": "0.9.12",
+    "busboy": "1.6.0",
     "html-to-text": "10.0.1",
+    "jszip": "3.10.1",
     "opencc-js": "1.4.2",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "4.10.38",
     "pg": "8.23.1",
     "tinyld": "1.3.4"
   }

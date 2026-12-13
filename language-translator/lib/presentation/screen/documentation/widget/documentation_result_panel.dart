@@ -1,4 +1,5 @@
 import 'package:ai_language_translator/presentation/common/widget/translation_attribution.dart';
+import 'package:ai_language_translator/presentation/screen/documentation/documentation_navigator.dart';
 import 'package:ai_language_translator/service/tts_service/tts_service.dart';
 import 'package:ai_language_translator/utility/enumeration/translation_language.dart';
 import 'package:flutter/services.dart';
@@ -18,6 +19,7 @@ class DocumentationResultPanel extends StatelessWidget {
     required this.language,
     required this.translatedText,
     this.file,
+    this.translatedFile,
     this.onDevice = false,
   });
 
@@ -29,6 +31,7 @@ class DocumentationResultPanel extends StatelessWidget {
 
   /// The document file to preview
   final DocumentFile? file;
+  final DocumentFile? translatedFile;
   final bool onDevice;
 
   @override
@@ -91,10 +94,19 @@ class DocumentationResultPanel extends StatelessWidget {
                         }
                       },
                     ),
-                    if (file case final selected?)
+                    if (translatedFile case final translated?)
                       IconButton(
                         icon: const Icon(Icons.open_in_new),
-                        tooltip: 'Open original file',
+                        tooltip: context.l10n.documentation_open_translated,
+                        onPressed: () async {
+                          await GetIt.I<DocumentationNavigator>()
+                              .goToDocumentPreview(translated);
+                        },
+                      )
+                    else if (file case final selected?)
+                      IconButton(
+                        icon: const Icon(Icons.open_in_new),
+                        tooltip: context.l10n.documentation_open_external,
                         onPressed: () => GetIt.I<DocumentService>()
                             .openWithSystemViewer(selected.path),
                       ),

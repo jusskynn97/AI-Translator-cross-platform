@@ -35,7 +35,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get premium_upgrade_unlock_document_description =>
-      'Translate PDF, DOCX and TXT files into copyable text.';
+      'Create translated PDF and DOCX files online, or translate text for copying offline.';
 
   @override
   String get premium_upgrade_unlock_real_time =>
@@ -226,7 +226,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get documentation_output_description =>
-      'The translated result is displayed as copyable text. It does not replace the original text inside the file and does not preserve the original document formatting.';
+      'Online PDF and DOCX translations are returned as new files, preserving the original layout and images as closely as possible. Offline and TXT translations are shown as copyable text.';
 
   @override
   String get documentation_analyzing => 'Analyzing...';
@@ -255,6 +255,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get documentation_open_external => 'Open in system app';
+
+  @override
+  String get documentation_open_translated => 'Open translated file';
 
   @override
   String get documentation_change_file => 'Choose another file';

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -159,7 +160,15 @@ class ErrorInterceptor extends Interceptor {
 
   /// Attempts to parse backend error envelope.
   DioException? _parseErrorEnvelope(DioException err) {
-    final body = err.response?.data;
+    var body = err.response?.data;
+    if (body is List<int>) {
+      try {
+        body = jsonDecode(utf8.decode(body));
+        err.response?.data = body;
+      } on FormatException {
+        return null;
+      }
+    }
 
     if (body is! Map<String, dynamic>) {
       return null;

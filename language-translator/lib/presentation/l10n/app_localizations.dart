@@ -145,7 +145,7 @@ abstract class AppLocalizations {
   /// No description provided for @premium_upgrade_unlock_document_description.
   ///
   /// In en, this message translates to:
-  /// **'Translate PDF, DOCX and TXT files into copyable text.'**
+  /// **'Create translated PDF and DOCX files online, or translate text for copying offline.'**
   String get premium_upgrade_unlock_document_description;
 
   /// No description provided for @premium_upgrade_unlock_real_time.
@@ -487,7 +487,7 @@ abstract class AppLocalizations {
   /// No description provided for @documentation_output_description.
   ///
   /// In en, this message translates to:
-  /// **'The translated result is displayed as copyable text. It does not replace the original text inside the file and does not preserve the original document formatting.'**
+  /// **'Online PDF and DOCX translations are returned as new files, preserving the original layout and images as closely as possible. Offline and TXT translations are shown as copyable text.'**
   String get documentation_output_description;
 
   /// No description provided for @documentation_analyzing.
@@ -543,6 +543,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open in system app'**
   String get documentation_open_external;
+
+  /// No description provided for @documentation_open_translated.
+  ///
+  /// In en, this message translates to:
+  /// **'Open translated file'**
+  String get documentation_open_translated;
 
   /// No description provided for @documentation_change_file.
   ///

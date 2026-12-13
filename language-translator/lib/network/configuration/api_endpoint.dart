@@ -10,6 +10,7 @@ final class ApiEndpoint {
 
   static const String translationText = '/translations/text/';
   static const String translationOcr = '/translations/ocr/';
+  static const String translationDocument = '/translations/document/';
   static const String authDevice = '/auth/device/';
   static const String authToken = '/auth/token/';
   static const String refreshToken = '/auth/refresh/';

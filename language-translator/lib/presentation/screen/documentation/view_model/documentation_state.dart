@@ -14,6 +14,7 @@ class DocumentationState extends BaseState {
     this.targetCode = '',
     this.progress = 0,
     this.onDevice = false,
+    this.translatedFile,
   });
 
   final ActionStatus actionStatus;
@@ -21,6 +22,7 @@ class DocumentationState extends BaseState {
   final double progress;
   final bool onDevice;
   final DocumentFile? selectedFile;
+  final DocumentFile? translatedFile;
 
   @override
   DocumentationState copyWith({
@@ -32,6 +34,7 @@ class DocumentationState extends BaseState {
     double? progress,
     bool? onDevice,
     Nullable<DocumentFile>? selectedFile,
+    Nullable<DocumentFile>? translatedFile,
   }) {
     return DocumentationState(
       status: status ?? this.status,
@@ -46,6 +49,9 @@ class DocumentationState extends BaseState {
       selectedFile: selectedFile != null
           ? selectedFile.value
           : this.selectedFile,
+      translatedFile: translatedFile != null
+          ? translatedFile.value
+          : this.translatedFile,
     );
   }
 }

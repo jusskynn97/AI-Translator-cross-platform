@@ -1,5 +1,6 @@
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
+import 'package:ai_language_translator/domain/model/document_file.dart';
 import 'package:ai_language_translator/domain/model/ocr_translation_result.dart';
 import 'package:ai_language_translator/network/dto/request/ocr_block_request_dto.dart';
 import 'package:ai_language_translator/network/dto/request/ocr_translation_request_dto.dart';
@@ -27,6 +28,9 @@ class TranslationRepositoryImpl implements TranslationRepository {
   final TranslationDataSource _translationDataSource;
   final MlKitTranslationService _mlKitTranslationService;
   final ConnectivityService _connectivityService;
+
+  @override
+  Future<bool> get isOnline => _connectivityService.isOnline;
 
   @override
   Future<Result<TranslationResult>> translateText({
@@ -228,5 +232,44 @@ class TranslationRepositoryImpl implements TranslationRepository {
         blocks: translated,
       ),
     );
+  }
+
+  @override
+  Future<Result<List<int>>> translateDocumentFile({
+    required DocumentFile file,
+    String? sourceLanguage,
+    required String targetLanguage,
+  }) async {
+    if (!await _connectivityService.isOnline) {
+      return .error(
+        StateError('Online document translation requires a connection.'),
+      );
+    }
+    if (NetworkConfiguration.apiUrl.isEmpty) {
+      return .error(StateError('Online translation API is not configured.'));
+    }
+
+    try {
+      final response = await _translationDataSource.translateDocument(
+        file: await MultipartFile.fromFile(file.path, filename: file.name),
+        sourceLanguage: sourceLanguage ?? 'auto',
+        targetLanguage: targetLanguage,
+        options: Options(
+          responseType: ResponseType.bytes,
+          receiveTimeout: const Duration(minutes: 3),
+          sendTimeout: const Duration(minutes: 2),
+          headers: {Headers.acceptHeader: 'application/zip'},
+        ),
+      );
+      final bytes = response.data;
+      if (bytes.isEmpty) {
+        return .error(
+          StateError('The document translation returned an empty file.'),
+        );
+      }
+      return .success(bytes);
+    } catch (error) {
+      return .error(error);
+    }
   }
 }

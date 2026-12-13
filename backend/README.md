@@ -24,6 +24,12 @@ Chạy `npm run test:guest` từ thư mục backend để kiểm tra hợp đồ
 
 `POST /api/v1/translations/ocr/` nhận `blocks` (mỗi phần tử gồm `id`, `text`, `bbox`), `source_language` và `target_language`; trả lại các khối đã dịch theo đúng thứ tự và bbox. API nhận tối đa 50 khối, nhận diện nguồn một lần cho cả lô và dịch tối đa ba khối đồng thời.
 
+`POST /api/v1/translations/document/` nhận multipart gồm `file`, `source_language` và `target_language`; chỉ nhận PDF/DOCX dưới 10 MB, tối đa 50.000 ký tự. Backend gom các đoạn liền nhau thành lô tối đa 4.500 ký tự để giảm số lần gọi model và dịch có thêm ngữ cảnh; tối đa ba lô chạy đồng thời. Nếu model làm mất ranh giới đoạn, backend tự dịch lại từng đoạn để không làm sai cấu trúc tài liệu. Backend trả một ZIP gồm tài liệu cùng định dạng và metadata bản dịch. App giải nén vào cache để preview; backend không lưu file đã tải lên hay file kết quả.
+
+DOCX được cập nhật trong cấu trúc OOXML hiện có để giữ ảnh, bảng và định dạng gốc tối đa. PDF giữ nguyên các trang và ảnh; PDF.js tách các cột theo khoảng cách, đọc màu chữ và nền tô vector để che chữ cũ rồi đặt bản dịch theo tọa độ dòng gốc. Nền là ảnh hoặc gradient không thể khôi phục chính xác bằng cách này. Do bản dịch có thể dài hơn, cỡ chữ hoặc cách xuống dòng có thể thay đổi; nếu không đủ diện tích, API báo lỗi thay vì cắt mất nội dung. PDF scan không có lớp chữ chọn được chưa được hỗ trợ; ngôn ngữ đích cần có glyph trong font Inter để xuất PDF.
+
+Chạy `npm run test:documents` để kiểm tra upload multipart, dịch/tạo PDF và DOCX, giữ tài nguyên ảnh và giới hạn đầu vào.
+
 Giữ `TRANSLATION_PROVIDER=cloudflare` và cấu hình `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` phía backend. Cloudflare Workers AI chạy M2M100. Mã `fil` dùng mã model `tl`, còn `zh-TW` dùng mã model `zh` kết hợp chuyển đổi chữ viết OpenCC. Kết quả trả về theo DTO Flutter, với `cached: false`.
 
 Chạy `node test/translation.test.js` để kiểm tra nhận diện nguồn, danh mục ngôn ngữ, chuyển chữ phồn thể, lỗi quota mô phỏng và dịch OCR theo lô. Để thử Home trên Android, chạy `adb reverse tcp:8000 tcp:8000`, rồi chạy lệnh sau từ thư mục Flutter với backend đang hoạt động.

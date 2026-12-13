@@ -36,7 +36,7 @@ class DocumentationViewModel extends BaseCubit<DocumentationState> {
 
   void setSelectedFile(DocumentFile? file) {
     _revision++;
-    emit(state.copyWith(selectedFile: Nullable(file)));
+    emit(DocumentationState(selectedFile: file));
   }
 
   Future<DocumentFile?> pickDocument() async {
@@ -60,6 +60,54 @@ class DocumentationViewModel extends BaseCubit<DocumentationState> {
       if (!_global.isPro) {
         throw StateError('Enable Premium demo to translate documents.');
       }
+      var source = languages.sourceLanguage?.code;
+      final target = languages.targetLanguage.code;
+      if ((selected.isPdf || selected.isDocx) && await _translations.isOnline) {
+        if (isClosed || revision != _revision) return;
+        emit(state.copyWith(progress: 0.1));
+        final result = await _translations.translateDocumentFile(
+          file: selected,
+          sourceLanguage: source,
+          targetLanguage: target,
+        );
+        if (isClosed || revision != _revision) return;
+        switch (result) {
+          case Success(data: final bundle):
+            final output = await _documentService.saveTranslatedBundle(
+              sourceFile: selected,
+              bundleBytes: bundle,
+            );
+            if (isClosed || revision != _revision) return;
+            if (!_global.isPro) {
+              throw StateError('Enable Premium demo to translate documents.');
+            }
+            emit(
+              state.copyWith(
+                actionStatus: .success,
+                translatedText: output.translatedText,
+                targetCode: target,
+                onDevice: false,
+                progress: 1,
+                translatedFile: Nullable(output.file),
+              ),
+            );
+            unawaited(
+              _history.recordTranslation(
+                source: output.sourceLanguage,
+                target: output.targetLanguage,
+                original: output.sourceText,
+                translated: output.translatedText,
+              ),
+            );
+          case Error(message: final message):
+            throw StateError(
+              message ??
+                  'Could not translate this document. Check the language and connection.',
+            );
+        }
+        return;
+      }
+
       final text = await _documentService.extractText(selected.path);
       if (text.isEmpty) {
         throw StateError('This file has no selectable text to translate.');
@@ -67,8 +115,6 @@ class DocumentationViewModel extends BaseCubit<DocumentationState> {
       if (text.length > 50000) {
         throw StateError('This document contains over 50,000 characters.');
       }
-      var source = languages.sourceLanguage?.code;
-      final target = languages.targetLanguage.code;
       final chunks = _split(text).toList();
       final translated = <String>[];
       var onDevice = false;
@@ -122,6 +168,8 @@ class DocumentationViewModel extends BaseCubit<DocumentationState> {
       final message = switch (error) {
         StateError(:final message) => message,
         FormatException(:final message) => message,
+        FileSizeLimitExceededException(:final message) =>
+          message ?? 'The translated document is too large to preview.',
         PlatformException(:final message) =>
           message ?? 'Could not read the PDF.',
         _ => 'Could not read this file. Check that it is accessible and valid.',
